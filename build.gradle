@@ -99,25 +99,28 @@ processResources
 	rename "mod_id_at.cfg", "META-INF/${config.mod_id}_at.cfg"
 }
 
-task DownloadThaumcraft(type: Download) {
-    src 'https://media.forgecdn.net/files/2629/23/Thaumcraft-1.12.2-6.1.BETA26.jar'
-    dest new File("libs/Thaumcraft-1.12.2-6.1.BETA26.jar")
+tasks.register('DownloadThaumcraft', Download) {
+    src 'https://mediafilez.forgecdn.net/files/2629/23/Thaumcraft-1.12.2-6.1.BETA26.jar'
+    dest file("libs/Thaumcraft-1.12.2-6.1.BETA26.jar")
+    group "Download"
     overwrite false
 }
 
-task DownloadThaumicJEI(type: Download) {
-    src 'https://media.forgecdn.net/files/2705/304/ThaumicJEI-1.12.2-1.6.0-27.jar'
-    dest new File("libs/ThaumicJEI-1.12.2-1.6.0-27.jar")
+tasks.register('DownloadThaumicJEI', Download) {
+    src 'https://mediafilez.forgecdn.net/files/2705/304/ThaumicJEI-1.12.2-1.6.0-27.jar'
+    dest file("libs/ThaumicJEI-1.12.2-1.6.0-27.jar")
+    group "Download"
     overwrite false
 }
 
-task DownloadHwyla(type: Download) {
-    src 'https://media.forgecdn.net/files/2568/751/Hwyla-1.8.26-B41_1.12.2.jar'
-    dest new File("libs/Hwyla-1.8.26-B41_1.12.2.jar")
+tasks.register('DownloadHwyla', Download) {
+    src 'https://mediafilez.forgecdn.net/files/2568/751/Hwyla-1.8.26-B41_1.12.2.jar'
+    dest file("libs/Hwyla-1.8.26-B41_1.12.2.jar")
+    group "Download"
     overwrite false
 }
 
-task deobfJar(type: Jar) {
+tasks.register('deobfJar', Jar) {
     from sourceSets.main.output
     classifier = 'deobf'
     manifest {
@@ -127,10 +130,11 @@ task deobfJar(type: Jar) {
     }
 }
 
-task srcJar(type: Jar, dependsOn: classes) {
+tasks.register('srcJar', Jar) {
+    dependsOn classes
     from sourceSets.main.allSource
     classifier = 'sources'
-	manifest {
+    manifest {
         attributes 'FMLAT': "${config.mod_id}_at.cfg"
         attributes 'FMLCorePlugin': 'org.zeith.thaumicadditions.asm.TARCore'
         attributes 'FMLCorePluginContainsFMLMod': 'false'
@@ -170,7 +174,8 @@ curseforge {
 	}
 }
 
-task signJar(type: SignJar, dependsOn: reobfJar) {
+tasks.register('signJar', SignJar) {
+    dependsOn reobfJar
     onlyIf {
         System.env.MC_KS_PASS != null
     }
@@ -182,7 +187,8 @@ task signJar(type: SignJar, dependsOn: reobfJar) {
     outputFile = jar.archivePath
 }
 
-task signDeobfJar(type: SignJar, dependsOn: deobfJar) {
+tasks.register('signDeobfJar', SignJar) {
+    dependsOn deobfJar
     onlyIf {
         System.env.MC_KS_PASS != null
     }
@@ -194,7 +200,8 @@ task signDeobfJar(type: SignJar, dependsOn: deobfJar) {
     outputFile = deobfJar.archivePath
 }
 
-task signSrcJar(type: SignJar, dependsOn: srcJar) {
+tasks.register('signSrcJar', SignJar) {
+    dependsOn srcJar
     onlyIf {
         System.env.MC_KS_PASS != null
     }
@@ -206,11 +213,11 @@ task signSrcJar(type: SignJar, dependsOn: srcJar) {
     outputFile = srcJar.archivePath
 }
 
-task makeChangelog(type: se.bjurr.gitchangelog.plugin.gradle.GitChangelogTask) {
+tasks.register('makeChangelog', se.bjurr.gitchangelog.plugin.gradle.GitChangelogTask) {
     file = new File("changelog.html")
     untaggedName = "Version ${project.version}"
     fromCommit = "${config.start_git_commit}"
-    toRef =  "HEAD"
+    toRef = "HEAD"
     gitHubIssuePattern = "nonada123";
     templateContent = """
 {{#tags}}
