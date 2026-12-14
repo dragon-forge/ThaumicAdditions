@@ -102,7 +102,8 @@ public class GuiShadowEnchanter
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
 	{
-		setFocused(root);
+		if(getFocused() == null)
+			setFocused(root);
 		super.render(graphics, mouseX, mouseY, partialTick);
 		
 		var tile = menu.getTile();

@@ -35,7 +35,10 @@
       ]
     },
     {
-      "text": "research_stage.thaumadds:crystal_bore.2"
+      "text": "research_stage.thaumadds:crystal_bore.2",
+      "recipes": [
+        "thaumadds:crystal_bore"
+      ]
     }
   ],
   "note_aspects": [

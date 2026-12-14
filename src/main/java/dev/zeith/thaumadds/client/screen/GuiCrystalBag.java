@@ -106,7 +106,8 @@ public class GuiCrystalBag
 	@Override
 	public void render(GuiGraphics pose, int mouseX, int mouseY, float partialTime)
 	{
-		setFocused(root);
+		if(getFocused() == null)
+			setFocused(root);
 		super.render(pose, mouseX, mouseY, partialTime);
 	}
 	

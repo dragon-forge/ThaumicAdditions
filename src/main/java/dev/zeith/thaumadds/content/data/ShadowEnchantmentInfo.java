@@ -31,6 +31,10 @@ public record ShadowEnchantmentInfo(
 	
 	public boolean canBeAppliedBy(Player player)
 	{
-		return requiredKnowledge.map(id -> PlayerResearchAccess.of(player).knows(id)).orElse(true);
+		return requiredKnowledge.map(id ->
+		{
+			var acc = PlayerResearchAccess.of(player);
+			return acc.knows(id) || acc.hasCompleted(id);
+		}).orElse(true);
 	}
 }
