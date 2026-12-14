@@ -114,7 +114,7 @@ public class GuiCrystalBag
 	@Override
 	protected void renderTooltip(GuiGraphics pGuiGraphics, int pX, int pY)
 	{
-		if(aspectBrowser != null && aspectBrowser.drawTooltip(font, pGuiGraphics, pX, pY))
+		if(aspectBrowser != null && aspectBrowser.drawTooltip(font, pGuiGraphics, pX, pY, null))
 			return;
 		super.renderTooltip(pGuiGraphics, pX, pY);
 	}

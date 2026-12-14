@@ -2,11 +2,11 @@ package dev.zeith.thaumadds.api.aspect.effect;
 
 import dev.zeith.lzvm.op.LzVarOp;
 import dev.zeith.thaumadds.ThaumicAdditions;
+import dev.zeith.thaumadds.util.MoExpression;
 import lombok.*;
 import net.minecraft.world.entity.*;
 import org.jetbrains.annotations.Nullable;
 import org.zeith.hammeranims.api.animation.interp.*;
-import org.zeith.hammeranims.core.molang.MolangExpressionParser;
 
 @With
 @Builder(toBuilder = true)
@@ -25,11 +25,11 @@ public record AspectEffectContext(
 		return q;
 	}
 	
-	public double compute(String expression, Query q, double fallback)
+	public double compute(MoExpression expression, Query q, double fallback)
 	{
 		try
 		{
-			return MolangExpressionParser.parse(expression).instantiate(q).get();
+			return expression.instantiate(q).get();
 		} catch(Exception e)
 		{
 			ThaumicAdditions.log.error("Failed to parse expression: {}", expression, e);
@@ -37,11 +37,11 @@ public record AspectEffectContext(
 		}
 	}
 	
-	public float compute(String expression, Query q, float fallback)
+	public float compute(MoExpression expression, Query q, float fallback)
 	{
 		try
 		{
-			return (float) MolangExpressionParser.parse(expression).instantiate(q).get();
+			return (float) expression.instantiate(q).get();
 		} catch(Exception e)
 		{
 			ThaumicAdditions.log.error("Failed to parse expression: {}", expression, e);
@@ -49,11 +49,11 @@ public record AspectEffectContext(
 		}
 	}
 	
-	public int compute(String expression, Query q, int fallback)
+	public int compute(MoExpression expression, Query q, int fallback)
 	{
 		try
 		{
-			return (int) MolangExpressionParser.parse(expression).instantiate(q).get();
+			return (int) expression.instantiate(q).get();
 		} catch(Exception e)
 		{
 			ThaumicAdditions.log.error("Failed to parse expression: {}", expression, e);

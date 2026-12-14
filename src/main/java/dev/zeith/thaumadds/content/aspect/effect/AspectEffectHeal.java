@@ -1,13 +1,14 @@
 package dev.zeith.thaumadds.content.aspect.effect;
 
-import com.mojang.serialization.*;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.zeith.thaumadds.api.aspect.effect.*;
 import dev.zeith.thaumadds.init.AspectEffectTypesTA;
+import dev.zeith.thaumadds.util.MoExpression;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 
-public record AspectEffectHeal(String amountFunction)
+public record AspectEffectHeal(MoExpression amountFunction)
 		implements IAspectEffect
 {
 	public static final MapCodec<AspectEffectHeal> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance

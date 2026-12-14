@@ -5,6 +5,8 @@ import com.leclowndu93150.thaumaturge.client.render.aspect.AspectTagRenderer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
+import org.jetbrains.annotations.Nullable;
+import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.client.flowgui.Graphics;
 
 import java.util.*;
@@ -24,7 +26,7 @@ public class GuiAspectListObject
 	}
 	
 	@Override
-	public boolean drawTooltip(Font font, GuiGraphics pGuiGraphics, int pX, int pY)
+	public boolean drawTooltip(Font font, GuiGraphics pGuiGraphics, int pX, int pY, @Nullable Query context)
 	{
 		if(hoveredItem != null && hoveredItem.aspect() != null)
 		{

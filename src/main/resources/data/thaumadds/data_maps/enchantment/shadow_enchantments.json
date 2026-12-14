@@ -3,224 +3,174 @@
     "minecraft:unbreaking": {
       "icon": "thaumadds:unbreaking",
       "cost": {
-        "fixed": {
-          "thaumaturge:instrumentum": 50
-        },
-        "multiplicative": {
-          "thaumaturge:instrumentum": 25,
-          "thaumaturge:praemunio": 5
-        }
+        "thaumaturge:instrumentum": "50 + 25 * q.level",
+        "thaumaturge:praemunio": "5 * q.level"
       }
     },
     "minecraft:thorns": {
       "icon": "thaumadds:thorns",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:permutatio": 20,
-          "thaumaturge:praemunio": 6
-        }
+        "thaumaturge:permutatio": "20 * q.level",
+        "thaumaturge:praemunio": "6 * q.level"
       }
     },
     "minecraft:sharpness": {
       "icon": "thaumadds:sharpness",
       "cost": {
-        "fixed": {
-          "thaumadds:exitium": 20
-        },
-        "multiplicative": {
-          "thaumaturge:aversio": 20
-        }
+        "thaumadds:exitium": "20",
+        "thaumaturge:aversio": "20 * q.level"
       }
     },
     "minecraft:bane_of_arthropods": {
       "icon": "thaumadds:bane_of_arthropods",
       "cost": {
-        "fixed": {
-          "thaumadds:exitium": 20
-        },
-        "multiplicative": {
-          "thaumaturge:aversio": 20,
-          "thaumaturge:bestia": 10
-        }
+        "thaumadds:exitium": "20",
+        "thaumaturge:aversio": "20 * q.level",
+        "thaumaturge:bestia": "10 * q.level"
       }
     },
     "minecraft:punch": {
       "icon": "thaumadds:punch",
       "cost": {
-        "fixed": {
-          "thaumadds:imperium": 5
-        },
-        "multiplicative": {
-          "thaumaturge:permutatio": 12
-        }
+        "thaumadds:imperium": "5",
+        "thaumaturge:permutatio": "12 * q.level"
       }
     },
     "minecraft:protection": {
       "icon": "thaumadds:protection",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:praemunio": 20
-        }
+        "thaumaturge:praemunio": "20 * q.level"
       }
     },
     "minecraft:lure": {
       "icon": "thaumadds:lure",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:desiderium": 20
-        }
+        "thaumaturge:desiderium": "20 * q.level"
       }
     },
     "minecraft:looting": {
       "icon": "thaumadds:looting",
       "cost": {
-        "fixed": {
-          "thaumaturge:permutatio": 10
-        },
-        "multiplicative": {
-          "thaumaturge:desiderium": 20
-        }
+        "thaumaturge:permutatio": "10",
+        "thaumaturge:desiderium": "20 * q.level"
       }
     },
     "minecraft:knockback": {
       "icon": "thaumadds:knockback",
       "cost": {
-        "multiplicative": {
-          "thaumadds:imperium": 5,
-          "thaumaturge:permutatio": 12
-        }
+        "thaumadds:imperium": "5 * q.level",
+        "thaumaturge:permutatio": "12 * q.level"
       }
     },
     "minecraft:infinity": {
       "icon": "thaumadds:infinity",
       "cost": {
-        "fixed": {
-          "thaumadds:caeles": 25
-        }
+        "thaumadds:caeles": "25"
       }
     },
     "minecraft:fortune": {
       "icon": "thaumadds:fortune",
       "cost": {
-        "fixed": {
-          "thaumadds:visum": 5
-        },
-        "multiplicative": {
-          "thaumaturge:desiderium": 20,
-          "thaumaturge:alienis": 10,
-          "thaumaturge:cognitio": 5
-        }
+        "thaumadds:visum": "5",
+        "thaumaturge:desiderium": "20 * q.level",
+        "thaumaturge:alienis": "10 * q.level",
+        "thaumaturge:cognitio": "5 * q.level"
       }
     },
     "minecraft:fire_protection": {
       "icon": "thaumadds:fire_protection",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:praemunio": 20,
-          "thaumaturge:ignis": 10
-        }
+        "thaumaturge:praemunio": "20 * q.level",
+        "thaumaturge:ignis": "10 * q.level"
       }
     },
     "minecraft:feather_falling": {
       "icon": "thaumadds:feather_falling",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:volatus": 20,
-          "thaumaturge:aer": 10
-        }
+        "thaumaturge:volatus": "20 * q.level",
+        "thaumadds:ventus": "10 * q.level",
+        "thaumaturge:aer": "10 * q.level"
       }
     },
     "minecraft:blast_protection": {
       "icon": "thaumadds:blast_protection",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:praemunio": 20,
-          "thaumadds:exitium": 10
-        }
+        "thaumaturge:praemunio": "20 * q.level",
+        "thaumadds:exitium": "10 * q.level"
       }
     },
     "minecraft:silk_touch": {
       "icon": "thaumadds:silk_touch",
       "cost": {
-        "fixed": {
-          "thaumaturge:ordo": 100,
-          "thaumaturge:desiderium": 10,
-          "thaumadds:fluctus": 10
-        }
+        "thaumaturge:ordo": "100",
+        "thaumaturge:desiderium": "10",
+        "thaumadds:fluctus": "10"
       }
     },
     "minecraft:smite": {
       "icon": "thaumadds:smite",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:aversio": 10
-        }
+        "thaumaturge:aversio": "10 * q.level"
       }
     },
     "minecraft:fire_aspect": {
       "icon": "thaumadds:fire_aspect",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:aversio": 10,
-          "thaumaturge:ignis": 20
-        }
+        "thaumaturge:aversio": "10 * q.level",
+        "thaumaturge:ignis": "20 * q.level"
       }
     },
     "minecraft:luck_of_the_sea": {
       "icon": "thaumadds:luck_of_the_sea",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:aqua": 20,
-          "thaumaturge:permutatio": 15
-        }
+        "thaumaturge:aqua": "20 * q.level",
+        "thaumaturge:permutatio": "15 * q.level"
       }
     },
     "minecraft:power": {
       "icon": "thaumadds:power",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:aversio": 15,
-          "thaumaturge:volatus": 10,
-          "thaumaturge:aer": 2
-        }
+        "thaumaturge:aversio": "15 * q.level",
+        "thaumaturge:volatus": "10 * q.level",
+        "thaumaturge:aer": "2 * q.level"
       }
     },
     "minecraft:efficiency": {
       "icon": "thaumadds:efficiency",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:ordo": 5,
-          "thaumaturge:permutatio": 10,
-          "thaumaturge:instrumentum": 10
-        }
+        "thaumaturge:ordo": "5 * q.level",
+        "thaumaturge:permutatio": "10 * q.level",
+        "thaumaturge:instrumentum": "10 * q.level"
       }
     },
     "minecraft:frost_walker": {
       "icon": "thaumadds:frost_walker",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:gelum": 20
-        }
+        "thaumaturge:gelum": "20 * q.level"
       }
     },
     "minecraft:respiration": {
       "icon": "thaumadds:respiration",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:aqua": 20,
-          "thaumadds:ventus": 20,
-          "thaumaturge:permutatio": 5
-        }
+        "thaumaturge:aqua": "20 * q.level",
+        "thaumadds:ventus": "20 * q.level",
+        "thaumaturge:permutatio": "5 * q.level"
       }
     },
     "minecraft:mending": {
       "icon": "thaumadds:mending",
       "cost": {
-        "multiplicative": {
-          "thaumaturge:desiderium": 200,
-          "thaumadds:imperium": 300,
-          "thaumaturge:permutatio": 500
-        }
+        "thaumaturge:desiderium": "200",
+        "thaumadds:imperium": "300",
+        "thaumaturge:permutatio": "500"
+      }
+    },
+    "minecraft:sweeping_edge": {
+      "icon": "thaumadds:sweeping_edge",
+      "cost": {
+        "thaumaturge:aversio": "50 * q.level",
+        "thaumadds:ventus": "25 * q.level",
+        "thaumadds:fluctus": "50 * q.level"
       }
     }
   }

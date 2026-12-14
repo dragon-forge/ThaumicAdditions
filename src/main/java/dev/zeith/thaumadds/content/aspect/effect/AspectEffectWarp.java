@@ -5,18 +5,19 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.zeith.thaumadds.api.aspect.effect.*;
 import dev.zeith.thaumadds.init.AspectEffectTypesTA;
+import dev.zeith.thaumadds.util.MoExpression;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 
-public record AspectEffectWarp(String normal, String temporary, String permanent)
+public record AspectEffectWarp(MoExpression normal, MoExpression temporary, MoExpression permanent)
 		implements IAspectEffect
 {
 	public static final MapCodec<AspectEffectWarp> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance
 			.group(
-					EXPRESSION_CODEC.optionalFieldOf("normal", "0").forGetter(AspectEffectWarp::normal),
-					EXPRESSION_CODEC.optionalFieldOf("temporary", "0").forGetter(AspectEffectWarp::temporary),
-					EXPRESSION_CODEC.optionalFieldOf("permanent", "0").forGetter(AspectEffectWarp::permanent)
+					EXPRESSION_CODEC.optionalFieldOf("normal", MoExpression.ZERO).forGetter(AspectEffectWarp::normal),
+					EXPRESSION_CODEC.optionalFieldOf("temporary", MoExpression.ZERO).forGetter(AspectEffectWarp::temporary),
+					EXPRESSION_CODEC.optionalFieldOf("permanent", MoExpression.ZERO).forGetter(AspectEffectWarp::permanent)
 			).apply(instance, AspectEffectWarp::new)
 	);
 	

@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.zeith.thaumadds.api.aspect.effect.*;
 import dev.zeith.thaumadds.init.AspectEffectTypesTA;
 import dev.zeith.thaumadds.mixins.MobEffectInstanceAccessor;
+import dev.zeith.thaumadds.util.MoExpression;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.LivingEntity;
@@ -64,14 +65,14 @@ public record AspectEffectPotion(MobEffectInstance effectInstance, EffectVariabl
 		return AspectEffectTypesTA.POTION;
 	}
 	
-	public record EffectVariables(String durationFormula, String amplifierFormula)
+	public record EffectVariables(MoExpression durationFormula, MoExpression amplifierFormula)
 	{
-		public static final EffectVariables NONE = new EffectVariables("0", "0");
+		public static final EffectVariables NONE = new EffectVariables(MoExpression.ZERO, MoExpression.ZERO);
 		
 		public static final Codec<EffectVariables> CODEC = RecordCodecBuilder.create(instance -> instance
 				.group(
-						EXPRESSION_CODEC.optionalFieldOf("duration", "0").forGetter(EffectVariables::durationFormula),
-						EXPRESSION_CODEC.optionalFieldOf("amplifier", "0").forGetter(EffectVariables::amplifierFormula)
+						EXPRESSION_CODEC.optionalFieldOf("duration", MoExpression.ZERO).forGetter(EffectVariables::durationFormula),
+						EXPRESSION_CODEC.optionalFieldOf("amplifier", MoExpression.ZERO).forGetter(EffectVariables::amplifierFormula)
 				).apply(instance, EffectVariables::new)
 		);
 	}

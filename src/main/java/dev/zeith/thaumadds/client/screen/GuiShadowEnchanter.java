@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.enchantment.*;
 import org.jetbrains.annotations.Nullable;
+import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.client.flowgui.reader.XmlFlowgui;
 import org.zeith.hammerlib.client.screen.FlowguiScreen;
 import org.zeith.hammerlib.net.Network;
@@ -54,7 +55,7 @@ public class GuiShadowEnchanter
 		if(tile.infusing && tile.pending != null)
 			shown = tile.pending;
 		else
-			shown = tile.calculateAspects();
+			shown = tile.calculateAspects(player);
 		aspects = AspectList.ofEntries(shown.sortedByAmount());
 	}
 	
@@ -119,9 +120,11 @@ public class GuiShadowEnchanter
 			}
 		}
 		
-		if(aspectBrowser != null && aspectBrowser.drawTooltip(font, graphics, mouseX, mouseY))
+		Query context = tile.getQueryFor(minecraft.player);
+		
+		if(aspectBrowser != null && aspectBrowser.drawTooltip(font, graphics, mouseX, mouseY, context))
 			return;
-		if(enchBrowser != null && enchBrowser.drawTooltip(font, graphics, mouseX, mouseY))
+		if(enchBrowser != null && enchBrowser.drawTooltip(font, graphics, mouseX, mouseY, context))
 			return;
 	}
 	

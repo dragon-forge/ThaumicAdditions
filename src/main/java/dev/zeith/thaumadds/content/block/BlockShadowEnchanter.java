@@ -82,7 +82,7 @@ public class BlockShadowEnchanter
 		if(stack.is(TTItems.WAND))
 		{
 			if(!tile.infusing && level instanceof ServerLevel sl)
-				tile.startCraft();
+				tile.startCraft(player);
 			return ItemInteractionResult.sidedSuccess(level.isClientSide);
 		}
 		

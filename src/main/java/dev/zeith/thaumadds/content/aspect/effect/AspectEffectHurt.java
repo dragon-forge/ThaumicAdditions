@@ -1,15 +1,16 @@
 package dev.zeith.thaumadds.content.aspect.effect;
 
-import com.mojang.serialization.*;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.zeith.thaumadds.api.aspect.effect.*;
 import dev.zeith.thaumadds.init.AspectEffectTypesTA;
+import dev.zeith.thaumadds.util.MoExpression;
 import net.minecraft.core.Holder;
 import net.minecraft.world.damagesource.*;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 
-public record AspectEffectHurt(Holder<DamageType> damageType, String damageFunction)
+public record AspectEffectHurt(Holder<DamageType> damageType, MoExpression damageFunction)
 		implements IAspectEffect
 {
 	public static final MapCodec<AspectEffectHurt> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance

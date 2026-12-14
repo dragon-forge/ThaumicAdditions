@@ -11,6 +11,8 @@ import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.enchantment.*;
+import org.jetbrains.annotations.Nullable;
+import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.client.flowgui.Graphics;
 
 import java.util.*;
@@ -30,7 +32,7 @@ public class GuiShadowEnchantmentObject
 	}
 	
 	@Override
-	public boolean drawTooltip(Font font, GuiGraphics pGuiGraphics, int pX, int pY)
+	public boolean drawTooltip(Font font, GuiGraphics pGuiGraphics, int pX, int pY, @Nullable Query context)
 	{
 		if(hoveredItem != null)
 		{
@@ -42,7 +44,7 @@ public class GuiShadowEnchantmentObject
 			TooltipAspectGrid grid = null;
 			if(level > 0 && (shadow = hovered.getData(DataMapsTA.SHADOW_ENCHANTMENTS)) != null)
 			{
-				var list = shadow.getAspects(level);
+				var list = shadow.getAspects(context, level);
 				if(!list.isEmpty()) grid = new TooltipAspectGrid(list, 6, 3);
 			}
 			

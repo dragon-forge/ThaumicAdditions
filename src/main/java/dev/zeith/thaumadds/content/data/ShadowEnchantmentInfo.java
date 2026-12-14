@@ -4,14 +4,19 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.zeith.lzvm.jvm.LzMath;
 import dev.zeith.thaumadds.InfoTA;
+import dev.zeith.thaumadds.util.MoExpression;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.*;
+import org.zeith.hammeranims.api.animation.interp.Query;
 
 import java.util.Optional;
 
 public record ShadowEnchantmentInfo(
 		ScalableAspectList cost,
+		MoExpression condition,
 		ResourceLocation icon,
 		Optional<ResourceLocation> requiredKnowledge
 )
@@ -19,22 +24,23 @@ public record ShadowEnchantmentInfo(
 	public static Codec<ShadowEnchantmentInfo> CODEC = RecordCodecBuilder.create(inst -> inst
 			.group(
 					ScalableAspectList.CODEC.fieldOf("cost").forGetter(ShadowEnchantmentInfo::cost),
+					MoExpression.CODEC.optionalFieldOf("condition", MoExpression.ONE).forGetter(ShadowEnchantmentInfo::condition),
 					ResourceLocation.CODEC.optionalFieldOf("icon", InfoTA.id("unknown")).forGetter(ShadowEnchantmentInfo::icon),
 					ResourceLocation.CODEC.optionalFieldOf("required_knowledge").forGetter(ShadowEnchantmentInfo::requiredKnowledge)
 			).apply(inst, ShadowEnchantmentInfo::new)
 	);
 	
-	public AspectList getAspects(int lvl)
+	public AspectList getAspects(@Nullable Query query, int lvl)
 	{
-		return cost.create(lvl);
+		return cost.create(query, lvl);
 	}
 	
-	public boolean canBeAppliedBy(Player player)
+	public boolean canBeAppliedBy(@NotNull Query query, Player player)
 	{
 		return requiredKnowledge.map(id ->
 		{
 			var acc = PlayerResearchAccess.of(player);
 			return acc.knows(id) || acc.hasCompleted(id);
-		}).orElse(true);
+		}).orElse(true) && LzMath.isNotZero(condition.factory().get().instantiate(query).get());
 	}
 }

@@ -7,6 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.zeith.thaumadds.InfoTA;
 import dev.zeith.thaumadds.api.aspect.effect.*;
 import dev.zeith.thaumadds.init.AspectEffectTypesTA;
+import dev.zeith.thaumadds.util.MoExpression;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
@@ -15,15 +16,15 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
-public record AspectEffectGiveAspects(TagKey<IAspect> filter, String aspects, String amount)
+public record AspectEffectGiveAspects(TagKey<IAspect> filter, MoExpression aspects, MoExpression amount)
 		implements IAspectEffect
 {
 	private static final TagKey<IAspect> ANY_ASPECT = TagKey.create(IAspect.REGISTRY_KEY, InfoTA.id("any_aspect"));
 	public static final MapCodec<AspectEffectGiveAspects> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance
 			.group(
 					TagKey.codec(IAspect.REGISTRY_KEY).optionalFieldOf("filter", ANY_ASPECT).forGetter(AspectEffectGiveAspects::filter),
-					EXPRESSION_CODEC.optionalFieldOf("aspects", "1").forGetter(AspectEffectGiveAspects::aspects),
-					EXPRESSION_CODEC.optionalFieldOf("amount", "1").forGetter(AspectEffectGiveAspects::amount)
+					EXPRESSION_CODEC.optionalFieldOf("aspects", MoExpression.ONE).forGetter(AspectEffectGiveAspects::aspects),
+					EXPRESSION_CODEC.optionalFieldOf("amount", MoExpression.ONE).forGetter(AspectEffectGiveAspects::amount)
 			).apply(instance, AspectEffectGiveAspects::new)
 	);
 	

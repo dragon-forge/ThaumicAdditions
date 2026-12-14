@@ -23,6 +23,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
+import org.zeith.hammeranims.api.animation.interp.*;
 import org.zeith.hammerlib.api.inv.SimpleInventory;
 import org.zeith.hammerlib.api.io.NBTSerializable;
 import org.zeith.hammerlib.api.tiles.IContainerTile;
@@ -91,17 +93,24 @@ public class TileShadowEnchanter
 	{
 		if(!isApplicable(stack, enchantment)) return false;
 		ShadowEnchantmentInfo info = enchantment.getData(DataMapsTA.SHADOW_ENCHANTMENTS);
-		return info != null && (player == null || info.canBeAppliedBy(player));
+		return info != null && (player == null || info.canBeAppliedBy(getQueryFor(player), player));
 	}
 	
-	public AspectList calculateAspects()
+	@NotNull
+	public Query getQueryFor(Player player)
+	{
+		QueryEntity qe = new QueryEntity(player);
+		return qe;
+	}
+	
+	public AspectList calculateAspects(Player player)
 	{
 		AspectList cost = AspectList.EMPTY;
 		for(var entry : enchants.entrySet())
 		{
 			var info = entry.getKey().getData(DataMapsTA.SHADOW_ENCHANTMENTS);
 			if(info == null) return AspectList.EMPTY;
-			cost = cost.add(info.getAspects(entry.getValue()));
+			cost = cost.add(info.getAspects(getQueryFor(player), entry.getValue()));
 		}
 		return cost;
 	}
@@ -121,10 +130,10 @@ public class TileShadowEnchanter
 		sync();
 	}
 	
-	public void startCraft()
+	public void startCraft(Player player)
 	{
 		if(level == null || level.isClientSide || infusing || enchants.isEmpty() || !items.getItem(1).isEmpty()) return;
-		AspectList cost = calculateAspects();
+		AspectList cost = calculateAspects(player);
 		if(cost.isEmpty()) return;
 		pending = cost;
 		infusing = true;

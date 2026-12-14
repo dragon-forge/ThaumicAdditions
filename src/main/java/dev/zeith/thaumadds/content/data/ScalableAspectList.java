@@ -1,36 +1,39 @@
 package dev.zeith.thaumadds.content.data;
 
-import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.zeith.thaumadds.util.AspectUtil;
+import com.leclowndu93150.thaumaturge.api.aspect.*;
+import com.mojang.serialization.Codec;
+import dev.zeith.lzvm.op.LzVarOp;
+import dev.zeith.thaumadds.util.MoExpression;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.RegistryFixedCodec;
+import net.minecraft.util.ExtraCodecs;
+import org.jetbrains.annotations.Nullable;
+import org.zeith.hammeranims.api.animation.interp.Query;
 
-public record ScalableAspectList(
-		AspectList fixed,
-		AspectList multiplicative,
-		AspectList expontential
-)
+import java.util.Map;
+
+public record ScalableAspectList(Map<Holder<IAspect>, MoExpression> aspects)
 {
-	public static Codec<ScalableAspectList> CODEC = RecordCodecBuilder.<ScalableAspectList>create(inst -> inst
-			.group(
-					AspectUtil.ASPECT_AS_MAP_CODEC.optionalFieldOf("fixed", AspectList.EMPTY).forGetter(ScalableAspectList::fixed),
-					AspectUtil.ASPECT_AS_MAP_CODEC.optionalFieldOf("multiplicative", AspectList.EMPTY).forGetter(ScalableAspectList::multiplicative),
-					AspectUtil.ASPECT_AS_MAP_CODEC.optionalFieldOf("expontential", AspectList.EMPTY).forGetter(ScalableAspectList::expontential)
-			).apply(inst, ScalableAspectList::new)
-	).validate(l ->
-	{
-		if(l.multiplicative.isEmpty()
-				&& l.fixed.isEmpty()
-				&& l.expontential.isEmpty()
-		) return DataResult.error(() -> "The ScalableAspectList parsed has no fixed, multiplicative or exponential cost.", l);
-		return DataResult.success(l);
-	});
+	public static Codec<ScalableAspectList> CODEC = ExtraCodecs
+			.strictUnboundedMap(
+					RegistryFixedCodec.create(IAspect.REGISTRY_KEY),
+					MoExpression.CODEC
+			)
+			.xmap(ScalableAspectList::new, ScalableAspectList::aspects);
 	
-	public AspectList create(int level)
+	public AspectList create(@Nullable Query query, int level)
 	{
-		AspectList list = fixed;
-		list = list.add(AspectUtil.transformCounts(multiplicative, i -> i * level));
-		list = list.add(AspectUtil.transformCounts(expontential, i -> (int) Math.pow(i, level)));
+		if(query == null) query = new Query();
+		query.setVariable("query.level", LzVarOp.readOnly(() -> level));
+		
+		AspectList list = AspectList.EMPTY;
+		for(Map.Entry<Holder<IAspect>, MoExpression> a : aspects.entrySet())
+		{
+			double dval = a.getValue().instantiate(query).get();
+			if(!Double.isFinite(dval) || dval < 0) continue;
+			int val = Math.round((float) dval);
+			if(val > 0) list = list.add(a.getKey(), val);
+		}
 		return list;
 	}
 }

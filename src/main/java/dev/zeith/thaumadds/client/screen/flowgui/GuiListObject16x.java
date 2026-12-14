@@ -7,6 +7,8 @@ import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.util.Mth;
+import org.jetbrains.annotations.Nullable;
+import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.client.flowgui.*;
 import org.zeith.hammerlib.client.flowgui.util.ScrollData;
 import org.zeith.hammerlib.compat.jei.IJeiPluginHL;
@@ -39,7 +41,7 @@ public abstract class GuiListObject16x<E extends GuiListObject16x<E, T>, T>
 	
 	protected abstract void renderItem(Graphics gfx, int x, int y, T element);
 	
-	public abstract boolean drawTooltip(Font font, GuiGraphics pGuiGraphics, int pX, int pY);
+	public abstract boolean drawTooltip(Font font, GuiGraphics pGuiGraphics, int pX, int pY, @Nullable Query context);
 	
 	protected Object getIngredient(T item)
 	{
