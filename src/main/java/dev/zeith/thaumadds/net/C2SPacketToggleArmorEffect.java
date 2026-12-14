@@ -10,7 +10,7 @@ import org.zeith.hammerlib.net.*;
 @MainThreaded
 @NoArgsConstructor
 @AllArgsConstructor
-public class C2SToggleArmorEffect
+public class C2SPacketToggleArmorEffect
 		implements IPacket
 {
 	protected int slot;

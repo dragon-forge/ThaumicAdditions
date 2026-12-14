@@ -10,7 +10,7 @@ import org.zeith.hammerlib.net.*;
 @MainThreaded
 @NoArgsConstructor
 @AllArgsConstructor
-public class C2SCrystalBagAspectClick
+public class C2SPacketCrystalBagAspectClick
 		implements IPacket
 {
 	protected ResourceKey<IAspect> aspect;

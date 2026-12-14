@@ -228,6 +228,14 @@ public class RecipesTA
 		 .gated(InfoTA.id("mithminite_scythe"))
 		 .register();
 		
+		e.infusion().instability(3)
+		 .catalyst(MITHMINITE_BLADE)
+		 .addAll(MITHMINITE_HANDLE, MITHMINITE_FABRIC, MITHMINITE_FABRIC, MITHMINITE_INGOT)
+		 .aspect(INSTRUMENTUM, 100).aspect(AVERSIO, 150).aspect(PRAECANTATIO, 100)
+		 .result(MITHMINITE_SCYTHE)
+		 .gated(InfoTA.id("mithminite_scythe"))
+		 .register();
+		
 		e.infusion().id(InfoTA.id("enchanted_golden_apple")).instability(6)
 		 .catalyst(Items.GOLDEN_APPLE)
 		 .addAll(Tags.Items.STORAGE_BLOCKS_GOLD, crystal(DESIDERIUM), Tags.Items.STORAGE_BLOCKS_GOLD, crystal(DESIDERIUM), Tags.Items.STORAGE_BLOCKS_GOLD, crystal(DESIDERIUM), Tags.Items.STORAGE_BLOCKS_GOLD, crystal(DESIDERIUM))

@@ -5,7 +5,7 @@ import dev.zeith.thaumadds.client.screen.flowgui.GuiAspectListObject;
 import dev.zeith.thaumadds.content.container.ContainerCrystalBag;
 import dev.zeith.thaumadds.content.item.ItemCrystalBag;
 import dev.zeith.thaumadds.init.SoundsTA;
-import dev.zeith.thaumadds.net.C2SCrystalBagAspectClick;
+import dev.zeith.thaumadds.net.C2SPacketCrystalBagAspectClick;
 import dev.zeith.thaumadds.util.AspectSortRule;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -52,7 +52,7 @@ public class GuiCrystalBag
 		
 		super.init();
 		aspectBrowser = Objects.requireNonNull(root.findByNameIgnoreCase("aspect_browser", GuiAspectListObject.class), "Could not find aspect_browser");
-		aspectBrowser.onClick = (inst, btn) -> Network.sendToServer(new C2SCrystalBagAspectClick(aspectBrowser.hoveredItem.aspect().getKey(), hasShiftDown(), btn));
+		aspectBrowser.onClick = (inst, btn) -> Network.sendToServer(new C2SPacketCrystalBagAspectClick(aspectBrowser.hoveredItem.aspect().getKey(), hasShiftDown(), btn));
 		aspectBrowser.skipRows = prevScroll;
 		
 		resortAspects();

@@ -3,13 +3,14 @@ package dev.zeith.thaumadds.content.item;
 import com.google.common.base.MoreObjects;
 import com.leclowndu93150.thaumaturge.api.aspect.*;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
-import dev.zeith.thaumadds.api.item.IAspectChargableItem;
+import dev.zeith.thaumadds.api.item.*;
 import dev.zeith.thaumadds.client.render.ShadowBeamRenderer;
 import dev.zeith.thaumadds.init.*;
-import dev.zeith.thaumadds.net.S2CShadowBeam;
+import dev.zeith.thaumadds.net.S2CPacketShadowBeam;
 import it.unimi.dsi.fastutil.objects.*;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,7 +26,7 @@ import java.util.*;
 
 public class ItemShadowBeamStaff
 		extends Item
-		implements IAspectChargableItem
+		implements IAspectChargableItem, ILeftClickItem
 {
 	public static final int MAX_CHARGE = 500;
 	private static final double RANGE = 80.0;
@@ -49,7 +50,7 @@ public class ItemShadowBeamStaff
 		else
 		{
 			Vec3 center = points.stream().reduce(Vec3.ZERO, Vec3::add).scale(1.0 / points.size());
-			Network.sendToArea(new HLTargetPoint(BlockPos.containing(center), 256, level), new S2CShadowBeam(points, color, lifespan));
+			Network.sendToArea(new HLTargetPoint(BlockPos.containing(center), 256, level), new S2CPacketShadowBeam(points, color, lifespan));
 		}
 	}
 	
@@ -157,14 +158,24 @@ public class ItemShadowBeamStaff
 		int stored = chargeAmount(it);
 		if(stored <= 0 && !player.hasInfiniteMaterials()) return InteractionResultHolder.pass(it);
 		
-		if(!level.isClientSide()) fire(level, player, hand, RANGE);
+		if(!level.isClientSide()) fire(level, player, it, RANGE);
 		return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
 	}
 	
-	public void fire(Level level, Player player, InteractionHand hand, double range)
+	@Override
+	public void onLeftClick(ItemStack stack, ServerPlayer player, boolean isDown)
+	{
+		if(isDown)
+		{
+			int stored = chargeAmount(stack);
+			if(stored <= 0 && !player.hasInfiniteMaterials() || player.getCooldowns().isOnCooldown(this)) return;
+			fire(player.level(), player, stack, RANGE);
+		}
+	}
+	
+	public void fire(Level level, Player player, ItemStack stack, double range)
 	{
 		player.getCooldowns().addCooldown(this, COOLDOWN);
-		ItemStack stack = player.getItemInHand(hand);
 		int stored = chargeAmount(stack);
 		if(stored <= 0 && !player.hasInfiniteMaterials()) return;
 		

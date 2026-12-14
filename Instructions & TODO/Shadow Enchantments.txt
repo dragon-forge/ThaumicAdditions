@@ -1,6 +1,21 @@
-aqua_affinity
+The how:
+- Original 128x128
+- Copy layer & make black
+- Gaussian Blur 8px, no gamma boost, max quality
+- duplicate 6x (7 total layers) then merge
+- Create copy, delete original image from it -> Gaussian Blur 4px
+- Duplicate outline -> Gaussian Blur 16px
+EXPERIMENTAL: Gaussian Blur 8px instead of 16x
+	- Remove original blurred layer
+	- Rescale to 32x32
+	- Merge layers
+- Merge all layers
+- Rescale to 32x32 (Adaptive / Sharp)
+
+The what:
+✓ aqua_affinity
 ✓ bane_of_arthropods
-binding_curse
+? binding_curse
 ✓ blast_protection
 breach
 channeling
@@ -38,15 +53,5 @@ soul_speed
 swift_sneak
 ✓ thorns
 ✓ unbreaking
-vsnishing_curse
+? vanishing_curse
 wind_burst
-
-The making:
-- Original 128x128
-- Copy layer & make black
-- Gaussian Blur 8px, no gamma boost, max quality
-- duplicate 8x (9 total layers) then merge
-- Create copy, delete original image from it -> Gaussian Blur 4px
-- Duplicate outline -> Gaussian Blur 16px
-- Merge all layers
-- Rescale to 32x32 (Adaptive / Sharp)

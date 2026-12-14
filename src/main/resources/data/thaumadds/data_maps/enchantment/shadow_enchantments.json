@@ -157,6 +157,14 @@
         "thaumaturge:permutatio": "5 * q.level"
       }
     },
+    "minecraft:aqua_affinity": {
+      "icon": "thaumadds:aqua_affinity",
+      "cost": {
+        "thaumaturge:aqua": "20 * q.level",
+        "thaumadds:fluctus": "20 * q.level",
+        "thaumaturge:instrumentum": "25 * q.level"
+      }
+    },
     "minecraft:mending": {
       "icon": "thaumadds:mending",
       "cost": {

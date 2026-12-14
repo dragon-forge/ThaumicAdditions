@@ -36,7 +36,7 @@ public class ItemBeltMeteor
 	@Override
 	protected void onServerTick(Player player, ItemStack stack, boolean active)
 	{
-		int meteoring = stack.getOrDefault(DataComponentsTA.METEORING.get(), 0);
+		int meteoring = stack.getOrDefault(DataComponentsTA.VARIABLE_INT.get(), 0);
 		
 		if(!player.onGround())
 		{
@@ -56,10 +56,10 @@ public class ItemBeltMeteor
 					}
 				}
 				
-				stack.set(DataComponentsTA.METEORING.get(), ++meteoring);
+				stack.set(DataComponentsTA.VARIABLE_INT.get(), ++meteoring);
 			} else if(meteoring != 0)
 			{
-				stack.set(DataComponentsTA.METEORING.get(), 0);
+				stack.set(DataComponentsTA.VARIABLE_INT.get(), 0);
 			}
 			return;
 		}
@@ -70,7 +70,7 @@ public class ItemBeltMeteor
 				consumeEnergy(player, stack);
 			meteorImpact(player);
 		}
-		if(meteoring != 0) stack.set(DataComponentsTA.METEORING.get(), 0);
+		if(meteoring != 0) stack.set(DataComponentsTA.VARIABLE_INT.get(), 0);
 	}
 	
 	private void meteorImpact(Player player)

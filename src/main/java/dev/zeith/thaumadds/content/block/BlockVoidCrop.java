@@ -1,7 +1,7 @@
 package dev.zeith.thaumadds.content.block;
 
 import dev.zeith.thaumadds.init.ItemsTA;
-import net.minecraft.core.BlockPos;
+import net.minecraft.core.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.*;
 import net.minecraft.world.level.*;
@@ -45,9 +45,12 @@ public class BlockVoidCrop
 	@Override
 	protected boolean canSurvive(BlockState pState, LevelReader pLevel, BlockPos pPos)
 	{
-		var soilDecision = pLevel.getBlockState(pPos.below()).canSustainPlant(pLevel, pPos.below(), net.minecraft.core.Direction.UP, pState);
+		var soilDecision = pLevel.getBlockState(pPos.below()).canSustainPlant(pLevel, pPos.below(), Direction.UP, pState);
 		if(!soilDecision.isDefault()) return soilDecision.isTrue();
-		return hasSufficientDark(pLevel, pPos) && super.canSurvive(pState, pLevel, pPos);
+		if(!hasSufficientDark(pLevel, pPos)) return false;
+		BlockPos blockpos = pPos.below();
+		BlockState belowBlockState = pLevel.getBlockState(blockpos);
+		return this.mayPlaceOn(belowBlockState, pLevel, blockpos);
 	}
 	
 	public static boolean hasSufficientDark(LevelReader pLevel, BlockPos pPos)

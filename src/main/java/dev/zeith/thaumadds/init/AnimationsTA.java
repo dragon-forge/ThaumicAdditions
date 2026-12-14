@@ -20,4 +20,7 @@ public interface AnimationsTA
 	
 	@RegistryName("crystal_bore")
 	IAnimationContainer CRYSTAL_BORE = IAnimationContainer.create();
+	
+	@RegistryName("mithminite_scythe")
+	IAnimationContainer MITHMINITE_SCYTHE = IAnimationContainer.create();
 }

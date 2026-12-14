@@ -8,17 +8,17 @@ import org.zeith.hammerlib.net.*;
 import java.util.*;
 
 @MainThreaded
-public class S2CShadowBeam
+public class S2CPacketShadowBeam
 		implements IPacket
 {
 	private List<Vec3> points = List.of();
 	private int color, lifespan;
 	
-	public S2CShadowBeam()
+	public S2CPacketShadowBeam()
 	{
 	}
 	
-	public S2CShadowBeam(List<Vec3> points, int color, int lifespan)
+	public S2CPacketShadowBeam(List<Vec3> points, int color, int lifespan)
 	{
 		this.points = List.copyOf(points);
 		this.color = color;

@@ -17,7 +17,7 @@ public class ParticleEssentiaShot
 		
 		this.lifetime = (int) (8.0 / (level.random.nextDouble() * 0.8 + 0.2));
 		
-		this.setSprite(sprites.get(level.random));
+		this.pickSprite(sprites);
 	}
 	
 	@Override

@@ -17,4 +17,7 @@ public interface SoundsTA
 	
 	@RegistryName("shadow_beam")
 	SoundEvent SHADOW_BEAM = SoundEvent.createVariableRangeEvent(InfoTA.id("shadow_beam"));
+	
+	@RegistryName("mithminite_scythe")
+	SoundEvent MITHMINITE_SCYTHE = SoundEvent.createVariableRangeEvent(InfoTA.id("mithminite_scythe"));
 }

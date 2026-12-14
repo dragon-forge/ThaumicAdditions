@@ -1,0 +1,30 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "spinner": {
+      "animation_length": 100,
+      "loop": true,
+      "bones": {
+        "projectile": {
+          "rotation": [
+            "180 - q.x_rot",
+            "q.y_rot",
+            0
+          ],
+          "position": [
+            0,
+            4,
+            0
+          ]
+        },
+        "spinner": {
+          "rotation": [
+            0,
+            "-q.anim_time * 800",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

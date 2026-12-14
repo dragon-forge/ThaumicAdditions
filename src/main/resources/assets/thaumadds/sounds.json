@@ -1,10 +1,17 @@
 {
-	"essentia_pistol_shoot": {
-		"sounds": ["thaumadds:essentia_pistol_shoot"]
-    },
+  "essentia_pistol_shoot": {
+    "sounds": [
+      "thaumadds:essentia_pistol_shoot"
+    ]
+  },
   "shadow_beam": {
     "sounds": [
       "thaumadds:shadow_beam"
     ]
-	}
+  },
+  "mithminite_scythe": {
+    "sounds": [
+      "thaumadds:mithminite_scythe"
+    ]
+  }
 }

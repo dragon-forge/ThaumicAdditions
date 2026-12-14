@@ -90,6 +90,9 @@ public interface ItemsTA
 	@RegistryName("adaminite_sword")
 	ItemAdaminiteSword ADAMINITE_SWORD = new ItemAdaminiteSword();
 	
+	@RegistryName("mithminite_scythe")
+	ItemMithminiteScythe MITHMINITE_SCYTHE = new ItemMithminiteScythe();
+	
 	@RegistryName("fragnant_pendant")
 	ItemFragnantPendant FRAGNANT_PENDANT = new ItemFragnantPendant();
 	

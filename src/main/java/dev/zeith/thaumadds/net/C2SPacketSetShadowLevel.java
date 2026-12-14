@@ -9,19 +9,19 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import org.zeith.hammerlib.net.*;
 
 @MainThreaded
-public class C2SSetShadowLevel
+public class C2SPacketSetShadowLevel
 		implements IPacket
 {
 	Holder<Enchantment> ench;
 	int action;
 	
-	public C2SSetShadowLevel(Holder<Enchantment> ench, int action)
+	public C2SPacketSetShadowLevel(Holder<Enchantment> ench, int action)
 	{
 		this.ench = ench;
 		this.action = action;
 	}
 	
-	public C2SSetShadowLevel()
+	public C2SPacketSetShadowLevel()
 	{
 	}
 	

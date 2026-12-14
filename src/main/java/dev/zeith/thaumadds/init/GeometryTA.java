@@ -20,4 +20,7 @@ public interface GeometryTA
 	
 	@RegistryName("crystal_bore")
 	IGeometryContainer CRYSTAL_BORE = IGeometryContainer.create();
+	
+	@RegistryName("mithminite_scythe")
+	IGeometryContainer MITHMINITE_SCYTHE = IGeometryContainer.create();
 }

@@ -27,9 +27,9 @@ public interface DataComponentsTA
 
 	@RegistryName("disable_armor_effect")
 	Registrar<DataComponentType<Boolean>> DISABLE_ARMOR_EFFECT = Registrar.dataComponentType(b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
-
-	@RegistryName("meteoring")
-	Registrar<DataComponentType<Integer>> METEORING = Registrar.dataComponentType(b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+	
+	@RegistryName("variable_int")
+	Registrar<DataComponentType<Integer>> VARIABLE_INT = Registrar.dataComponentType(b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 	
 	@RegistryName("stored")
 	Registrar<DataComponentType<StoredItem>> STORED = Registrar.dataComponentType(b -> b.persistent(StoredItem.CODEC).networkSynchronized(StoredItem.STREAM_CODEC));
@@ -45,4 +45,7 @@ public interface DataComponentsTA
 	
 	@RegistryName("all_armor_effects")
 	Registrar<DataComponentType<ArmorEffectList>> ALL_ARMOR_EFFECTS = ArmorEffectManager.ALL_ARMOR_EFFECTS;
+	
+	@RegistryName("swinging")
+	Registrar<DataComponentType<Boolean>> SWINGING = Registrar.dataComponentType(b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
 }

@@ -8,7 +8,7 @@ import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import dev.zeith.thaumadds.content.recipe.FluxConcentratorRecipe;
 import dev.zeith.thaumadds.content.recipe.input.FluxConcentratorRecipeInput;
 import dev.zeith.thaumadds.init.RecipeTypesTA;
-import dev.zeith.thaumadds.net.S2CSpawnFluxParticles;
+import dev.zeith.thaumadds.net.S2CPacketSpawnFluxParticles;
 import dev.zeith.thaumadds.util.BlockHelper;
 import it.unimi.dsi.fastutil.longs.*;
 import net.minecraft.core.*;
@@ -102,7 +102,7 @@ public class TileFluxConcentrator
 					visited.add(sel.asLong());
 				}
 				
-				Network.sendToArea(new HLTargetPoint(worldPosition, 32, level), new S2CSpawnFluxParticles(visited.toLongArray()));
+				Network.sendToArea(new HLTargetPoint(worldPosition, 32, level), new S2CPacketSpawnFluxParticles(visited.toLongArray()));
 			}
 			
 			if(!fluxed.isEmpty() && atTickRate(600) && rand.nextBoolean())

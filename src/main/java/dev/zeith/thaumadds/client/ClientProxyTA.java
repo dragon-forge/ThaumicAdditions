@@ -5,11 +5,10 @@ import dev.zeith.thaumadds.*;
 import dev.zeith.thaumadds.api.tile.ITintedTile;
 import dev.zeith.thaumadds.client.color.*;
 import dev.zeith.thaumadds.client.dev.DevResourcePack;
-import dev.zeith.thaumadds.client.particle.*;
-import dev.zeith.thaumadds.client.render.entity.RendererChester;
+import dev.zeith.thaumadds.client.render.entity.*;
 import dev.zeith.thaumadds.client.render.item.*;
-import dev.zeith.thaumadds.client.screen.tooltip.ClientTooltipAspectGrid;
 import dev.zeith.thaumadds.client.screen.*;
+import dev.zeith.thaumadds.client.screen.tooltip.ClientTooltipAspectGrid;
 import dev.zeith.thaumadds.compat.hammerlib.block.BlockLightContainer;
 import dev.zeith.thaumadds.content.block.BlockArcaneCake;
 import dev.zeith.thaumadds.content.item.ItemVisSalt;
@@ -41,7 +40,6 @@ public class ClientProxyTA
 		modBus.addListener(this::registerGuis);
 		modBus.addListener(this::registerTooltip);
 		modBus.addListener(this::registerEntityRenderers);
-		modBus.addListener(this::registerParticleProviders);
 		modBus.addListener(this::registerAtlases);
 		NeoForge.EVENT_BUS.addListener(this::reloadTags);
 		
@@ -62,13 +60,6 @@ public class ClientProxyTA
 		e.register(SheetsTA.SHADOW_ENCHANTMENT_ATLAS, InfoTA.id("shadow_enchantments"));
 	}
 	
-	private void registerParticleProviders(RegisterParticleProvidersEvent e)
-	{
-		e.registerSpriteSet(ParticlesTA.AURA_DISPERSER, ParticleAuraDisperser.Provider::new);
-		e.registerSpriteSet(ParticlesTA.ESSENTIA_SHOT, ParticleEssentiaShot.Provider::new);
-		e.registerSpecial(ParticlesTA.TINTED_ITEM_CRACK, new ParticleProviderTintedItem());
-	}
-	
 	private void registerTooltip(RegisterClientTooltipComponentFactoriesEvent e)
 	{
 		e.register(TooltipAspectGrid.class, ClientTooltipAspectGrid::of);
@@ -86,6 +77,7 @@ public class ClientProxyTA
 	{
 		e.registerEntityRenderer(EntitiesTA.CHESTER, RendererChester::new);
 		e.registerEntityRenderer(EntitiesTA.ESSENTIA_SHOT, NoopRenderer::new);
+		e.registerEntityRenderer(EntitiesTA.MITHMINITE_SCYTHE_PROJECTILE, RendererMithminiteScythe::new);
 	}
 	
 	private void reloadTags(TagsUpdatedEvent e)

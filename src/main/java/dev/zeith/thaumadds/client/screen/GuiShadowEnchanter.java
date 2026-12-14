@@ -5,7 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import dev.zeith.thaumadds.client.screen.flowgui.*;
 import dev.zeith.thaumadds.content.container.ContainerShadowEnchanter;
 import dev.zeith.thaumadds.init.SoundsTA;
-import dev.zeith.thaumadds.net.C2SSetShadowLevel;
+import dev.zeith.thaumadds.net.C2SPacketSetShadowLevel;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
@@ -62,13 +62,13 @@ public class GuiShadowEnchanter
 	public void levelUpSelected()
 	{
 		if(selected != null)
-			Network.sendToServer(new C2SSetShadowLevel(selected, 1));
+			Network.sendToServer(new C2SPacketSetShadowLevel(selected, 1));
 	}
 	
 	public void levelDownSelected()
 	{
 		if(selected != null)
-			Network.sendToServer(new C2SSetShadowLevel(selected, 2));
+			Network.sendToServer(new C2SPacketSetShadowLevel(selected, 2));
 	}
 	
 	@Override

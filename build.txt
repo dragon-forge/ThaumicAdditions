@@ -4,7 +4,7 @@ build_candidate=false
 
 # Mod dependencies (jei is not a requirement, but HammerLib is)
 jei_version=19.70.0.469
-hammeranims_version=21.1.59
+hammeranims_version=21.1.59.1
 microblocks=21.1.3
 
 # Persistent mod info

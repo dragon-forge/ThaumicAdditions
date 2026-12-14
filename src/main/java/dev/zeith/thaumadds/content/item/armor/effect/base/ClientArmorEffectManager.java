@@ -3,7 +3,7 @@ package dev.zeith.thaumadds.content.item.armor.effect.base;
 import dev.zeith.thaumadds.InfoTA;
 import dev.zeith.thaumadds.client.screen.tooltip.ClientArmorEffectMap;
 import dev.zeith.thaumadds.init.*;
-import dev.zeith.thaumadds.net.C2SToggleArmorEffect;
+import dev.zeith.thaumadds.net.C2SPacketToggleArmorEffect;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.*;
 import net.minecraft.client.resources.model.Material;
@@ -59,7 +59,7 @@ public class ClientArmorEffectManager
 		int slotIndex = screen.getMenu().slots.indexOf(slot);
 		if(slotIndex == -1) return;
 		
-		Network.sendToServer(new C2SToggleArmorEffect(slotIndex, effect.getRegistryName()));
+		Network.sendToServer(new C2SPacketToggleArmorEffect(slotIndex, effect.getRegistryName()));
 		ClientArmorEffectMap.toggle(stack, Minecraft.getInstance().player);
 		event.setCanceled(true);
 	}

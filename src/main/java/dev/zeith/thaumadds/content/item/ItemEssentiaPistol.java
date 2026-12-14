@@ -125,11 +125,11 @@ public final class ItemEssentiaPistol
 		int shift = (hs == HumanoidArm.RIGHT && handIn == InteractionHand.MAIN_HAND) || (hs == HumanoidArm.LEFT && handIn == InteractionHand.OFF_HAND) ? -90 : 90;
 
 		float yaw = pPlayer.getYRot() + shift, pitch = pPlayer.getXRot();
-		float f = Mth.cos(-yaw * Mth.DEG_TO_RAD);
-		float f1 = Mth.sin(-yaw * Mth.DEG_TO_RAD);
-		float f2 = -Mth.cos(-pitch * Mth.DEG_TO_RAD);
-		float f3 = Mth.sin(-pitch * Mth.DEG_TO_RAD);
-		Vec3 look = new Vec3(f1 * f2, f3, f * f2);
+		float zd = Mth.cos(-yaw * Mth.DEG_TO_RAD);
+		float xd = Mth.sin(-yaw * Mth.DEG_TO_RAD);
+		float pd = -Mth.cos(-pitch * Mth.DEG_TO_RAD);
+		float yd = Mth.sin(-pitch * Mth.DEG_TO_RAD);
+		Vec3 look = new Vec3(xd * pd, yd, zd * pd);
 		Vec3 actualLook = pPlayer.getLookAngle().scale(0.4);
 
 		shot.setPos(shot.getX() + look.x * 0.45 + actualLook.x, shot.getY() + actualLook.y, shot.getZ() + look.z * 0.45 + actualLook.z);

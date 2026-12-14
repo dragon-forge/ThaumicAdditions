@@ -7,17 +7,17 @@ import net.minecraft.util.RandomSource;
 import org.zeith.hammerlib.net.*;
 
 @MainThreaded
-public class S2CSpawnFluxParticles
+public class S2CPacketSpawnFluxParticles
 		implements IPacket
 {
 	protected long[] blockPositions;
 	
-	public S2CSpawnFluxParticles(long[] blockPositions)
+	public S2CPacketSpawnFluxParticles(long[] blockPositions)
 	{
 		this.blockPositions = blockPositions;
 	}
 	
-	public S2CSpawnFluxParticles()
+	public S2CPacketSpawnFluxParticles()
 	{
 	}
 	
