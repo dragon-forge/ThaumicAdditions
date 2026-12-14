@@ -17,10 +17,10 @@ public class ArmorEffectWarpWard
 		if(entity.tickCount % 40 == 0
 				&& entity instanceof ServerPlayer player
 				&& !entity.hasEffect(TTMobEffects.WARP_WARD)
-				&& ItemFragnantPendant.ODOUR_POWDER.canConsume(player.getInventory())
+				&& (entity.hasInfiniteMaterials() || ItemFragnantPendant.ODOUR_POWDER.canConsume(player.getInventory()))
 		)
 		{
-			if(entity.getRandom().nextBoolean())
+			if(entity.getRandom().nextBoolean() && !entity.hasInfiniteMaterials())
 				ItemFragnantPendant.ODOUR_POWDER.consume(player.getInventory());
 			ThaumicHelper.applyWarpWard(player);
 		}
