@@ -444,7 +444,7 @@ public class RecipesTA
 		 .result(CRYSTAL_BORE)
 		 .gated(InfoTA.id("crystal_bore"))
 		 .register();
-
+		
 		e.infusion().instability(4)
 		 .catalyst(Blocks.DISPENSER)
 		 .addAll(TTItems.MECHANISM_COMPLEX, salt(AURAM), salt(ALKIMIA), TTItems.PLANT_SHIMMERLEAF, TTItems.MORPHIC_RESONATOR, salt(FLUCTUS), salt(DRACO), TTItemTags.NITORS)
@@ -483,6 +483,14 @@ public class RecipesTA
 		 .aspect(ALIENIS, 40).aspect(IGNIS, 80).aspect(METALLUM, 300).aspect(SENSUS, 50)
 		 .result(VOID_ELEMENTAL_PICKAXE)
 		 .gated(InfoTA.id("void_elemental_pickaxe"))
+		 .register();
+		
+		e.infusion().instability(6)
+		 .catalyst(TTItems.ELEMENTAL_SWORD)
+		 .addAll(TTItems.PRIMORDIAL_PEARL, TTItemTags.PLATES_VOID_METAL, TTItemTags.PLATES_VOID_METAL)
+		 .aspect(ALIENIS, 40).aspect(AVERSIO, 80).aspect(METALLUM, 300).aspect(VENTUS, 50)
+		 .result(VOID_ELEMENTAL_SWORD)
+		 .gated(InfoTA.id("void_elemental_sword"))
 		 .register();
 	}
 	

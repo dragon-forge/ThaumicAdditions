@@ -1,0 +1,58 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:void_elemental_sword",
+  "parents": [
+    "thaumadds:base_eldritch",
+    "thaumaturge:elemental_tools"
+  ],
+  "column": -6,
+  "row": 8,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:void_elemental_sword"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:void_elemental_sword.1",
+      "warp": 2,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:void_elemental_sword.2",
+      "recipes": [
+        "thaumadds:void_elemental_sword"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:exitium",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:ventus",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

@@ -5,7 +5,7 @@ import dev.zeith.thaumadds.init.*;
 import dev.zeith.thaumadds.util.ComponentHelper;
 import lombok.experimental.UtilityClass;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 
@@ -20,6 +20,7 @@ public final class VoidElementalTools
 		ComponentHelper.replaceToolTier(e, ItemsTA.VOID_ELEMENTAL_AXE, TiersTA.VOID_ELEMENTAL, 5.0F, -3.0F);
 		ComponentHelper.replaceToolTier(e, ItemsTA.VOID_ELEMENTAL_SHOVEL, TiersTA.VOID_ELEMENTAL, 1.5F, -3.0F);
 		ComponentHelper.replaceToolTier(e, ItemsTA.VOID_ELEMENTAL_HOE, TiersTA.VOID_ELEMENTAL, -3.0F, 0.0F);
+		ComponentHelper.replaceToolTier(e, ItemsTA.VOID_ELEMENTAL_SWORD, TiersTA.VOID_ELEMENTAL, 3.0F, -1.6F, SwordItem.createToolProperties());
 	}
 	
 	public static void repair(Level level, BlockPos pos, ItemStack stack)

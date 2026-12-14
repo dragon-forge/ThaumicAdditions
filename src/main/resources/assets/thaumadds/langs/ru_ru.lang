@@ -150,6 +150,7 @@ item.thaumadds.void_fruit=Фрукт пустоты
 item.thaumadds.void_elemental_pickaxe=Пустотная кирка раскалённого ядра
 item.thaumadds.void_elemental_axe=Пустотный топор ручья
 item.thaumadds.void_elemental_shovel=Пустотная лопата землекопа
+item.thaumadds.void_elemental_sword=Void Sword of the Zephyr
 item.thaumadds.striding_belt=Пояс странника
 item.thaumadds.meteor_belt=Пояс метеора
 item.thaumadds.crystal_water_bucket=Crystal Water Bucket
@@ -470,6 +471,10 @@ research_stage.thaumadds:void_elemental_pickaxe.2=Это кажется непр
 research_name.thaumadds:void_elemental_axe=Пустотный топор потока
 research_stage.thaumadds:void_elemental_axe.1=Рубка лесов упростилась с изобретением топора потока, но что если я смогу добавить к нему пустотный металл?
 research_stage.thaumadds:void_elemental_axe.2=Я думаю, что составить изначальную формулу для обработки инструментов пустотным металлом не так уж и сложно. Что я знаю наверняка, это определенно достойное обновление при правильном использовании.
+
+research_name.thaumadds:void_elemental_sword=Void Sword of the Zephyr
+research_stage.thaumadds:void_elemental_sword.1=The Sword of the Zephyr already carries a remarkable power, but its edge still wears with every battle... Reinforcing it with Void Metal may be the first step toward something far better.
+research_stage.thaumadds:void_elemental_sword.2=The Void Metal has given the old sword a stronger edge, but I have decided to push further. Infusing it with a primordial shard has let it draw from the nearby §daura§r and mend its own metal, making it effectively unbreakable.<LINE>For posterity's sake, I'll re-write the functions of the lesser weapon that this Void one improves upon:<BR>The Void Sword of the Zephyr strikes with the force of the wind, sending foes flying with each hit. Its Arcing infusion enchantment also lets it chain attacks between nearby enemies. Alongside these powers, it will repair itself from the aura over time.
 
 research_name.thaumadds:traveller_belt=Пояс путешественника
 research_stage.thaumadds:traveller_belt.1=После открытия сапог путешественника, они приобрели ключевое значение для освоения новых земель. Но к сожалению, иногда можно наткнуться на толпу мобов, а сапоги плохо защищают своего носителя.

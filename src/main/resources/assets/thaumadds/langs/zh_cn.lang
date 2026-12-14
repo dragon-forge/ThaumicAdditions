@@ -150,6 +150,7 @@ item.thaumadds.void_fruit=虚空果实
 item.thaumadds.void_elemental_pickaxe=虚空炽心镐
 item.thaumadds.void_elemental_axe=虚空奔流斧
 item.thaumadds.void_elemental_shovel=虚空后土铲
+item.thaumadds.void_elemental_sword=Void Sword of the Zephyr
 item.thaumadds.striding_belt=腾跃腰带
 item.thaumadds.meteor_belt=陨星腰带
 item.thaumadds.crystal_water_bucket=Crystal Water Bucket
@@ -470,6 +471,10 @@ research_stage.thaumadds:void_elemental_pickaxe.2=这感觉不对..我认为某�
 research_name.thaumadds:void_elemental_axe=虚空奔流斧
 research_stage.thaumadds:void_elemental_axe.1=奔流斧能够砍倒一整棵树，因此砍伐森林变得更加容易。我可能需要思考一种强化方法使其变得更坚韧。我确信我所钟爱的虚空金属便是其解决方案！
 research_stage.thaumadds:void_elemental_axe.2=我认为，将注魔工具的常用元始配方与虚空金属组合在一起并不难。我所知道可确定的是，只要使用得当，这绝对值得被提升。
+
+research_name.thaumadds:void_elemental_sword=Void Sword of the Zephyr
+research_stage.thaumadds:void_elemental_sword.1=The Sword of the Zephyr already carries a remarkable power, but its edge still wears with every battle... Reinforcing it with Void Metal may be the first step toward something far better.
+research_stage.thaumadds:void_elemental_sword.2=The Void Metal has given the old sword a stronger edge, but I have decided to push further. Infusing it with a primordial shard has let it draw from the nearby §daura§r and mend its own metal, making it effectively unbreakable.<LINE>For posterity's sake, I'll re-write the functions of the lesser weapon that this Void one improves upon:<BR>The Void Sword of the Zephyr strikes with the force of the wind, sending foes flying with each hit. Its Arcing infusion enchantment also lets it chain attacks between nearby enemies. Alongside these powers, it will repair itself from the aura over time.
 
 research_name.thaumadds:traveller_belt=旅者腰带
 research_stage.thaumadds:traveller_belt.1=发现旅行者之靴后，它们对于探索新大陆变得至关重要。然而有时可能会遇上经过的步履蹒跚的怪物，而这靴子不利于保护穿戴者。

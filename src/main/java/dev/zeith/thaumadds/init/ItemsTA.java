@@ -1,7 +1,6 @@
 package dev.zeith.thaumadds.init;
 
 import com.google.common.collect.Sets;
-import com.leclowndu93150.thaumaturge.content.equipment.TTMaterials;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import dev.zeith.thaumadds.ThaumicAdditions;
 import dev.zeith.thaumadds.api.item.*;
@@ -129,19 +128,23 @@ public interface ItemsTA
 	
 	@RegistryName("void_elemental_shovel")
 	ItemVoidElementalShovel VOID_ELEMENTAL_SHOVEL = new ItemVoidElementalShovel(
-			new Item.Properties().attributes(DiggerItem.createAttributes(TTMaterials.TOOL_ELEMENTAL, 1.5F, -3.0F)).rarity(Rarity.RARE));
+			new Item.Properties().attributes(DiggerItem.createAttributes(TiersTA.VOID_ELEMENTAL, 1.5F, -3.0F)).rarity(Rarity.RARE));
 	
 	@RegistryName("void_elemental_pickaxe")
 	ItemVoidElementalPickaxe VOID_ELEMENTAL_PICKAXE = new ItemVoidElementalPickaxe(
-			new Item.Properties().attributes(DiggerItem.createAttributes(TTMaterials.TOOL_ELEMENTAL, 1.0F, -2.8F)).rarity(Rarity.RARE));
+			new Item.Properties().attributes(DiggerItem.createAttributes(TiersTA.VOID_ELEMENTAL, 1.0F, -2.8F)).rarity(Rarity.RARE));
 	
 	@RegistryName("void_elemental_axe")
 	ItemVoidElementalAxe VOID_ELEMENTAL_AXE = new ItemVoidElementalAxe(
-			new Item.Properties().attributes(DiggerItem.createAttributes(TTMaterials.TOOL_ELEMENTAL, 5.0F, -3.0F)).rarity(Rarity.RARE));
+			new Item.Properties().attributes(DiggerItem.createAttributes(TiersTA.VOID_ELEMENTAL, 5.0F, -3.0F)).rarity(Rarity.RARE));
 	
 	@RegistryName("void_elemental_hoe")
 	ItemVoidElementalHoe VOID_ELEMENTAL_HOE = new ItemVoidElementalHoe(
-			new Item.Properties().attributes(HoeItem.createAttributes(TTMaterials.TOOL_ELEMENTAL, -3.0F, 0.0F)).rarity(Rarity.RARE));
+			new Item.Properties().attributes(HoeItem.createAttributes(TiersTA.VOID_ELEMENTAL, -3.0F, 0.0F)).rarity(Rarity.RARE));
+	
+	@RegistryName("void_elemental_sword")
+	ItemVoidElementalSword VOID_ELEMENTAL_SWORD = new ItemVoidElementalSword(
+			new Item.Properties().attributes(SwordItem.createAttributes(TiersTA.VOID_ELEMENTAL, 3.0F, -2.4F)).rarity(Rarity.RARE));
 	
 	@RegistryName("chester")
 	ItemChester CHESTER = new ItemChester();
