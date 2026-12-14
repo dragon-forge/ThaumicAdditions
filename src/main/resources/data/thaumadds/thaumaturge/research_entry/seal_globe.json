@@ -1,0 +1,48 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:seal_globe",
+  "parents": [
+    "thaumadds:seal_symbols"
+  ],
+  "column": -4,
+  "row": -10,
+  "meta": [
+    "hidden",
+    "hex"
+  ],
+  "icons": [
+    "thaumadds:seal_globe"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:seal_globe.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumaturge:vis_resonator",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:seal_globe.2"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

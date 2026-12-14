@@ -1,0 +1,57 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:mithminite_boots",
+  "parents": [
+    "thaumadds:mithminite_fabric",
+    "thaumaturge:boots_traveller"
+  ],
+  "column": 7,
+  "row": -10,
+  "meta": [
+    "spiky",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:armor/mithminite_boots"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:mithminite_boots.1",
+      "warp": 5,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 2
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumadds:mithminite_fabric",
+          "amount": 1
+        },
+        {
+          "items": "thaumaturge:traveller_boots",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:mithminite_boots.2",
+      "recipes": [
+        "thaumadds:armor/mithminite_boots"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

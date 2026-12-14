@@ -1,0 +1,7 @@
+{
+  "parent": "thaumaturge:block/jar_normal",
+  "textures": {
+    "side": "thaumadds:block/mithminite_jar_side",
+    "top": "thaumadds:block/mithminite_jar_top"
+  }
+}

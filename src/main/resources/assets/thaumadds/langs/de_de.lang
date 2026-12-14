@@ -1,0 +1,502 @@
+# Thaumic Additions Translation File
+
+creative_tab.thaumadds.root=Thaumic Additions: Reconstructed
+research_category.thaumadds.main=Thaumische Ergänzungen
+
+aspect.thaumadds.caeles=Caeles
+aspect.thaumadds.draco=Draco
+aspect.thaumadds.exitium=Exitium
+aspect.thaumadds.fluctus=Fluctus
+aspect.thaumadds.imperium=Imperium
+aspect.thaumadds.infernum=Infernum
+aspect.thaumadds.sonus=Sonus
+aspect.thaumadds.ventus=Ventus
+aspect.thaumadds.visum=Visum
+aspect.thaumadds.gula=Gula
+
+aspect.thaumadds.caeles.desc=Gott, Superkraft
+aspect.thaumadds.draco.desc=Drache
+aspect.thaumadds.exitium.desc=Zerstörung, Schaden
+aspect.thaumadds.fluctus.desc=Welle, Wogen
+aspect.thaumadds.imperium.desc=Kontrolle, Manipulation
+aspect.thaumadds.infernum.desc=Hölle, Dämonen
+aspect.thaumadds.sonus.desc=Ton, Lärm
+aspect.thaumadds.ventus.desc=Luft, Wind
+aspect.thaumadds.visum.desc=Blick, Sehen
+aspect.thaumadds.gula.desc=Gluttony
+
+##BLOCKS##
+
+block.thaumadds.mithrillium_smelter=Mithrill Essentia-Schmelze
+block.thaumadds.mithminite_smelter=Mithminit Essentia-Schmelze
+block.thaumadds.adaminite_smelter=Adaminit Essentia-Schmelze
+block.thaumadds.essentia_combiner=Essentia Kombinator
+block.thaumadds.aura_charger=Aura-Ladegerät
+block.thaumadds.crystal_crusher=Kristall-Brecher
+block.thaumadds.aura_disperser=Aura Verteiler
+block.thaumadds.crystal_bore=Kristallbohrer
+block.thaumadds.entity_summoner=Wesensbeschwörer
+block.thaumadds.puriflower=Reinheitsblume
+block.thaumadds.crystal_block=@ASPECT Kristallblock
+block.thaumadds.brass_jar=Messing-Versiegeltes Glas
+block.thaumadds.thaumium_jar=Thaumiumverstärktes Glas
+block.thaumadds.eldritch_jar=Leeren-Verstärktes Glas
+block.thaumadds.mithrillium_jar=Mithrill-Verstärktes Glas
+block.thaumadds.adaminite_jar=Adaminit-Verstärktes Glas
+block.thaumadds.mithminite_jar=Mithminit Glas
+block.thaumadds.growth_chamber=Kristallzüchtungskammer
+block.thaumadds.dawn_totem=Totem der Morgenröte
+block.thaumadds.twilight_totem=Totem der Abenddämmerung
+block.thaumadds.dusk_totem=Totem of Dusk [NYI]
+block.thaumadds.seal=Arkanes Siegel
+block.thaumadds.seal.desc=Farbe: @COLOR
+block.thaumadds.arcane_cake=Arkaner Kuchen
+block.thaumadds.flux_concentrator=Flux Concentrator
+block.thaumadds.shadow_enchanter=Shadow Enchanter
+block.thaumadds.thaumic_lectern=Thaumonomicon Lectern
+block.thaumadds.essentia_sink=Essentia Sink
+block.thaumadds.void_anvil=Void Anvil
+block.thaumadds.mithrillium_block=Mithrillium Block
+block.thaumadds.adaminite_block=Adaminite Block
+block.thaumadds.mithminite_block=Mithminite Block
+block.thaumadds.iron_framed_greatwood=Iron Framed Greatwood
+block.thaumadds.amber_lamp=Amber Lamp
+block.thaumadds.brass_plated_silverwood=Brass Plated Silverwood
+block.thaumadds.taintwood_planks=Taintwood Planks
+block.thaumadds.taintkin=Taintkin
+block.thaumadds.taintkin_carved=Carved Taintkin
+block.thaumadds.taintkin_lit=Taint o' Lantern
+block.thaumadds.chiseled_amber_block=Chiseled Amber Block
+block.thaumadds.chiseled_greatwood=Chiseled Greatwood
+block.thaumadds.crystal_lamp=Crystal Lamp
+block.thaumadds.void_crop=Void Crop
+block.thaumadds.darkness_generator=Darkness Generator
+
+##########
+
+
+
+##ITEMS##
+
+item.thaumadds.mithrillium_nugget=Mithrill Nugget
+item.thaumadds.adaminite_nugget=Adaminit Nugget
+item.thaumadds.mithminite_nugget=Mithminite Nugget
+item.thaumadds.mithrillium_ingot=Mithrill Barren
+item.thaumadds.adaminite_ingot=Adaminit Barren
+item.thaumadds.mithminite_ingot=Mithminit Barren
+item.thaumadds.mithrillium_plate=Mithrill Plate
+item.thaumadds.adaminite_plate=Adaminit Plate
+item.thaumadds.mithminite_plate=Mithminit Plate
+item.thaumadds:vis_salt=Vis Salz
+item.thaumadds.zeith_fur=Blue Wolf Fur
+item.thaumadds.zeith_fur.tip=Drops from a mystical feral
+item.thaumadds.dna_sample=Wesenszelle
+item.thaumadds.dna_sample.blank=Leer
+item.thaumadds.dna_sample.entity=Wesen
+item.thaumadds.recharge_charm=Auflade Zauber
+item.thaumadds.recharge_charm.tooltip0=NOCH kein Rezept/Forschung!
+item.thaumadds.seal_symbol=Siegelsymbol: %s
+item.thaumadds.seal_globe=Siegelkugel
+item.thaumadds.knowledge_tome=Foliant des Teilens
+item.thaumadds.knowledge_tome.desc1=Speichert das Wissen von %s's (%s discoveries)
+item.thaumadds.knowledge_tome.desc2=Gespeichert bei % s
+item.thaumadds.odour_powder=Geruchspulver
+item.thaumadds.fragnant_pendant=Fragnant Pendant
+item.thaumadds.chester=Chester
+item.thaumadds.bone_eye=Knochenauge
+item.thaumadds.vis_pod=%s Vis Pod
+item.thaumadds.vis_seeds=%s Vis Seeds
+item.thaumadds.adaminite_fabric=Adaminite Fabric
+item.thaumadds.mithminite_fabric=Mithminite Fabric
+item.thaumadds.vis_scribing_tools=Vis Scribing Tools
+item.thaumadds.armor.mithminite_hood=Mithminite Hood
+item.thaumadds.armor.mithminite_robe=Mithminite Robe
+item.thaumadds.armor.mithminite_belt=Mithminite Belt
+item.thaumadds.armor.mithminite_boots=Mithminite Boots
+item.thaumadds.armor.adaminite_hood=Adaminite Hood
+item.thaumadds.armor.adaminite_robe=Adaminite Robe
+item.thaumadds.armor.adaminite_belt=Adaminite Belt
+item.thaumadds.armor.adaminite_boots=Adaminite Boots
+item.thaumadds.mithrillium_resonator=Mithrillium Resonator
+item.thaumadds.levitation_device=Flight Device
+item.thaumadds.void_thaumometer=Void Thaumometer
+item.thaumadds.wormhole_mirror=Wormhole Mirror
+item.thaumadds.void_elemental_hoe=Void Hoe of Growth
+item.thaumadds.phantom_ink_phial=Phial of Phantom Ink
+item.thaumadds.void_seed=Void Seed
+item.thaumadds.shadow_beam_staff=Shadow Beam Staff
+item.thaumadds.essentia_pistol=Essentia Pistol
+item.thaumadds.disenchant_fabric=Fabric of Disenchantment
+item.thaumadds.crystal_bag=Crystal Bag
+item.thaumadds.blue_wolf_mask=Blue Wolf Mask
+item.thaumadds.blue_wolf_body=Blue Wolf Body
+item.thaumadds.blue_wolf_legs=Blue Wolf Legs
+item.thaumadds.blue_wolf_feetpaws=Blue Wolf Paws
+item.thaumadds.blue_bone=Blue Bone
+item.thaumadds.the_beheader=The Beheader
+item.thaumadds.adaminite_sword=Adaminite Sword
+item.thaumadds.traveller_belt=Belt of the Traveller
+item.thaumadds.mithminite_scythe=Mithminite Scythe
+item.thaumadds.mithminite_blade=Mithminite Blade
+item.thaumadds.mithminite_handle=Mithminite Handle
+item.thaumadds.mithrillium_cap_inert=Inert Mithrillium Cap
+item.thaumadds.adaminite_cap_inert=Inert Adaminite Cap
+item.thaumadds.mithminite_cap_inert=Inert Mithminite Cap
+item.thaumadds.mithrillium_cap=Charged Mithrillium Cap
+item.thaumadds.adaminite_cap=Charged Adaminite Cap
+item.thaumadds.mithminite_cap=Charged Mithminite Cap
+item.thaumadds.adaminitewood_rod=Adaminitewood Rod
+item.thaumadds.void_fruit=Void Fruit
+item.thaumadds.void_elemental_pickaxe=Void Pickaxe of the Core
+item.thaumadds.void_elemental_axe=Void Axe of the Stream
+item.thaumadds.void_elemental_shovel=Void Shovel of the Earthmover
+item.thaumadds.striding_belt=Striding Belt
+item.thaumadds.meteor_belt=Belt of the Meteor
+item.thaumadds.crystal_water_bucket=Crystal Water Bucket
+
+#########
+
+
+
+##ENTITIES##
+
+entity.thaumadds.chester=Chester
+entity.thaumadds.essentia_shot=Essentia Effect
+entity.thaumadds.blue_wolf=Blue Wolf
+
+##########
+
+
+
+##FLUIDS##
+
+fluid_type.thaumadds.crystal_water=Kristallwasser
+
+##########
+
+
+
+##POTIONS##
+
+potion.thaumadds:sound_sensitivity=Geräuschempfindlichkeit
+
+##########
+
+
+
+##ARMOR EFECTS##
+
+armor_effect.thaumadds.night_vision=Night Vision
+armor_effect.thaumadds.warp_ward=Warp Ward
+armor_effect.thaumadds.water_breathing=Water Breathing
+armor_effect.thaumadds.mending=Mending
+armor_effect.thaumadds.farmland_care=Farmland Care
+armor_effect.thaumadds.fire_protection=Fire Immunity
+armor_effect.thaumadds.fall_protection=Fall Immunity
+armor_effect.thaumadds.negate_fov_changes=No FOV change
+armor_effect.thaumadds.creative_flight=Flight
+armor_effect.thaumadds.step_assist=Step Assist
+armor_effect.thaumadds.mithminite_luck=Luck
+armor_effect.thaumadds.mithminite_movement_speed=Speed
+armor_effect.thaumadds.mithminite_swim_speed=Swim Speed
+armor_effect.thaumadds.mithminite_health=Extra Health
+armor_effect.thaumadds.mithminite_debuff_neutralizer=Debuff Neutralizer
+armor_effect.thaumadds.mithminite_boots_boost=Acceleration
+armor_effect.thaumadds.mithminite_boots_jump_boost=Jump Boost
+
+##########
+
+
+
+##MISC MESSAGES##
+
+gui.thaumadds.flux_rift.collapsing=Collapsing...
+
+chat.thaumadds.chester.stay=Der Chester wird hier bleiben.
+chat.thaumadds.chester.follow=Der Chester wird dir folgen.
+chat.thaumadds.chester.not_master=Du bist nicht mein Meister.
+
+tooltip.thaumadds.vis_salt=Vis: %s / %s
+tooltip.thaumadds.phantom=Phantom
+tooltip.thaumadds.essentia_pistol.shoot=%s Vis/Shot
+tooltip.thaumadds.cb_sort_rule.0=Sort by name (A->Z)
+tooltip.thaumadds.cb_sort_rule.1=Sort by name (Z->A)
+tooltip.thaumadds.cb_sort_rule.2=Sort by quantity (Descending)
+tooltip.thaumadds.cb_sort_rule.3=Sort by quantity (Ascending)
+
+#################
+
+
+
+##RESEARCH##
+
+research_name.thaumadds:thaumadds=Thaumische Ergänzungen
+research_stage.thaumadds:thaumadds.1=Ich habe eine sehr seltsame Theorie, die mir auf meiner thaumischen Reise zu helfen scheint. Es scheint, dass ich später offensichtliche Dinge finden werde, an die ich ohne diese seltsame Beobachtung nicht einmal denken kann ...
+research_stage.thaumadds:thaumadds.2=Ich werde Folgendes notieren: Thaumische Ergänzungen ist eine magische Erweiterung meiner Fähigkeiten, die mir in vielerlei Hinsicht helfen wird. Wie habe ich das nochmal gefunden?
+
+research_name.thaumadds:vis_salt=Vis Salze
+research_stage.thaumadds:vis_salt.1=Ich habe mich immer gefragt, wie Vis-Kristalle schmecken ... Wenn man bedenkt, dass Kristalle zerbrechlich sind, können sie eventuell leicht zu Salz zerkleinert werden? Nach meiner Theorie kann dies nur funktionieren ...
+research_stage.thaumadds:vis_salt.2=Gah! Das Salz, das ich gerade mit meinen Händen gemacht habe, war so instabil, dass es irgendwie verschwunden ist ?! Möglicherweise muss ich es noch einmal versuchen. Dafür muss ich von einer hohen Stelle auf einen Kristall springen, der auf den Boden gefallen ist.
+research_stage.thaumadds:vis_salt.3=My theory seemed to be correct, in some regards. I've created a semi-stable salt, with a... lets just say, 'unique' taste. It's safe to assume though that most will be edible - and, if their aspects have any relation to their effects, perhaps even beneficial, or dangerous. <LINE>For further reference, the process is both lossy and somewhat painful on my legs: §lI'll need to jump from 15 or more blocks onto the crystals, of which there should be at LEAST two§r, considering the lossy nature of breaking them apart under my feet.<BR>I can combine the resulting salt with foods to apply varying effects, or to itself for the sake of storage/combinations of effects.
+
+research_name.thaumadds:mithrillium=Mithrill Metall
+research_stage.thaumadds:mithrillium.1=Ich glaube, ich habe eine Verbesserung für Leermetall gefunden. Dieses neue Metall regeneriert sich nicht nur schneller, es scheint auch mit hohen thaumischen Schwingungen zu pulsieren. Ich sollte mehr experimentieren. Ich weiß, dass dieses Metall es wert ist.
+research_stage.thaumadds:mithrillium.2=Huh! Dieses seltsame neue Metall ist sehr ungewöhnlich, selbst wenn man versteht, wie Leermetall funktioniert! Das Buch spricht seinen Namen als "Mithrill Metall" aus ... Ich denke, dass es ein gutes Material sein könnte, um mein arkanes Zubehör zu verbessern. Aber was genau kann ich damit machen? Seems like upgrading morphic resonator is easy with it. I am going to bookmark the recipe, perhaps I'll need it in the future?
+
+research_name.thaumadds:mithminite=Mithminit Metall
+research_stage.thaumadds:mithminite.1=Adaminit hat sich als sehr starkes Metall erwiesen und kann verrückte Dinge wie Adaminit-Schmelzöfen produzieren. Aber ich denke, es zeigt nicht, seine gesamte Kraft. Ich habe eine Idee, das zu lösen. Ich kann versuchen, es mit ein paar Stücken Mithrill und ein paar Tropfen Quecksilber zu verschmelzen.
+research_stage.thaumadds:mithminite.2=Mein Experiment war ein Erfolg! Ich habe ein neues Metall hergestellt, das Adaminit ist, aber ich kann sein volles Potenzial offenbaren. Hm ... Was soll ich damit entdecken?
+
+research_name.thaumadds:adaminite=Adaminit Metall
+research_stage.thaumadds:adaminite.1=Mithrill Metall ist eine sehr seltsame Substanz, aber ich bin mir sicher, dass sie noch weiter verbessert werden könnte. Ich werde versuchen zu experimentieren und vielleicht werde ich in der Lage sein zu wissen, was das beste ist.
+research_stage.thaumadds:adaminite.2=Meine Experimente waren erfolgreich! Das Buch nennt diese neue Kreation "Adaminit". Ich werde verrückt. Ich habe von Ichor gehört, dem Blut der Götter, aber ich denke, dass dieses Metall viel besser als Ichor ist, selbst wenn es irgendwo auf dieser Welt existiert.
+
+research_name.thaumadds:mithrillium_smelter=Mithrill Essentia-Schmelze
+research_stage.thaumadds:mithrillium_smelter.1=Ich habe eine Theorie über die Verwendung von Mithrillium zur Aufwertung meiner Leermetall Essentia-Schmelze. Ich denke, dass dieses Upgrade weniger Essentia verlieren wird als die Leermetallschmelze (etwa 5% Verlust).
+research_stage.thaumadds:mithrillium_smelter.2=Das war es auf jeden Fall wert! Mithrillium-Metall scheint die Masse an Ort und Stelle zu halten und alles verlustfrei umzuwandeln.
+
+research_name.thaumadds:adaminite_smelter=Adaminit Essentia-Schmelze
+research_stage.thaumadds:adaminite_smelter.1=Der Mithrill Schmelzofen ist definitiv bereits die beste Schmelze. Aber vielleicht könnte ich es extra Essentia aus der Masse extrahieren lassen? Ich muss noch ein bisschen mehr damit experimentieren.
+research_stage.thaumadds:adaminite_smelter.2=Ja! Adaminit scheint gut und effizient zu funktionieren! Die Adaminit Essentia-Schmelze hat eine Chance von  20% das Essentia zu erhöhen. Dies bedeutet, dass ich möglicherweise weniger schmelzen muss.
+
+research_name.thaumadds:mithminite_smelter=Mithmini Essentia-Schmelze
+research_stage.thaumadds:mithminite_smelter.1=Ich möchte die Qualität der Adaminitschmelze verbessern, sie schneller machen und häufiger zusätzliche Essentien produzieren. Ich weiß, dass Mithminit helfen kann und ich muss sicherstellen, dass ich richtig denke. Mit einem kleinen Experiment.
+research_stage.thaumadds:mithminite_smelter.2=This expense doesn't quite feel worth it, honestly. I suppose the new Mithminite smeltery is faster and has a higher extra output (+50%), but the insane cost makes it of questionable use unless I can spare the materials. I suppose if the time comes, it will be here.
+
+research_name.thaumadds:brass_jar=Messing-Versiegeltes Glas
+research_stage.thaumadds:brass_jar.1=Versiegelte Gläser sind hübsch und groß, aber sie beinhalten nur zweihundertfünfzig Essentia. Ich kann eine leichte Steigerung erzielen, indem ich es mit Messing verbessere.
+research_stage.thaumadds:brass_jar.2=Ich habs geschafft! Messing-Versiegelte Gläser halten ein bisschen mehr. Es ist kein bedeutendes Upgrade, aber ich bin mir sicher, dass dies noch weiter verbessert werden kann.
+
+research_name.thaumadds:thaumium_jar=Thaumiumverstärkte Gläser
+research_stage.thaumadds:thaumium_jar.1=Messing ist zwar schön und gut und es vergrößert das Glas ein wenig, aber ich brauche einen viel größeren Speicher und ich muss mehr Experimente machen. Vielleicht mit Thaumium?
+research_stage.thaumadds:thaumium_jar.2=Lief wie am Schnürchen! Thaumium-Verstärkte Gläser sind eine etwas bedeutendere Erhöhung der Lagerfähigkeit. Das Buch sagt, dass dieses neue Glas ungefähr dreihundertfünfzig Essentien enthalten kann. Mir gefällt eigentlich, wohin das jetzt geht!
+
+research_name.thaumadds:eldritch_jar=Leeren-Verstärkte Gläser
+research_stage.thaumadds:eldritch_jar.1=Thaumium ist vielleicht eine gute Wahl, um flüssige Essentien kompakter zu lagern, aber ich denke, das reicht möglicherweise nicht aus. Ich muss mit Leermetall experimentieren. Wer weiß schon was passieren wird?
+research_stage.thaumadds:eldritch_jar.2=Die Struktur der Leermetallplatte scheint den Speicher auf fünfhundert zu erweitern! Ich stelle mir diese Gläser in meinem Labor vor ... Aber sie werden jetzt ein bisschen teuer, oder?
+
+research_name.thaumadds:mithrillium_jar=Mithrillium-Verstärkte Gläser
+research_stage.thaumadds:mithrillium_jar.1=Leermetall war eine gute Wahl, um große Mengen Essentia aufzubewahren, aber die Zeit ist gekommen. Ich brauche wieder eine bessere Aufbewahrung! Ich erinnere mich daran, dass Mithrill ein sehr gutes Metall ist und ich erinnere mich definitiv daran, dass es besser ist als Leermetall. Ich muss das weiter studieren ...
+research_stage.thaumadds:mithrillium_jar.2=Das Aufrüsten eines Leermetall Glases zu einem Mithrill Glass war definitiv einige Zeit und Mühe wert. In diesem neuen Baby stecken Tausend Essentien, was es so unglaublich macht wie Urperlen! Ich kann mir einfach nicht vorstellen, wie dicht die Essentia an einem so kleinen Ort aufbewahrt wird!
+
+research_name.thaumadds:adaminite_jar=Adaminit-Verstärkte Gläser
+research_stage.thaumadds:adaminite_jar.1=Dieses Mithrillium-Upgrade war sehr wundervoll, aber ich denke, dass Adaminit Essentia besser halten kann als alles, was ich derzeit kenne. Dies kann eine schlechte und auch teure Idee sein, da dies eine Menge Kämpfe erfordern kann.
+research_stage.thaumadds:adaminite_jar.2=Adaminit ist etwas ganz Besonderes! Ich denke, dass dieses Gefäß zweitausend Punkte Essentia enthalten kann, was dies zu einem sehr dichten Punkt im Raum macht.
+research_stage.thaumadds:adaminite_jar.3=After further testing with the final prototype, I've been met with a new concern. The condensation of most aspects is fine, but condensing §oVitium§r down that much on even a testing scale has had disastrous results. If I filled this to capacity with it, it'd probably mean quite the explosion - and losing all the materials I invested into this jar.
+
+research_name.thaumadds:mithminite_jar=Mithminit Gläser
+research_stage.thaumadds:mithminite_jar.1=Jetzt, da ich weiß, dass Adaminit mit Mithrillium und etwas Quecksilber gerweckt werden kann, muss ich möglicherweise wissen, ob ich mir Mithminit Gläser leisten kann.
+research_stage.thaumadds:mithminite_jar.2=Using a somewhat replicable infusion, I've managed to create prototype Mithminite Jar. By infusing an old Void Jar with some Mithminite, alumentum to fuse the metals, and amber to strengthen the glass, I've created an improved jar which condenses and sponges up essentia to a capacity of §n4000 essentia§r, twice as much as the last! Not only that, but any excess past its capacity seems to... vanish. I've yet to observe quite how, but I can only assume that by infusing the original Void lid, the dark forces beyond my understanding sap off anything that I have in excess. While this does serve as a good storage and disposal solution, I should avoid pumping too much of anything important into it: once the jar is full, any additional essentia seems to vanish.<BR><BR>For these tests, I assembled a minimally-effective version and used some math and predictions to estimate how the finished jar would perform at full capacity. I haven't actually §omade§r a jar capable of being used outside of experimentation, yet.
+
+research_name.thaumadds:essentia_combiner=Essentia Kombination
+research_stage.thaumadds:essentia_combiner.1=Ich habe mich immer gefragt, ob ich rückgängig machen kann, was eine Zentrifuge macht. Wenn das möglich ist, könnte ich mich viel einfacher auf die komplexe Arkane Infusion vorbereiten!
+research_stage.thaumadds:essentia_combiner.2=Ich habe mit Essentia Zentrifugen, Mithrill und einer Phiole Permutatio experimentiert und habe wirklich einen Weg gefunden, zwei Aspekte zu mischen, um einen neuen Aspekt zu schaffen. Ich nenne das Alchemistische Aspekt Kombination
+
+research_name.thaumadds:aura_charger=Aura-Ladegerät
+research_stage.thaumadds:aura_charger.1=Ich habe mich immer gefragt, ob ich die Aura mit Alchemie und Infusionskraft auffüllen kann. Ich brauche einen Auram-Aspekt und einen Essentia Kombinator, um damit zu experimentieren.
+research_stage.thaumadds:aura_charger.2=Aura Charger ist ein erstaunliches Gerät, der das Vis in der Aura wiederherstellt und auf fast das Dreifache des Grundwerts der Aura auffüllt. Dieses Gerät verwendet Auram Essentia, um 10 vis in der Umgebung wiederherzustellen.
+
+research_name.thaumadds:crystal_crusher=Kristallbrecher
+research_stage.thaumadds:crystal_crusher.1=Ich habe mich gefragt, ob das Zerkleinern von Kristallen automatisiert werden kann. Ich bin es leid, auf einen Kristall zu springen, um ihn in Salz zu zerbrechen. Ich werde einige Mechanismen zum Experimentieren brauchen.
+research_stage.thaumadds:crystal_crusher.2=Ich habe versehentlich den einfachen arkanen Mechanismus zerbrochen, aber ich glaube, ich weiß, wie es geht! Ich muss einen komplexen arkanen Mechanismus mit allen Urkristallen, ein paar Thaumiumplatten, arkanen Steinplatten und etwas ... Salz auffüllen. Es benutzt Machina aus nahegelegenen Gläsern, um zu funktionieren.
+
+research_name.thaumadds:aura_disperser=Aura Verteiler
+research_stage.thaumadds:aura_disperser.1=Das Verwenden von Salz mit Lebensmitteln ist sehr nützlich, aber ich möchte dies möglichst auf einen Bereich von Kreaturen anwenden, vielleicht auf meine Farm. Ich würde gerne mehr darüber erfahren ...
+research_stage.thaumadds:aura_disperser.2=Der Aura Verteiler ist eine Maschine, die Vis-Salze verwendet und diese auf eine kleine Fläche aufträgt, auf die sie gerichtet ist. Kann für viele Zwecke gut sein, wie Bauernhöfe, Mob Farmen, Fallen und andere Dinge.
+
+research_name.thaumadds:crystal_bore=Kristallbohrer
+research_stage.thaumadds:crystal_bore.1=Ich muss Kristalle abbauen, ohne sie zu zerstören und ich sehe noch keine Möglichkeiten, dies zu tun ... Und ich muss es auch automatisieren, wenn möglich. Ich werde weiter etwas Golemantik studieren, um das besser zu verstehen.
+research_stage.thaumadds:crystal_bore.2=Ich habe ein neues Gerät entdeckt: Den Kristallbohrer! Er ist in der Lage, davor befindliche Kristalle zu geringen Kosten in der nahen Aura abzubauen. Er kann per Redstone-Signal deaktiviert werden und Gegenstände an die anliegende Kiste an der Rückseite ausgeben.
+
+research_name.thaumadds:crystal_water=Flüssigkristall
+research_stage.thaumadds:crystal_water.1=Meine Theorie ist, dass ich dem Wasser einige Aspekte hinzufügen könnte, damit es auf irgendeine Weise auf Kristalle reagiert.
+research_stage.thaumadds:crystal_water.2=Kristallwasser kann das Wachstum von Kristallen beschleunigen, die von acht Blöcken dieser Flüssigkeit umgeben sind. Jedes Mal, wenn ein Kristall wächst, KANN er das Wasser verbrauchen. Ich werde eine der zu bauenden Strukturen mit einem Lesezeichen versehen.
+
+research_name.thaumadds:enchanted_golden_apple=Verzauberter goldener Apfel
+research_stage.thaumadds:enchanted_golden_apple.1=Legenden besagen, dass alte Dungeons manchmal super verzauberte goldene Äpfel enthalten. Ich denke, dass Thaumaturgie eine Möglichkeit bieten kann, diesen Apfel mit Desiderium herzustellen.
+research_stage.thaumadds:enchanted_golden_apple.2=Überraschenderweise ist der verzauberte goldene Apfel nicht so teuer wie die Legenden sagen, wahrscheinlich, weil ich es anders gemacht habe. Ich brauche etwas Desiderium und ein paar goldene Blöcke, um einen normalen goldenen Apfel zu verzaubern.
+
+research_name.thaumadds:mob_summoning=Kreaturen Schöpfung
+research_stage.thaumadds:mob_summoning.1=Ich habe eine Theorie der Kreaturen Schöpfung, die Vis und eine vierte Dimension beinhaltet. Ich muss einen Mob einfangen, um ihn als "Probe" oder Vorlage zu verwenden.
+research_stage.thaumadds:mob_summoning.2=Ich mache langsam Fortschritte in dieser Studie. Ich denke, jetzt, wo ich Mobs einfangen kann, muss ich sie irgendwie neu erstellen.
+research_stage.thaumadds:mob_summoning.3=Success! Kind of! In my small-scale tests I managed to summon... something. By creating a makeshift cage akin to the spawners I've grown accustomed to, infused with dark magic akin to the Twilight Totem and a few other trinkets, I had a basic summoning cage. Before putting in the template and starting it up though, a slimy purple tendril - a beast of the Taint, I assume - grew out the totemic base of the cage and tore it apart! My newer design is much better fortified, with a Thaumium block at its core and a self-cleaning filter, which should prevent repeats of that mess.<LINE>First, for simplicity sake, I'll repeat this: the Entity Cell can capture any mob by punching it with one, and can then be released wherever I please. Now, from what I've seen so far, it seems that aside from the cost and a few other key bits, the Entity Summoner functions about the same as the natural spawners I've seen. As for the differences: first of all, I can easily swap out the Mob being spawned by simply inserting a new Entity Cell of my choice. Second, I can also deactivate the spawner with redstone, as with most of my machines. Third, not a difference but still an important note: it will require the same lack of light as normal spawners.<BR> The biggest and most important difference is vis cost: obviously, I can't tap into whatever dark magics create the mobs from nothing - my solution is to recreate them bit-by-bit, using all their component aspects. The summoner will draw the component vis from nearby jars, so I'll need documentation on what vis each mob will need, as well as a steady supply of said vis.
+
+research_name.thaumadds:puriflower=Reinheitsblume
+research_stage.thaumadds:puriflower.1=Ich experimentierte mit Vispilzen und wie nutzlos sie sind, nur um eine Verwendung dafür zu finden. Vielleicht kann ich es in Kombination mit Schimmerblättern oder Totems der Morgenröte zur Aura-Reinigung verwenden, da Vispilze eine mächtige Quelle für Vis zu sein scheinen.
+research_stage.thaumadds:puriflower.2=Infundiert man ein Totem mit Vispilzen, Schimmerblättern und macht das alles lebendig, zusammen mit Auram, Herba, Imperium und Ordo, entsteht eine ganz andere Pflanze: Die Reinheitspflanze. Sie hat eine ganz besondere Fähigkeit: Sie absorbiert langsam das Flux aus der Aura. Ich werde jedoch anmerken: Sie absorbiert Flux ein bisschen langsamer als Totems, aber wenn sie dies tun, ist die Menge des aufgenommenen Flux viel höher und es schlägt nicht fehl. Wenn ich viele davon platziere, ist es kein Problem, mit Flux umzugehen und Fluxrisse treten entweder viel seltener oder gar nicht auf!
+
+research_name.thaumadds:crystal_block=Kristallblöcke
+research_stage.thaumadds:crystal_block.1=Ich dachte über eine Möglichkeit nach, Kristalle als dekorative Blöcke in meinem Haus zu platzieren. Möglicherweise muss ich eine arkane Werkbank verwenden, um Vis richtig zu kanalisieren.
+research_stage.thaumadds:crystal_block.2=Meine Anhaltspunkte waren wahr! Durch das Kanalisieren von Vis in 9 Kristalle kann eine Form erzeugt werden, die einem Kristall ähnelt.
+
+research_name.thaumadds:growth_chamber=Kristallzüchtungskammer
+research_stage.thaumadds:growth_chamber.1=Das Züchten von Kristallen war mein Traum. Es hat sich als möglich erwiesen, Kristalle zu züchten, aber ich weiß, dass dies nicht der effizienteste und schnellste Weg ist. Ich muss einige Dinge tun und die Eigenschaft des Kristallblocks untersuchen und vielleicht finde ich etwas Neues ...
+research_stage.thaumadds:growth_chamber.2=Na sicher! Ich habe es geschafft, ein ganz besonderes Gerät zu entwickeln, mit dem jeder Kristall, auch der im Tiegel von mir hergestellte, leicht nachgebildet werden kann. Ich muss nur die Wachstumskammer an einer mit Vis gesättigten Stelle platzieren, dann Kristalle zusammenfügen, um einen Kristallcluster zu erzeugen, dann die Kammer mit dem Cluster versehen und ihm ein Vis vom gleichen Typ geben. Dann beginnt die Kammer, die Aura abzubauen und einen Kristall zu produzieren.
+
+research_name.thaumadds:seal=Arkane Siegel
+research_stage.thaumadds:seal.1=Ich denke an eine Art arkane Basis, die es erlaubt, Golems auf eine Art und Weise zu ersetzen. Ich nur weiter darüber nachdenken, wie das geht.
+research_stage.thaumadds:seal.2=Gold mit Wolle scheint gut genug für das zu sein, was ich in Zukunft tun werde. Jetzt brauche ich nur noch etwas das magisch genug ist, um dieses Siegel anzubringen. Scheint, als hätte es ungefähr drei Steckplätze für alles, was ich daran anbringen werde.
+
+research_name.thaumadds:seal_symbols=Siegel-Symbolik
+research_stage.thaumadds:seal_symbols.1=Dieses Siegel scheint mit einigermaßen runden Gegenständen zu funktionieren... Jetzt überlege ich mir, in diesem Setup Vis-Kristalle zusammen mit etwas Gold zu verwenden ... vielleicht?
+research_stage.thaumadds:seal_symbols.2=In Ordung! Scheint, als wäre ich auf dem richtigen Weg. Glaube ich. Die Verwendung von Vis-Kristall, um die magischen Kräfte des Kristalls zu kanalisieren, und Gold, um es auf das Siegel zu fokussieren, scheinen zum Siegeldesign zu passen. Und ich denke, die Anzahl der möglichen Kombinationen ist überwältigend, aber ich denke, dass die meisten von ihnen sinnlos sind.
+##NOTE - Seeing how few functional seal symbols there are, it's better to just give them the functional ones instead of letting them try all ~42 seals in a combo of any 3... that would be 11,480 potential combinations? Too many to make them choose from.
+
+research_name.thaumadds:totems=Totemantik
+research_stage.thaumadds:totems.1=Ich denke, dass Fluxrisse Flux aus meiner Aura langsam absorbieren. Ich bin möglicherweise in der Lage, mich mit der anderen Dimension zu verbinden, in die sie es bringen um es irgendwie zurückzubringen. Ich weiß nicht warum, aber warum nicht?
+research_stage.thaumadds:totems.2=To start on reconstructing the ancient Totems, I looked into something I've already become quite talented at: polluting the §daura§r. As much as I hate to do these kinds of tests, it's simply in the name of progress. Hopefully I can find use in it, perhaps in §oVitium§r creation. Best to be careful though, lest I lose control of it.<BR> Using the magic-absorbing properties of enchanted fabric, I've created a simple totemic structure that pulls in surrounding §daura§r, which then goes through a §oVitium§r crystal as a... well, I'd say a filter, but it's the opposite, instead dirtying and corrupting the §daura§r passing through.<BR>This leads to a fascinating replacement of local §daura§r with §5flux§r - while interesting to see and a good proof-of-concept, extremely dangerous. This "Twilight Totem" is fairly unstable though, drawing and releasing §daura§r and §5flux§r in random bursts, so it's best I have some sort of failsafe in place.
+research_stage.thaumadds:totems.3=I've managed to recreate the ancient Totem of Dawn - kind of, at least. I couldn't manage one as stable as Thaumaturges past, perhaps because I don't know the same carvings and incantations they used. I can say, at least, that this Dawn Totem will be the mirror of the Twilight Totem, drawing in and purifying §5flux§r in short bursts. Though, there's a non-zero risk of spilling some back, so I shouldn't put too much faith in a single one.
+
+research_name.thaumadds:seal_globe=Siegelkugel
+research_stage.thaumadds:seal_globe.1=Siegel sind großartig und alles, aber ich muss wissen, was das Setup auf dem Siegel tut. Ich denke, ein Visresonator hat einen Hinweis darauf, was ich brauche.
+research_stage.thaumadds:seal_globe.2=Ich habe etwas Magie auf einen Visresonator angewendet und jetzt ist es einem Globus ähnlich. Dieses Ding kann mir sagen, was das Siegel tut.
+
+research_name.thaumadds:arcane_cake=Arkaner Kuchen
+research_stage.thaumadds:arcane_cake.1=Ich habe mich gefragt, welche natürlichen Fähigkeiten Kuchen besitzt und wie ich sie verbessern kann. Ich könnte auf etwas stoßen, das mein Problem mit dem Essen ein für alle Mal lösen kann.
+research_stage.thaumadds:arcane_cake.2=Ich denke, ich kann den Kuchen mit etwas Urmagie langsam selbst regenerieren lassen. Nicht nur das, ich kann auch etwas Vis Salz auftragen, aber es scheint sich in Vis Zucker zu verwandeln, wenn ich das tue.
+
+research_name.thaumadds:knowledge_tome=Foliant des Teilens
+research_stage.thaumadds:knowledge_tome.1=Etwas sehr Nützliches, wenn ich mit meinen Freunden spiele, ist eine Art Buch, in dem alles gespeichert ist, was ich kenne. Ich werde diese Idee etwas weiterentwickeln müssen.
+research_stage.thaumadds:knowledge_tome.2=Ein leeres Thaumonomikon dient als perfekte Basis, um mein gesamtes Wissen nieder zu schreiben. Es scheint nicht nur weiter zu expandieren, wenn ich mehr aufschreibe, sondern es bleibt auch so kompakt.
+research_stage.thaumadds:knowledge_tome.2_noreuse=Ein leeres Thaumonomikon dient als perfekte Basis, um mein gesamtes Wissen zu schreiben. Es scheint nicht nur weiter zu expandieren, wenn ich mehr aufschreibe, sondern es bleibt auch so kompakt. Obwohl ich vermute, dass, nachdem jemand es gelesen hat, das Buch im Handumdrehen aus der Existenz verschwinden würde. Eigentlich eine sehr traurige Tatsache.
+
+research_name.thaumadds:fragnant_pendant=Geistig Gesund unterwegs!
+research_stage.thaumadds:fragnant_pendant.1=Meine derzeitige Art, gegen Warp zu kämpfen, ist ganz einfach: Nehmen Sie ein Bad in Reinigungsflüssigkeit. Dieser Effekt hält eine Weile an. Aber was ist, wenn ich auf eine Reise gehe? Ich brauche etwas mehr ...
+research_stage.thaumadds:fragnant_pendant.2=Aus dem, was ich sehe, kann ich ein ausgefallenes Amulett zu einem Anhänger machen, der beim Tragen ein desinfizierendes Aroma abgibt, indem er Geruchspulver verteilt. Ich denke, dass dieser Weg viel besser ist und ich kann gehen, wohin ich will!
+
+research_name.thaumadds:chester=Chester
+research_stage.thaumadds:chester.1=Da ich viel reise, ist es verdammt schwer, mein Inventar relativ leer zu halten. Es könnte interessant sein, meine hungrige Kiste zum Leben zu erwecken und so zu programmieren, dass er mir folgt ...
+research_stage.thaumadds:chester.2=Es scheint, als ob Großholz und Thaumium nicht genug sind. Aber das Hinzufügen von Morphresonator und Zombie-Gehirnen scheint die Kiste mit kognitiven Fähigkeiten zu erfüllen. Fügt man einige Aspekte hinzu bekomme ich, was ich erwartet hatte - Chester. Es scheint, dass ich eine Art Werkzeug brauchen werde. Es scheint eine gute Idee zu sein, es auf Thaumium abzustimmen. Das heißt, es funktioniert perfekt für das, wofür es erfunden wurde.
+
+research_name.thaumadds:vis_seeds=Growing Essentia
+research_stage.thaumadds:vis_seeds.1=Any thaumaturge while performing magic needs essentia of some kind. In most cases however said essentia needs to be obtained from physical objects like items. I will take it a step further and try to fuse a mundane wheat seed with magic...
+research_stage.thaumadds:vis_seeds.2=Crucible seems to do the job. Throwing seeds with some herba and a bit more other essentia of any kind seem to infuse wheat seed and change it's genes. This makes it much harder to get more plantables after gathering one, but this is definitely something that may come in use for farming rare essentia.
+
+research_name.thaumadds:flux_concentrator=Flux Concentrator
+research_stage.thaumadds:flux_concentrator.1=Some plants that I've found in world seem to be imbued with magic. For example, Vishroom. Sometimes one may need a lot of these rare mushrooms. I need to study gaseous flux; perhaps this may give me some hints?
+research_stage.thaumadds:flux_concentrator.2=To make gaseous flux I need a machine called "Flux Concentrator". Seems like it needs to be supplied with §5Vitium§r essentia from one side, and using it's bellows it will spit the gaseous flux from the opposite side. It's pressure is enough to travel around sixteen blocks from the concentrator.
+
+research_name.thaumadds:vis_scribing_tools=Vis Scribing Tools
+research_stage.thaumadds:vis_scribing_tools.1=Sometimes the most annoying thing while I do is scribing tools suddenly running out of ink. This is so frustrating! Next time I'm going to need a bigger and better tools...
+research_stage.thaumadds:vis_scribing_tools.2=Seems like tuning mundane scribing tools with crystals of praecantatio and a little bit of auram essentia in small glass capsule did a fascinating job! Vis Scribing Tools seem to be rechargable on a §lRecharge Pedestal§r, and these tools hold for a little longer.
+
+research_name.thaumadds:adaminite_fabric=Adaminite Fabric
+research_stage.thaumadds:adaminite_fabric.1=Adaminite metal can be very soft, hard or even dissolving. What would happen if I mix it with enchanted fabric?..
+research_stage.thaumadds:adaminite_fabric.2=The result seems to be pretty inefficient. From eight fabric I got only two, but this new cloth is very flexible. It is also a pretty good material for wearing - so soft, and seems unbreakable.
+
+research_name.thaumadds:mithminite_fabric=Mithminite Fabric
+research_stage.thaumadds:mithminite_fabric.1=After getting mithminite, I wonder how my adaminite fabric can be further upgraded. Maybe try mixing it with new mithminite metal?
+research_stage.thaumadds:mithminite_fabric.2=Okay, this time I got same amount of mithminite fabric from less adaminite one. It doesn't seem like I could make myself a wearing from it... that easily, at least... I need to study this phenomen a bit more.
+
+research_name.thaumadds:mithminite_hood=Mithminite Hood
+research_stage.thaumadds:mithminite_hood.1=I'm thinking of upgrading my adaminite helmet with the new mithminite cloth. Seems like infusion would help me.
+research_stage.thaumadds:mithminite_hood.2=Woah, the infusion I need to do to get mithminite hood is pretty complex, it seems. I was able to infuse few useful things into the helmet, so it has a few 'abilities': Water breathing, night vision, sanity checker, fragrant pendant... and... Tool repairer! No more do I need this silly mending enchantment, my helmet is going to repair any tools in my hand when I pickup experience. Seems like looking at the seal with this hood on I can see what the seal does...
+
+research_name.thaumadds:mithminite_robe=Mithminite Robe
+research_stage.thaumadds:mithminite_robe.1=Perhaps it's the time to upgrade adaminite robe... I wonder what can I fuse with it and how it could be improved with mithminite fabric?
+research_stage.thaumadds:mithminite_robe.2=Mithminite Robe seems to be infused with life and a few other aspects hence it has a few awesome abilities: Flight, Additional Health, Movement Speed, Fire Resistance.
+
+research_name.thaumadds:mithminite_belt=Mithminite Belt
+research_stage.thaumadds:mithminite_belt.1=I suppose my belt can be upgraded as well... I don't think that I will be able to put much things into it, but it will do the trick, still.
+research_stage.thaumadds:mithminite_belt.2=And... yeah, this piece is not as powerful as some of it's mithminite alternatives, but it is still there, and I suppose it has a better vis discount, also giving me fast speed.
+
+research_name.thaumadds:mithminite_boots=Mithminite Boots
+research_stage.thaumadds:mithminite_boots.1=My final part of armor would be boots... Why not to combine it with Boots of the Traveller? I don't really have any other ideas of what can be added to them.
+research_stage.thaumadds:mithminite_boots.2=Great! I think that my Boots of the Traveller fused within mithminite boots seem to work without need to be constantly recharged.
+
+research_name.thaumadds:void_thaumometer=Void Thaumometer
+research_stage.thaumadds:void_thaumometer.1=After discovering the power of flux rifts, making void metal and going a bit insane I think I might finally be able to know more about flux rifts...
+research_stage.thaumadds:void_thaumometer.2=Noted! Flux rifts have a stability that can be measured by how much void metal reacts to them. So if I replace golden frame from my thaumometer with void metal, it should do the trick...
+
+research_name.thaumadds:wormhole_mirror=Wormhole Mirror
+research_stage.thaumadds:wormhole_mirror.1=I was wondering how I could stabilize and expand the thin connection between magic mirrors, so I could pass through them... Studying void metal does bring some hints, but I need a bit of additional thinking...
+research_stage.thaumadds:wormhole_mirror.2=Okay, I have found a way to expand connections between magic mirrors... using a... 'wormhole'? Whatever that is, I really want to test it out, but then I think I'm going crazy... Using a thaumometer (as a connection catcher), a bit of void plates onto the hand mirror seem to get me a Wormhole Mirror... Though, how does it work? Perhaps I should use it on a bound mirror?..
+
+research_name.thaumadds:void_crop=Growing Void
+research_stage.thaumadds:void_crop.1=Void seeds have a wonderful ability to regenerate. But could this matter be directed to cloning these rare seeds?
+research_stage.thaumadds:void_crop.2=Infusing void seeds with primordial energies have enabled me to make the seed plantable. I'll need a complex and long infusion process to get it done.
+
+research_name.thaumadds:essentia_pistol=Essentia Pistol
+research_stage.thaumadds:essentia_pistol.1=Dispersing salts is nice, but not very applicable in rather unexpected situations I might end up in. Making it portable would be a key requirement to success.
+research_stage.thaumadds:essentia_pistol.2=Using aura disperser as an accelerator is a smart decision. Essentia Pistol would be definitely the best option I could think of. Thaumium would help the essentia travel through the tube safer. I would require something that can hold liquid essentia - something that I already use when infusing items on runic matrix.
+
+research_name.thaumadds:shadow_enchanter=Shadow Enchanter
+research_stage.thaumadds:shadow_enchanter.1=There are quite a few ways of infusing tools, weapons and armor with mundane magic, but it is very unstable and occasional. I'll invest the phenomen of enchanting a bit further, to, perhaps, push the limits a bit further.
+research_stage.thaumadds:shadow_enchanter.2=As it turned out, mithrillium not only allows to stabilize the enchating process and make it more predictable, but with some resonators attached, I might be able to select exactly what I need. Additional bonus of this all is xp-free enchanting! All I need now is only some essentia nearby. To start the process one's going to need to select all desired enchantments and activate the Shadow Enchanter with Caster's Gauntlet.
+
+research_name.thaumadds:shadow_beam_staff=Shadow Beam Staff
+research_stage.thaumadds:shadow_beam_staff.1=Mithrillium holds so much power, that I could probably focus it into a beam!
+research_stage.thaumadds:shadow_beam_staff.2=Using vis resonator with mithrillium allows to harness the Alienis into a powerful laser. To charge it, I would need to use Essentia Sink to fill it up with Alienis essentia. Strangely enough, the laser seem to bounce from any surfaces that it hits.
+
+research_name.thaumadds:void_anvil=Void Anvil
+research_stage.thaumadds:void_anvil.1=Sometimes mundane anvils don't take long to break, that may be a bit frustrating. After studying void metal, I might try to cover the anvil with void metal. Perhaps that may improve lifespan of them!
+research_stage.thaumadds:void_anvil.2=Void metal seems to never stop impressing me, huh! I think this dark new anvil is pretty much infinite. But in exchance of damaging itself, it seems that every hit it gets, the aura pollutes by a little. I am going to need to be more careful next time!
+
+research_name.thaumadds:disenchant_fabric=Fabric of Disenchantment
+research_stage.thaumadds:disenchant_fabric.1=Enchanting items with mundane tools can be quite hard to alter, I will need a tool to let me take these enchantments and cast them back to (some) experience. Perhaps rubbing my tools with something soft yet magical?
+research_stage.thaumadds:disenchant_fabric.2=Enchanted Fabric along with salis mundus seem to provide a good and semi-reliable way of taking off the enchantments that I may have. The only catch here is the durability: the fabric seems to vanish after about 30 attempts. What a pain!
+
+research_name.thaumadds:crystal_bag=Crystal Bag
+research_stage.thaumadds:crystal_bag.1=Inventory problems can get quite annoying something, especially with all these crystals! I wonder if I could link foci pouches that to store crystals somehow...
+research_stage.thaumadds:crystal_bag.2=The pure crystals may not work, but it appears to me that natural crystals can attune the pouch to accept any crystal. Also, I think I may have opened a black hole of some kind!..
+
+research_name.thaumadds:blue_wolf=Blue Wolf
+research_stage.thaumadds:blue_wolf=Blue Wolves cannot be found. Their fur color seems very unnatural. Everything about them reminds me of that one thing... Anyway, these wolves are a good source of blue fur. It might be worth researching! It appears that these animals only come with male gender, thus cannot be bred.
+
+research_name.thaumadds:the_beheader=The Beheader
+research_stage.thaumadds:the_beheader.1=Every trip to the nether annoys me. Running around the fortress exhausting yourself and looking everywhere to find wither skeletons, hoping to get their skulls. Perhaps I should stop smashing those piles of bones and be actually careful enough to harvest black skulls?
+research_stage.thaumadds:the_beheader.2=Beheading seems like the way to go here. Improving on my thaumium axe would be an excellent idea - it fuses quite well with mithrillium. The new Beheader is lighter than an average axe, and has a good damage, so this may be used when I'm out of swords again.
+
+research_name.thaumadds:adaminite_sword=Adaminite Sword
+research_stage.thaumadds:adaminite_sword.1=While void metals posesses amazing powers, I have gone far in it's hierarchy, and I am confident that an upgrade to it is worthy.
+research_stage.thaumadds:adaminite_sword.2=Adaminite fuses well with it's own component, that's pretty smart. Though since adaminite is hard to apply, a lot of auxiliary essentia may be required. Adding some primal energy to it also makes this weapong a pretty much the best melee weapon any thaumaturge may posess. Or is it?
+
+research_name.thaumadds:mithminite_scythe=Mithminite Scythe
+research_stage.thaumadds:mithminite_scythe.1=Mithminite has proven to be quite important in few ways, but perhaps a tool could be made out of it?
+research_stage.thaumadds:mithminite_scythe.2=Unfortunately, just putting Mithminite on a tool handle is a bad idea - all rods that I've tried break very fast... Though it seems like making the entire tool out of mithminite with help of some auxiliary materials is possible, and the result may be a bit more deadly then I expected... Somehow the new scythe is able to shoot with phantom scythes that are also a bit more strong then mine. Oh well, might as well go and murder some enemies.
+
+research_name.thaumadds:void_elemental_hoe=Void Hoe of Growth
+research_stage.thaumadds:void_elemental_hoe.1=Researching void metal have hinted me at just how much void metal can restore by itself. What would happen if I upgrade my hoe of growth with it?
+research_stage.thaumadds:void_elemental_hoe.2=I wasn't able to attach void metal to the hoe, but I think that with some primordial energy it might be quite possible. "Void Hoe of Growth" is essentially the same as my Hoe of Growth, but it also restores itself using a little help from aura.
+
+research_name.thaumadds:void_elemental_shovel=Void Shovel of the Earthmover
+research_stage.thaumadds:void_elemental_shovel.1=Digging out large patches of earth may be easier with shovel of the Earthmover, but sadly it is still no that durable. Surely void metal can be infused into an elemental shovel with a little help from outside this world...
+research_stage.thaumadds:void_elemental_shovel.2=Using the primordial pearl to merge my shovel with void metal gave a pretty fascinating result. The new void shovel of the Earthmover is now capable of using aura every so often to last longer, or forever. Really depends on how intensively I use it though.
+
+research_name.thaumadds:void_elemental_pickaxe=Void Pickaxe of the Core
+research_stage.thaumadds:void_elemental_pickaxe.1=Mining is a chore that requires a lot of tools at all times. Pickaxe of the Core may not be as sturdy as some other materials, but some of it's other perks make it still a better solution. I am sure that the durability problem can be solved with a little trickery with void metal.
+research_stage.thaumadds:void_elemental_pickaxe.2=This seems wrong.. I think something went wrong, and getting this new Void pickaxe of the Core needs a hefty amount of Metallum. I suppose it may be because the pickaxe itself is very sensitive to metal?
+
+research_name.thaumadds:void_elemental_axe=Void Axe of the Stream
+research_stage.thaumadds:void_elemental_axe.1=Cutting down forests of trees has been easier with Axe of the Stream due to it's ability to destroy the entire trunk. I may need to come up with an upgrade to make it a lot tougher. I am sure that using my beloved void metal is the way here!
+research_stage.thaumadds:void_elemental_axe.2=Putting together the usual primordial formula for infusing tools with void metal is not too hard, I think. What I know for sure, this is definitely a worthy upgrade as long as used properly.
+
+research_name.thaumadds:traveller_belt=Belt of the Traveller
+research_stage.thaumadds:traveller_belt.1=After discovering Boots of the Traveller, they became crucial for the exploration of new land. Though sometimes one could stumble across mobs, and the boots are bad at protecting their wearer.
+research_stage.thaumadds:traveller_belt.2=Seems like infusing the mundane belt with the same ritual as done with my boots, I can make myself a fancy new Belt of the Traveller. It's function seems absolutely identical, but it is a belt, thus much more portable.
+
+research_name.thaumadds:striding_belt=Striding Belt
+research_stage.thaumadds:striding_belt.1=Surely the all new and shiny Belt of the Traveller was a really good uplift from old fashioned boots, but should be possible to upgrade a little bit further.
+research_stage.thaumadds:striding_belt.2=Striding Belt seems to be a pretty sensible outcome of fusing the old belt with a lot of Aer and Motus essentia with some ember and feathers. This belt is capable of making leaps never seen before, while also increasing my walk speed slightly.
+
+research_name.thaumadds:meteor_belt=Belt of the Meteor
+research_stage.thaumadds:meteor_belt.1=I'm unsure if this is a rational move or not, but I *may* need another upgrade to the belt I currently possess... It's quite chaotic, sure, but I still need it!
+research_stage.thaumadds:meteor_belt.2=Belt of the Meteor is an explosive succeess... Quite literally. It's not as safe, and can cause harm to living beings if I am not careful enough with it. Infusing old belt with lots of Ignis and Motus, I've made a beast of a belt, that is surely at it's peak of power.
+
+research_name.thaumadds:crystal_lamp=Crystal Lamp
+research_stage.thaumadds:crystal_lamp.1=I've been thinking about making a light source out of my spare vis crystals - channeling their energy into photons, somehow. Greatwood might make a good housing for it.
+research_stage.thaumadds:crystal_lamp.2=Nitor encased in Greatwood seems to do the trick just nicely. The real miracle happens when I put the Vis Crystal into the lamp. It should start glowing. The new invention also seems to react to redstone, turning itself off when it gets powered.
+
+research_name.thaumadds:phantom_ink=Phantom Ink
+research_stage.thaumadds:phantom_ink.1=It's funny - all that work to make a good set of armor, and the first thing it does is announce exactly where I am. A thaumaturge on the move should know better than to glow like a signpost... And yet, glass passes the light through without so much as a second glance. Perhaps I can somehow mimic its behavior with a few essentia?
+research_stage.thaumadds:phantom_ink.2=Much to my amusement, the answer was filling up one of my glass phials with a bit of §oVisum§r and §oAlienis§r - creating an ink best saved for more practical uses than writing.<BR>When applied to a piece of armor in the crafting grid, the Phantom Ink soaks into it completely: while worn, that piece becomes entirely invisible. Should I ever want its visibility back, combining the phantom piece with a water bucket washes the effect right off - simple as that!
+
+research_name.thaumadds:darkness_generator=Darkness Generator
+research_stage.thaumadds:darkness_generator.1=The Void Seeds I grow beg for more darkness... and the eldritch obelisks hum back to them in a language older than my sanity. What do they want with total blackness? Why does part of me already know the answer?... Perhaps if I stop fighting it, the dark will finally show me what it's building.
+research_stage.thaumadds:darkness_generator.2=I've stopped asking unnecessary questions and started obeying... Infusing several Void Ingots on my matrix - guided by whatever whispered this recipe into my head (or was it mine?) - has made a device that hungers for absolute darkness.<BR>Place the Darkness Generator beside an eldritch obelisk, in total blackness with no sliver of light to interrupt it, and it will slowly birth new Void Seeds from nothing at all. The obelisk and the darkness both feed the generator... I should keep the lights off.
+
+research_name.thaumadds:levitation_device=Levitation Device
+research_stage.thaumadds:levitation_device.1=My Arcane Levitators never cease to amaze me - lift any living being without so much as a whisper of strain. If the lift can be this strong, how much of it could I condense into something small enough to wear?
+research_stage.thaumadds:levitation_device.2=Turns out less really is more here. A few Nitor-lit plates and a complex mechanism arranged around the levitator's frame distilled that lifting hum into a small device. It does nothing on its own, but I can already see where it belongs: woven into fabric or fastened to a belt, it should carry me just as well as it carries stone.
+
+############

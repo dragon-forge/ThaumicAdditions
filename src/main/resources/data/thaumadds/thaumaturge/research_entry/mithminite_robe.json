@@ -1,0 +1,54 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:mithminite_robe",
+  "parents": [
+    "thaumadds:mithminite_fabric",
+    "thaumaturge:seal_guard",
+    "thaumadds:levitation_device"
+  ],
+  "column": 3,
+  "row": -10,
+  "meta": [
+    "spiky",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:armor/mithminite_robe"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:mithminite_robe.1",
+      "warp": 5,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 2
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumadds:mithminite_fabric",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:mithminite_robe.2",
+      "recipes": [
+        "thaumadds:armor/mithminite_robe"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

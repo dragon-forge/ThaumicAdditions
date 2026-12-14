@@ -1,0 +1,63 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:growth_chamber",
+  "parents": [
+    "thaumadds:crystal_block",
+    "thaumaturge:crystal_farmer"
+  ],
+  "column": -6,
+  "row": 3,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:growth_chamber"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:growth_chamber.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": [
+            "thaumaturge:essentia_crystal"
+          ],
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:herba",
+              "amount": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:growth_chamber.2",
+      "recipes": [
+        "thaumadds:growth_chamber"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

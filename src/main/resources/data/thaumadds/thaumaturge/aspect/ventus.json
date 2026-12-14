@@ -1,0 +1,9 @@
+{
+  "color": 16579791,
+  "texture": "thaumadds:textures/aspect/ventus.png",
+  "components": [
+    "thaumaturge:aer",
+    "thaumaturge:volatus"
+  ],
+  "tag": "ventus"
+}

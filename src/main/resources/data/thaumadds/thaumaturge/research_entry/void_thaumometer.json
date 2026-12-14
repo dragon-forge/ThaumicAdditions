@@ -1,0 +1,51 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:void_thaumometer",
+  "parents": [
+    "thaumadds:base_eldritch"
+  ],
+  "column": 2,
+  "row": 7,
+  "meta": [
+    "hidden",
+    "hex"
+  ],
+  "icons": [
+    "thaumadds:void_thaumometer"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:void_thaumometer.1",
+      "warp": 2,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:void_thaumometer.2",
+      "recipes": [
+        "thaumadds:void_thaumometer"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadds:visum",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

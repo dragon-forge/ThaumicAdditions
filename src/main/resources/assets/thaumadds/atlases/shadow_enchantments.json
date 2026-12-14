@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "directory",
+      "source": "thaumadds/shadow_enchantment",
+      "prefix": ""
+    }
+  ]
+}

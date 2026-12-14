@@ -1,0 +1,49 @@
+{
+  "keys": {
+    "W": {
+      "source": {
+        "type": "block",
+        "block": "thaumadds:crystal_water"
+      },
+      "target": {
+        "type": "block",
+        "block": "thaumadds:crystal_water"
+      }
+    },
+    "S": {
+      "source": {
+        "type": "block",
+        "block": "minecraft:stone"
+      },
+      "target": {
+        "type": "block",
+        "block": "minecraft:stone"
+      }
+    },
+    "C": {
+      "source": {
+        "type": "block",
+        "block": "thaumaturge:crystal_aqua"
+      },
+      "target": {
+        "type": "block",
+        "block": "thaumaturge:crystal_aqua"
+      }
+    }
+  },
+  "pattern": [
+    [
+      "   ",
+      " C ",
+      "   "
+    ],
+    [
+      "WWW",
+      "WSW",
+      "WWW"
+    ]
+  ],
+  "x_size": 3,
+  "y_size": 2,
+  "z_size": 3
+}

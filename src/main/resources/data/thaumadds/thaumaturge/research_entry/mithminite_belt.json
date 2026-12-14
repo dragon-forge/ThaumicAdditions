@@ -1,0 +1,53 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:mithminite_belt",
+  "parents": [
+    "thaumadds:mithminite_fabric",
+    "thaumadds:levitation_device"
+  ],
+  "column": 5,
+  "row": -10,
+  "meta": [
+    "spiky",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:armor/mithminite_belt"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:mithminite_belt.1",
+      "warp": 5,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 2
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumadds:mithminite_fabric",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:mithminite_belt.2",
+      "recipes": [
+        "thaumadds:armor/mithminite_belt"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,56 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:mithminite_jar",
+  "parents": [
+    "thaumadds:adaminite_jar",
+    "thaumadds:mithminite"
+  ],
+  "column": 8,
+  "row": -5,
+  "meta": [
+    "hex",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:mithminite_jar"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:mithminite_jar.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumadds:mithminite_plate",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:mithminite_jar.2",
+      "recipes": [
+        "thaumadds:mithminite_jar"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

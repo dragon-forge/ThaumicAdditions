@@ -1,0 +1,46 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:the_beheader",
+  "parents": [
+    "thaumadds:mithrillium"
+  ],
+  "column": 12,
+  "row": -1,
+  "meta": [
+    "spiky",
+    "round",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:the_beheader"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:the_beheader.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:the_beheader.2",
+      "recipes": [
+        "thaumadds:the_beheader"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:exitium",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

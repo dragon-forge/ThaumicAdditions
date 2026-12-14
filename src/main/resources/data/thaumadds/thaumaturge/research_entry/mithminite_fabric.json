@@ -1,0 +1,54 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:mithminite_fabric",
+  "parents": [
+    "thaumadds:adaminite_fabric",
+    "thaumadds:mithminite"
+  ],
+  "column": 4,
+  "row": -8,
+  "meta": [
+    "round",
+    "spiky",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:mithminite_fabric"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:mithminite_fabric.1",
+      "warp": 2,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumadds:adaminite_fabric",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:mithminite_fabric.2",
+      "recipes": [
+        "thaumadds:mithminite_fabric"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

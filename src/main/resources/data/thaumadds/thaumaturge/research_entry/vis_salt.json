@@ -1,0 +1,63 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:vis_salt",
+  "parents": [
+    "thaumadds:base_thaumadds"
+  ],
+  "column": -2,
+  "row": -2,
+  "icons": [
+    "thaumadds:vis_salt"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:vis_salt.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:alkimia",
+              "amount": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:vis_salt.2",
+      "obtain": [
+        {
+          "items": "thaumadds:vis_salt",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:vis_salt.3"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,57 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:crystal_bag",
+  "parents": [
+    "thaumadds:base_thaumadds",
+    "thaumaturge:focus_pouch",
+    "thaumaturge:crystal_farmer"
+  ],
+  "column": -12,
+  "row": -1,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:crystal_bag"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:crystal_bag.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumaturge:focus_pouch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:crystal_bag.2",
+      "recipes": [
+        "thaumadds:crystal_bag"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

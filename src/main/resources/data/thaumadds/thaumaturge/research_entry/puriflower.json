@@ -1,0 +1,45 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:puriflower",
+  "parents": [
+    "thaumadds:totems"
+  ],
+  "column": 4,
+  "row": 3,
+  "meta": [
+    "spiky",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:puriflower"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:puriflower.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:puriflower.2",
+      "recipes": [
+        "thaumadds:puriflower"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

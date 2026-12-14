@@ -1,0 +1,52 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:adaminite",
+  "parents": [
+    "thaumadds:mithrillium"
+  ],
+  "column": 4,
+  "row": -4,
+  "meta": [
+    "round",
+    "spiky",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:adaminite_ingot"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 16
+    }
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:adaminite.1",
+      "warp": 1,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "#c:ingots/mithrillium",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:adaminite.2",
+      "recipes": [
+        "thaumadds:adaminite_ingot",
+        "thaumadds:adaminite_block",
+        "thaumadds:adaminite_plate",
+        "thaumadds:adaminite_nugget"
+      ]
+    }
+  ],
+  "complexity": 2
+}

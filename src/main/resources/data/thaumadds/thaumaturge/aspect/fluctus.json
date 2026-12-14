@@ -1,0 +1,9 @@
+{
+  "color": 11053224,
+  "texture": "thaumadds:textures/aspect/fluctus.png",
+  "components": [
+    "thaumaturge:motus",
+    "thaumaturge:aqua"
+  ],
+  "tag": "fluctus"
+}

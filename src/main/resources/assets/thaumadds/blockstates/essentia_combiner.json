@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumadds:block/essentia_combiner",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "thaumadds:block/essentia_combiner",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "thaumadds:block/essentia_combiner",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "thaumadds:block/essentia_combiner"
+    }
+  }
+}

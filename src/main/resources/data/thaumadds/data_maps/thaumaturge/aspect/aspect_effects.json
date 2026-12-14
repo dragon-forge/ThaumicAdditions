@@ -1,0 +1,225 @@
+{
+  "values": {
+    "thaumaturge:aer": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:slow_falling",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(20, 6000, q.aspect_saturation)"
+      }
+    },
+    "thaumaturge:perditio": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:weakness",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(40, 12000, q.aspect_saturation)",
+        "amplifier": "math.sqrt(q.aspect_count)"
+      }
+    },
+    "thaumaturge:ignis": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:fire_resistance",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(20, 18000, q.aspect_saturation)"
+      }
+    },
+    "thaumaturge:aqua": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:water_breathing",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(20, 18000, q.aspect_saturation)"
+      }
+    },
+    "thaumaturge:vinculum": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:slowness",
+        "amplifier": 1,
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(120, 24000, q.aspect_saturation)"
+      }
+    },
+    "thaumaturge:tenebrae": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:blindness",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_in_out_quart(40, 18000, q.aspect_saturation)"
+      }
+    },
+    "thaumaturge:exanimis": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:wither",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(200, 3600, q.aspect_saturation)"
+      }
+    },
+    "thaumaturge:alkimia": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:nausea",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_in_out_quart(200, 12000, q.aspect_saturation)"
+      }
+    },
+    "thaumaturge:potentia": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:strength",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_in_cubic(400, 12000, q.aspect_saturation)",
+        "amplifier": "math.sqrt(q.aspect_count)"
+      }
+    },
+    "thaumaturge:instrumentum": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:haste",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_in_cubic(400, 12000, q.aspect_saturation)",
+        "amplifier": "math.sqrt(q.aspect_count)"
+      }
+    },
+    "thaumaturge:motus": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:speed",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(200, 18000, q.aspect_saturation)",
+        "amplifier": "3 * q.aspect_saturation"
+      }
+    },
+    "thaumaturge:desiderium": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:hunger",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(200, 24000, q.aspect_saturation)",
+        "amplifier": "5 * q.aspect_saturation"
+      }
+    },
+    "thaumaturge:praemunio": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:resistance",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(40, 24000, q.aspect_saturation)",
+        "amplifier": "4 * q.aspect_saturation"
+      }
+    },
+    "thaumaturge:auram": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "thaumaturge:warp_ward",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "12000 + q.aspect_count * 2000"
+      }
+    },
+    "thaumaturge:sensus": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:night_vision",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(240, 24000, q.aspect_saturation)"
+      }
+    },
+    "thaumaturge:volatus": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:jump_boost",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(400, 12000, q.aspect_saturation)",
+        "amplifier": "math.sqrt(q.aspect_count)"
+      }
+    },
+    "thaumaturge:alienis": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:levitation",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(60, 1200, q.aspect_saturation)"
+      }
+    },
+    "thaumaturge:mortuus": {
+      "type": "thaumadds:hurt",
+      "damage": "magic",
+      "amount": "math.ease_in_cubic(1, 15, q.aspect_saturation)"
+    },
+    "thaumaturge:victus": {
+      "type": "thaumadds:heal",
+      "amount": "math.ease_in_out_quad(1, 20, q.aspect_saturation)"
+    },
+    "thaumaturge:cognitio": {
+      "type": "thaumadds:aspects",
+      "aspects": "math.ceil(math.sqrt(4 * q.aspect_saturation + q.aspect_count))",
+      "amount": "math.random_integer(1, math.ease_in_out_quad(1, 4, q.aspect_saturation))"
+    },
+    "thaumaturge:vitium": {
+      "type": "thaumadds:composite",
+      "children": [
+        {
+          "type": "thaumadds:warp",
+          "temporary": "math.sqrt(4 + q.aspect_count)"
+        },
+        {
+          "type": "thaumadds:potion",
+          "effect": {
+            "id": "thaumaturge:flux_taint",
+            "show_particles": false
+          },
+          "variables": {
+            "duration": "math.ease_in_quart(200, 18000, q.aspect_saturation)"
+          }
+        }
+      ]
+    },
+    "thaumadds:visum": {
+      "type": "thaumadds:potion",
+      "effect": {
+        "id": "minecraft:invisibility",
+        "show_particles": false
+      },
+      "variables": {
+        "duration": "math.ease_out_cubic(400, 6000, q.aspect_saturation)"
+      }
+    }
+  }
+}

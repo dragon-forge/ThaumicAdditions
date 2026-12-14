@@ -1,0 +1,65 @@
+package dev.zeith.thaumadds.content.item.armor;
+
+import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
+import dev.zeith.thaumadds.api.item.IRemoveDurabilityComponents;
+import dev.zeith.thaumadds.content.item.armor.effect.base.*;
+import dev.zeith.thaumadds.init.*;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.*;
+import org.jetbrains.annotations.NotNull;
+
+public class ItemAdaminiteDress
+		extends ItemArmorWithEffects
+		implements IVisDiscountGear, IRemoveDurabilityComponents
+{
+	public ItemAdaminiteDress(ArmorItem.Type type, Item.Properties properties)
+	{
+		super(MaterialsTA.ADAMINITE, type, properties);
+	}
+	
+	@Override
+	public boolean canWalkOnPowderedSnow(ItemStack stack, LivingEntity wearer)
+	{
+		return type == Type.BOOTS;
+	}
+	
+	@Override
+	public boolean isEnchantable(ItemStack stack)
+	{
+		return true;
+	}
+	
+	@Override
+	public int getVisDiscount(ItemStack stack)
+	{
+		return switch(getType())
+		{
+			case BOOTS -> 4;
+			case CHESTPLATE -> 10;
+			default -> 8;
+		};
+	}
+	
+	@Override
+	public void gatherAllEffects(@NotNull ArmorEffectList.ArmorEffectListBuilder builder)
+	{
+		switch(type)
+		{
+			case HELMET ->
+			{
+				builder.effectDirect(ArmorEffectsTA.GOGGLES_UPGRADE);
+			}
+			case CHESTPLATE ->
+			{
+			}
+			case LEGGINGS ->
+			{
+			}
+			case BOOTS ->
+			{
+				builder.effectDirect(ArmorEffectsTA.STEP_ASSIST);
+				builder.effectDirect(ArmorEffectsTA.FARMLAND_CARE);
+			}
+		}
+	}
+}

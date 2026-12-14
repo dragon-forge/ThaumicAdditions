@@ -1,0 +1,9 @@
+{
+  "color": 48383,
+  "texture": "thaumadds:textures/aspect/draco.png",
+  "components": [
+    "thaumadds:caeles",
+    "thaumaturge:victus"
+  ],
+  "tag": "draco"
+}

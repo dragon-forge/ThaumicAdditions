@@ -1,0 +1,29 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:blue_wolf",
+  "column": -6,
+  "row": -10,
+  "meta": [
+    "hidden",
+    "hex"
+  ],
+  "icons": [
+    "thaumadds:textures/research/blue_wolf.png"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:blue_wolf"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:draco",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

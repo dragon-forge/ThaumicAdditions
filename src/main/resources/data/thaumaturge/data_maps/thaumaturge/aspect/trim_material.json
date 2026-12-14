@@ -1,0 +1,14 @@
+{
+  "values": {
+    "thaumadds:caeles": "thaumadds:essentia_crystal/caeles",
+    "thaumadds:draco": "thaumadds:essentia_crystal/draco",
+    "thaumadds:exitium": "thaumadds:essentia_crystal/exitium",
+    "thaumadds:fluctus": "thaumadds:essentia_crystal/fluctus",
+    "thaumadds:gula": "thaumadds:essentia_crystal/gula",
+    "thaumadds:imperium": "thaumadds:essentia_crystal/imperium",
+    "thaumadds:infernum": "thaumadds:essentia_crystal/infernum",
+    "thaumadds:sonus": "thaumadds:essentia_crystal/sonus",
+    "thaumadds:ventus": "thaumadds:essentia_crystal/ventus",
+    "thaumadds:visum": "thaumadds:essentia_crystal/visum"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "loader": "hammerlib:ctm",
+  "render_type": "cutout",
+  "textures": {
+    "0": "thaumadds:block/brass_plated_silverwood",
+    "particle": "thaumadds:block/brass_plated_silverwood_fx"
+  },
+  "uv": {
+    "size": 32,
+    "base": { "uv": [ 0, 0, 16, 16 ], "texture": "0" },
+    "full_edges": {
+      "t": { "uv": [ 16, 0, 16, 4 ], "texture": "0" },
+      "r": { "uv": [ 28, 16, 4, 16 ], "texture": "0" },
+      "b": { "uv": [ 16, 6, 16, 4 ], "texture": "0" },
+      "l": { "uv": [ 22, 16, 4, 16 ], "texture": "0" }
+    },
+    "short_edges": {
+      "t": { "uv": [ 22, 0, 4, 4 ], "texture": "0" },
+      "r": { "uv": [ 28, 22, 4, 4 ], "texture": "0" },
+      "b": { "uv": [ 22, 6, 4, 4 ], "texture": "0" },
+      "l": { "uv": [ 22, 22, 4, 4 ], "texture": "0" }
+    },
+    "inner": {
+      "tl": { "uv": [ 0, 16, 8, 8 ], "texture": "0" },
+      "tr": { "uv": [ 8, 16, 8, 8 ], "texture": "0" },
+      "bl": { "uv": [ 0, 24, 8, 8 ], "texture": "0" },
+      "br": { "uv": [ 8, 24, 8, 8 ], "texture": "0" }
+    },
+    "outer": {
+      "tl": { "uv": [ 16, 21, 5, 5 ], "texture": "0" },
+      "tr": { "uv": [ 16, 15, 5, 5 ], "texture": "0" },
+      "bl": { "uv": [ 16, 27, 5, 5 ], "texture": "0" },
+      "br": { "uv": [ 27, 10, 5, 5 ], "texture": "0" }
+    },
+    "horiz_corners": {
+      "tl": { "uv": [ 16, 0, 8, 5 ], "texture": "0" },
+      "tr": { "uv": [ 24, 0, 8, 5 ], "texture": "0" },
+      "bl": { "uv": [ 16, 5, 8, 5 ], "texture": "0" },
+      "br": { "uv": [ 24, 5, 8, 5 ], "texture": "0" }
+    },
+    "vert_corners": {
+      "tl": { "uv": [ 22, 16, 5, 8 ], "texture": "0" },
+      "tr": { "uv": [ 27, 16, 5, 8 ], "texture": "0" },
+      "bl": { "uv": [ 22, 24, 5, 8 ], "texture": "0" },
+      "br": { "uv": [ 27, 24, 5, 8 ], "texture": "0" }
+    }
+  }
+}

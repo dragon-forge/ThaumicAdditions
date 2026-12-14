@@ -1,0 +1,57 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:adaminite_fabric",
+  "parents": [
+    "thaumadds:adaminite"
+  ],
+  "column": 3,
+  "row": -6,
+  "meta": [
+    "round",
+    "spiky",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:adaminite_fabric"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:adaminite_fabric.1",
+      "warp": 2,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumaturge:fabric",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:adaminite_fabric.2",
+      "recipes": [
+        "thaumadds:adaminite_fabric",
+        "thaumadds:armor/adaminite_hood",
+        "thaumadds:armor/adaminite_robe",
+        "thaumadds:armor/adaminite_belt",
+        "thaumadds:armor/adaminite_boots"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

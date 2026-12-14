@@ -1,0 +1,58 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:fragnant_pendant",
+  "parents": [
+    "thaumadds:base_thaumadds",
+    "thaumaturge:bath_salts"
+  ],
+  "column": -8,
+  "row": 1,
+  "icons": [
+    "thaumadds:fragnant_pendant"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:fragnant_pendant.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumaturge:bath_salts",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:fragnant_pendant.2",
+      "recipes": [
+        "thaumadds:odour_powder",
+        "thaumadds:fragnant_pendant"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

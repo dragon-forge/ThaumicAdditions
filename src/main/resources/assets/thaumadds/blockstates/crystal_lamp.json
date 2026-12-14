@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": { "model": "thaumadds:block/crystal_lamp/off" },
+    "lit=true": { "model": "thaumadds:block/crystal_lamp/on" }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:traveller_belt",
+  "parents": [
+    "thaumadds:base_thaumadds",
+    "thaumaturge:boots_traveller"
+  ],
+  "column": -12,
+  "row": 1,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:traveller_belt"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:traveller_belt.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumaturge:traveller_boots",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:traveller_belt.2",
+      "recipes": [
+        "thaumadds:traveller_belt"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:ventus",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

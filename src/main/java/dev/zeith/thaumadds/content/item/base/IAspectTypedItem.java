@@ -1,0 +1,38 @@
+package dev.zeith.thaumadds.content.item.base;
+
+import com.leclowndu93150.thaumaturge.api.aspect.*;
+import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import dev.zeith.thaumadds.ThaumicAdditions;
+import net.minecraft.core.*;
+import net.minecraft.world.item.*;
+import org.zeith.hammerlib.api.items.ITabItem;
+import org.zeith.hammerlib.event.listeners.TagsUpdateListener;
+
+import java.util.Set;
+
+public interface IAspectTypedItem
+		extends ITabItem
+{
+	@Override
+	default CreativeModeTab getItemCategory()
+	{
+		return ThaumicAdditions.MOD_TAB.tab();
+	}
+	
+	@Override
+	default void fillItemCategory(CreativeModeTab tab, Set<ItemStack> items)
+	{
+		if(!allowedIn(tab)) return;
+		Registry<IAspect> aspectRegistry = TagsUpdateListener.getRegistryAccess().registry(IAspect.REGISTRY_KEY).orElse(null);
+		if(aspectRegistry == null) return;
+		for(Holder<IAspect> holder : aspectRegistry.asHolderIdMap())
+			items.add(forAspect(holder));
+	}
+	
+	default ItemStack forAspect(Holder<IAspect> holder)
+	{
+		var it = new ItemStack((Item) this);
+		it.set(TTDataComponents.CRYSTAL_ASPECT, new AspectInstance(holder, 1));
+		return it;
+	}
+}

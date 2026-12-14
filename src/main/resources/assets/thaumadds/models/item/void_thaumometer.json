@@ -1,0 +1,7 @@
+{
+  "parent": "thaumaturge:item/thaumometer",
+  "textures": {
+    "body": "thaumadds:item/void_thaumometer",
+    "particle": "thaumadds:item/void_thaumometer"
+  }
+}

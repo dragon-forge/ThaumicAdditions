@@ -1,0 +1,49 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:striding_belt",
+  "parents": [
+    "thaumadds:traveller_belt"
+  ],
+  "column": -12,
+  "row": 3,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:striding_belt"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:striding_belt.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 2
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:striding_belt.2",
+      "recipes": [
+        "thaumadds:striding_belt"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumadds:ventus",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,57 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:shadow_enchanter",
+  "parents": [
+    "thaumadds:mithrillium",
+    "thaumadds:disenchant_fabric"
+  ],
+  "column": 18,
+  "row": -1,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:shadow_enchanter"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:shadow_enchanter.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 2
+        }
+      ],
+      "obtain": [
+        {
+          "items": "minecraft:enchanting_table",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumadds:mithrillium_plate",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:shadow_enchanter.2",
+      "recipes": [
+        "thaumadds:shadow_enchanter"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

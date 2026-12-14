@@ -1,0 +1,14 @@
+{
+  "values": {
+    "thaumadds:adaminite_jar": {
+      "target": "thaumadds:adaminite_jar",
+      "provides": "thaumadds:adaminite_jar_crafted",
+      "silent": false
+    },
+    "thaumadds:twilight_totem": {
+      "target": "thaumadds:totems",
+      "provides": "thaumadds:twilight_totem_crafted",
+      "silent": false
+    }
+  }
+}

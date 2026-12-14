@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "thaumadds:block/taintkin/front_on",
+    "side": "thaumadds:block/taintkin/side",
+    "top": "thaumadds:block/taintkin/vertical"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "color": 14066261,
+  "texture": "thaumadds:textures/aspect/imperium.png",
+  "components": [
+    "thaumaturge:cognitio",
+    "thaumaturge:machina"
+  ],
+  "tag": "imperium"
+}

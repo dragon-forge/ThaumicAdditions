@@ -1,0 +1,56 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:mithminite",
+  "parents": [
+    "thaumadds:adaminite"
+  ],
+  "column": 5,
+  "row": -6,
+  "meta": [
+    "round",
+    "spiky",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:mithminite_ingot"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:mithminite.1",
+      "warp": 2,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "#c:ingots/adaminite",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:mithminite.2",
+      "recipes": [
+        "thaumadds:mithminite_ingot",
+        "thaumadds:mithminite_block",
+        "thaumadds:mithminite_plate",
+        "thaumadds:mithminite_nugget"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

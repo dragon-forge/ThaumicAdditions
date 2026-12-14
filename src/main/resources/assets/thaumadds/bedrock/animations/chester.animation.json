@@ -1,0 +1,17 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"ambient": {
+			"loop": true,
+			"bones": {
+				"Chester": {
+					"scale": ["math.ease_in_out_quad(1, 0.9, q.hop)", "math.ease_in_out_quad(1, 1.1, q.hop)", "math.ease_in_out_quad(1, 0.9, q.hop)"],
+					"rotation": [0, "q.head_y_rotation - q.body_y_rotation", 0]
+				},
+				"Lid": {
+					"rotation": ["math.ease_out_cubic(0, -90, q.open)", 0, 0]
+				}
+			}
+		}
+	}
+}

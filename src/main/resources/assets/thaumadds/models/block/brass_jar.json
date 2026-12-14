@@ -1,0 +1,7 @@
+{
+  "parent": "thaumaturge:block/jar_normal",
+  "textures": {
+    "side": "thaumadds:block/brass_jar_side",
+    "top": "thaumadds:block/brass_jar_top"
+  }
+}

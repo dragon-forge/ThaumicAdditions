@@ -1,0 +1,81 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:essentia_combiner",
+  "parents": [
+    "thaumaturge:centrifuge",
+    "thaumadds:mithrillium"
+  ],
+  "column": 6,
+  "row": -1,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:essentia_combiner"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:essentia_combiner.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumaturge:centrifuge",
+          "amount": 1
+        },
+        {
+          "items": "#c:ingots/mithrillium",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": [
+            "thaumaturge:essentia_crystal"
+          ],
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:permutatio",
+              "amount": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:essentia_combiner.2",
+      "recipes": [
+        "thaumadds:essentia_combiner"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

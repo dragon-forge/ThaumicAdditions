@@ -1,0 +1,55 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:mithminite_scythe",
+  "parents": [
+    "thaumadds:mithminite",
+    "thaumadds:adaminite_sword"
+  ],
+  "column": 12,
+  "row": -5,
+  "meta": [
+    "spiky",
+    "round",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:mithminite_scythe"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:mithminite_scythe.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumadds:mithminite_plate",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:mithminite_scythe.2",
+      "recipes": [
+        "thaumadds:mithminite_scythe",
+        "thaumadds:mithminite_blade",
+        "thaumadds:mithminite_handle"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:exitium",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

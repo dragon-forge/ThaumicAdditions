@@ -1,0 +1,49 @@
+{
+  "parent": "thaumadds:item/builtin/ister",
+  "textures": {
+    "particle": "thaumadds:item/essentia_pistol"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "alt": 0.5
+      },
+      "model": "thaumadds:item/essentia_pistol_3d"
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "translation": [0, 6.25, -2.25],
+      "scale": [1.04, 1.04, 1.04]
+    },
+    "thirdperson_lefthand": {
+      "translation": [0, 6.5, -2.25],
+      "scale": [1.04, 1.04, 1.04]
+    },
+    "firstperson_righthand": {
+      "rotation": [2, 6, -3],
+      "translation": [-1.75, 9.25, 0],
+      "scale": [1.12, 1.12, 1.12]
+    },
+    "firstperson_lefthand": {
+      "rotation": [2, 6, -3],
+      "translation": [-1.75, 9.25, 0.25],
+      "scale": [1.12, 1.12, 1.12]
+    },
+    "ground": {
+      "rotation": [0, 0, 86],
+      "translation": [-4.25, -2.5, 0],
+      "scale": [1.04, 1.04, 1.04]
+    },
+    "gui": {
+      "rotation": [11, 96, 5],
+      "translation": [0.25, 4, 0],
+      "scale": [1.25, 1.25, 1.25]
+    },
+    "fixed": {
+      "rotation": [13, -86, 18],
+      "translation": [-0.75, 5.75, -0.75],
+      "scale": [1.27, 1.27, 1.27]
+    }
+  }
+}

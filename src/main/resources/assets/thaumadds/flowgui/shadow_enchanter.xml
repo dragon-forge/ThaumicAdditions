@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root width="176" height="186" centered="int">
+    <img src="thaumadds:textures/gui/shadow_enchanter.png" image-width="176" image-height="186" u-coord="0" v-coord="0">
+        <import from="c:player_hotbar" x="7" y="25" align-y="bottom"/>
+        <import from="c:player_inventory" x="7" y="83" align-y="bottom"/>
+
+        <slot index="(q) => q.slots.guiSlots[0]" x="8" y="17" width="16" height="16"/>
+        <slot index="(q) => q.slots.guiSlots[1]" x="152" y="17" width="16" height="16"/>
+
+        <button x="151" y="41" width="18" height="20" label="+" callback="(q) => q.gui.levelUpSelected()"/>
+        <button x="151" y="81" width="18" height="20" label="-" callback="(q) => q.gui.levelDownSelected()"/>
+
+        <empty x="21" y="54" width="128" height="16">
+            <com class="thaumadds:shadow_enchantment_list"
+                 columns="8" rows="1" padding="0"
+                 aspect-list="(q) => q.gui.aspects"
+                 entchantment-list="(q) => q.gui.applicableEnchants"
+                 hoverable="true"
+                 offer-ingredient="true"
+                 id="enchantment_browser"
+            />
+        </empty>
+
+        <empty x="21" y="71" width="128" height="16">
+            <com class="thaumadds:aspect_list"
+                 columns="8" rows="1" padding="0"
+                 aspect-list="(q) => q.gui.aspects"
+                 hoverable="true"
+                 id="aspect_browser"
+            />
+        </empty>
+    </img>
+</root>

@@ -1,0 +1,33 @@
+{"__coment": "This is a part of ThaumicAdditions mod, developed and maintained by DragonForge team. Do not steal!",
+	"parent": "block/block",
+	"textures": {
+		"0": "thaumadds:block/aura_charger",
+		"particle": "thaumadds:block/aura_charger"
+	},
+	"elements": [
+		{
+			"from": [5, 0, 5],
+			"to": [11, 1, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5, 0, 5]},
+			"faces": {
+				"north": {"uv": [0, 15, 6, 16], "texture": "#0"},
+				"east": {"uv": [0, 15, 6, 16], "texture": "#0"},
+				"south": {"uv": [0, 15, 6, 16], "texture": "#0"},
+				"west": {"uv": [0, 15, 6, 16], "texture": "#0"},
+				"up": {"uv": [10, 10, 16, 16], "texture": "#0"},
+				"down": {"uv": [10, 10, 16, 16], "texture": "#0", "cullface": "down"}
+			}
+		},
+		{
+			"from": [6, 1, 6],
+			"to": [10, 5, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6, 1, 6]},
+			"faces": {
+				"north": {"uv": [1, 11, 5, 15], "texture": "#0"},
+				"east": {"uv": [1, 11, 5, 15], "texture": "#0"},
+				"south": {"uv": [1, 11, 5, 15], "texture": "#0"},
+				"west": {"uv": [1, 11, 5, 15], "texture": "#0"}
+			}
+		}
+	]
+}

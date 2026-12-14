@@ -1,0 +1,15 @@
+{
+  "parent": "block/block",
+  "loader": "neoforge:composite",
+  "children": {
+    "solid": {
+      "parent": "thaumadds:block/flux_concentrator/solid"
+    },
+    "translucent": {
+      "parent": "thaumadds:block/flux_concentrator/translucent"
+    }
+  },
+  "textures": {
+    "particle": "thaumadds:block/flux_concentrator"
+  }
+}

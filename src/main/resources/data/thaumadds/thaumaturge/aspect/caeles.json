@@ -1,0 +1,9 @@
+{
+  "color": 16711680,
+  "texture": "thaumadds:textures/aspect/caeles.png",
+  "components": [
+    "thaumaturge:humanus",
+    "thaumaturge:desiderium"
+  ],
+  "tag": "caeles"
+}

@@ -1,0 +1,37 @@
+{
+  "background": "thaumadds:textures/gui/thaumonomicon_back.png",
+  "icon": "thaumadds:textures/research/thaumonomicon_icon.png",
+  "overlay_background": "thaumadds:textures/gui/gui_research_back_over.png",
+  "formula": [
+    {
+      "amount": 30,
+      "aspect": "thaumaturge:alkimia"
+    },
+    {
+      "amount": 10,
+      "aspect": "thaumaturge:vitium"
+    },
+    {
+      "amount": 10,
+      "aspect": "thaumaturge:praecantatio"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:victus"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:aversio"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:desiderium"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:aqua"
+    }
+  ],
+  "index": 7,
+  "required_research": "thaumaturge:unlock_infusion"
+}

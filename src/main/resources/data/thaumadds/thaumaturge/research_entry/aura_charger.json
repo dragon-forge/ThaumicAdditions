@@ -1,0 +1,79 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:aura_charger",
+  "parents": [
+    "thaumadds:essentia_combiner",
+    "thaumadds:adaminite"
+  ],
+  "column": 6,
+  "row": -3,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:aura_charger"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:aura_charger.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "#c:nuggets/adaminite",
+          "amount": 2
+        },
+        {
+          "items": "thaumaturge:mechanism_complex",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": [
+            "thaumaturge:essentia_crystal"
+          ],
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:auram",
+              "amount": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:aura_charger.2",
+      "recipes": [
+        "thaumadds:aura_charger"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

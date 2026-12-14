@@ -1,0 +1,103 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:crystal_block",
+  "parents": [
+    "thaumadds:base_thaumadds"
+  ],
+  "column": -6,
+  "row": 1,
+  "icons": [
+    "thaumadds:crystal_block"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:crystal_block.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:aer",
+              "amount": 1
+            }
+          }
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:aqua",
+              "amount": 1
+            }
+          }
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:terra",
+              "amount": 1
+            }
+          }
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:ignis",
+              "amount": 1
+            }
+          }
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:ordo",
+              "amount": 1
+            }
+          }
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:perditio",
+              "amount": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:crystal_block.2",
+      "recipes": [
+        "thaumadds:crystal_block/thaumaturge/aer"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

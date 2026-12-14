@@ -1,0 +1,68 @@
+package dev.zeith.thaumadds.init;
+
+import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import dev.zeith.thaumadds.content.item.armor.effect.*;
+import dev.zeith.thaumadds.content.item.armor.effect.base.*;
+import net.minecraft.util.Unit;
+import net.minecraft.world.entity.ai.attributes.*;
+import net.neoforged.neoforge.common.NeoForgeMod;
+import org.zeith.hammerlib.annotations.*;
+
+@SimplyRegister
+public interface ArmorEffectsTA
+{
+	@RegistryName("night_vision")
+	ArmorEffect NIGHT_VISION = new ArmorEffectNightVision();
+	
+	@RegistryName("warp_ward")
+	ArmorEffect WARP_WARD = new ArmorEffectWarpWard();
+	
+	@RegistryName("water_breathing")
+	ArmorEffect WATER_BREATHING = new ArmorEffectWaterBreathing();
+	
+	@RegistryName("mending")
+	ArmorEffect MENDING = new ArmorEffect();
+	
+	@RegistryName("farmland_care")
+	ArmorEffect FARMLAND_CARE = new ArmorEffect();
+	
+	@RegistryName("fire_protection")
+	ArmorEffect FIRE_PROTECTION = new ArmorEffect();
+	
+	@RegistryName("fall_protection")
+	ArmorEffect FALL_PROTECTION = new ArmorEffect();
+	
+	@RegistryName("negate_fov_changes")
+	ArmorEffect NEGATE_FOV_CHANGES = new ArmorEffect();
+	
+	@RegistryName("goggles_upgrade")
+	ArmorEffect GOGGLES_UPGRADE = new ArmorEffectComponent<>(TTDataComponents.GOGGLES_UPGRADE, enabled -> enabled ? Unit.INSTANCE : null)
+			.withDescriptionId("item.thaumaturge.goggles_revealing");
+	
+	@RegistryName("creative_flight")
+	ArmorEffect CREATIVE_FLIGHT = new AttributeArmorEffect(() -> NeoForgeMod.CREATIVE_FLIGHT, 1, AttributeModifier.Operation.ADD_VALUE);
+	
+	@RegistryName("step_assist")
+	ArmorEffect STEP_ASSIST = new AttributeArmorEffect(() -> Attributes.STEP_HEIGHT, 0.4, AttributeModifier.Operation.ADD_VALUE);
+	
+	@RegistryName("mithminite_luck")
+	ArmorEffect MITHMINITE_LUCK = new AttributeArmorEffect(() -> Attributes.LUCK, 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+	
+	@RegistryName("mithminite_movement_speed")
+	ArmorEffect MITHMINITE_MOVEMENT_SPEED = new AttributeArmorEffect(() -> Attributes.MOVEMENT_SPEED, 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+	
+	@RegistryName("mithminite_swim_speed")
+	ArmorEffect MITHMINITE_SWIM_SPEED = new AttributeArmorEffect(() -> NeoForgeMod.SWIM_SPEED, 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+	
+	@RegistryName("mithminite_health")
+	ArmorEffect MITHMINITE_HEALTH = new AttributeArmorEffect(() -> Attributes.MAX_HEALTH, 20, AttributeModifier.Operation.ADD_VALUE);
+	
+	@RegistryName("mithminite_debuff_neutralizer")
+	ArmorEffect MITHMINITE_DEBUFF_NEUTRALIZER = new ArmorEffectDebuffNeutralizer();
+	
+	@RegistryName("mithminite_boots_boost")
+	ArmorEffectAccelerate MITHMINITE_BOOTS_BOOST = new ArmorEffectAccelerate(0.03F, 0.06F, 0.03F);
+	
+	@RegistryName("mithminite_boots_jump_boost")
+	ArmorEffectJumpBoost MITHMINITE_BOOTS_JUMP_BOOST = new ArmorEffectJumpBoost(0.275);
+}

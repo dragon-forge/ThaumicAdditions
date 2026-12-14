@@ -1,0 +1,45 @@
+{
+  "category": "thaumadds:main",
+  "name": "research.thaumaturge.base_eldritch.title",
+  "parents": [
+    "thaumadds:base_thaumadds",
+    "thaumaturge:base_eldritch"
+  ],
+  "column": 0,
+  "row": 8,
+  "meta": [
+    "hidden",
+    "round"
+  ],
+  "icons": [
+    "thaumaturge:void_seed"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturge.base_eldritch.stage_0"
+    },
+    {
+      "text": "research.thaumaturge.base_eldritch.stage_1",
+      "recipes": [
+        "thaumaturge:crucible/void_ingot",
+        "thaumaturge:plate_void",
+        "thaumaturge:metal_void"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 4
+    }
+  ],
+  "complexity": 3
+}

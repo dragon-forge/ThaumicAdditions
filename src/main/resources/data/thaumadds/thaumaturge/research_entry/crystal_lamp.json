@@ -1,0 +1,62 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:crystal_lamp",
+  "parents": [
+    "thaumadds:base_thaumadds",
+    "thaumaturge:base_artifice"
+  ],
+  "column": 12,
+  "row": 1,
+  "icons": [
+    "thaumadds:crystal_lamp"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:crystal_lamp.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "#c:planks/greatwood",
+          "amount": 1
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:lux",
+              "amount": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:crystal_lamp.2",
+      "recipes": [
+        "thaumadds:crystal_lamp"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

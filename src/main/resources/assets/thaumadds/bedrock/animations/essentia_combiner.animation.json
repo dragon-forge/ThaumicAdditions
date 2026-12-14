@@ -1,0 +1,16 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"spinner": {
+			"loop": true,
+			"bones": {
+				"spinner": {
+					"rotation": [0, "-q.spin", 0]
+				},
+				"block": {
+					"rotation": [0, "q.facing", 0]
+				}
+			}
+		}
+	}
+}

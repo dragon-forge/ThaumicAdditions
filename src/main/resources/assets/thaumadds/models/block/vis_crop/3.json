@@ -1,0 +1,8 @@
+{
+  "parent": "thaumadds:block/vis_crop/base",
+  "render_type": "cutout",
+  "textures": {
+    "crop": "thaumadds:block/vis_crop/30",
+    "overlay": "thaumadds:block/vis_crop/31"
+  }
+}

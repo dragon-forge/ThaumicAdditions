@@ -1,0 +1,54 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:thaumium_jar",
+  "parents": [
+    "thaumadds:brass_jar"
+  ],
+  "column": 8,
+  "row": 3,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:thaumium_jar"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:thaumium_jar.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumadds:brass_jar",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:thaumium_jar.2",
+      "recipes": [
+        "thaumadds:thaumium_jar"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

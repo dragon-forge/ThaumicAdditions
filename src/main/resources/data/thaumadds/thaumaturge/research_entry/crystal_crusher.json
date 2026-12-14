@@ -1,0 +1,55 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:crystal_crusher",
+  "parents": [
+    "thaumadds:vis_salt",
+    "thaumaturge:metallurgy@2",
+    "thaumaturge:base_artifice"
+  ],
+  "column": -2,
+  "row": -4,
+  "icons": [
+    "thaumadds:crystal_crusher"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:crystal_crusher.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumaturge:mechanism_simple",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumaturge:mechanism_complex",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:crystal_crusher.2",
+      "recipes": [
+        "thaumadds:crystal_crusher"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadds:exitium",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,57 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:adaminite_smelter",
+  "parents": [
+    "thaumadds:adaminite",
+    "thaumadds:mithrillium_smelter"
+  ],
+  "column": 10,
+  "row": -3,
+  "meta": [
+    "hex",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:adaminite_smelter"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:adaminite_smelter.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumadds:adaminite_plate",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:adaminite_smelter.2",
+      "recipes": [
+        "thaumadds:adaminite_smelter"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

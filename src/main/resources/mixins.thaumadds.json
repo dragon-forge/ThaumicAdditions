@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "dev.zeith.thaumadds.mixins",
+  "refmap": "mixins.thaumadds.refmap.json",
+  "target": "@env(DEFAULT)",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ItemStackMixin",
+    "LivingEntityMixin",
+    "LootContextParamSetsAccessor",
+    "MobEffectInstanceAccessor",
+    "thaumaturge.AspectIndexBuilderMixin",
+    "thaumaturge.AspectRecursiveIndexBuilderMixin",
+    "thaumaturge.ResearchProgressionEventsMixin",
+    "thaumaturge.block.BlockCrystalMixin",
+    "thaumaturge.block.BlockNitorMixin",
+    "thaumaturge.block.MagicPlantBlockMixin",
+    "thaumaturge.client.ArmorTrimColorsMixin",
+    "thaumaturge.tile.BlockEntitySmelterAccessor",
+    "thaumaturge.tile.BlockEntitySmelterMixin"
+  ],
+  "client": [
+    "client.AspectCaelesMixin",
+    "client.PlyerRendererMixin",
+    "client.RecipeDisplayWidgetMixin",
+    "thaumaturge.client.GogglesWorldOverlayMixin",
+    "thaumaturge.client.ThaumometerAspectOverlayMixin",
+    "thaumaturge.client.ThaumometerClientHandlerMixin",
+    "thaumaturge.client.ThaumometerHandRendererMixin",
+    "thaumaturge.client.ThaumometerLensRendererMixin",
+    "thaumaturge.client.iris.HandRendererMixin"
+  ],
+  "server": [
+  ]
+}

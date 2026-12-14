@@ -1,0 +1,62 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:mithminite_smelter",
+  "parents": [
+    "thaumadds:mithminite",
+    "thaumadds:adaminite_smelter"
+  ],
+  "column": 10,
+  "row": -5,
+  "meta": [
+    "hex",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:mithminite_smelter"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:mithminite_smelter.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumadds:mithminite_plate",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumaturge:alumentum",
+          "amount": 1
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:mithminite_smelter.2",
+      "recipes": [
+        "thaumadds:mithminite_smelter"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

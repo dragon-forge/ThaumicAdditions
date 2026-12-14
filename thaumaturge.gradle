@@ -1,0 +1,78 @@
+import dev.zeith.gradle.GithubSourcesJar
+import dev.zeith.gradle.RemoveFinalModifier
+
+def artifactName = "thaumaturge-1.21.1-NeoForge"
+def tcJarBaseName = "${artifactName}-${thaumaturge}"
+def tcJarName = "${tcJarBaseName}.jar"
+def tcJarSrcName = "${tcJarBaseName}-sources.jar"
+
+def libDir = new File(file("libraries"), "${mc_version}")
+
+def downloadFile = new File(file("libraries"), "downloads/$tcJarName")
+def downloadSrcFile = new File(file("libraries"), "downloads/${tcJarBaseName}.zip")
+
+def outputDir = new File(libDir, "thaumaturge")
+
+tasks.register("downloadThaumaturgeJar", Download) {
+    group = 'hackery'
+
+    src 'https://mediafilez.forgecdn.net/files/9815/157/thaumaturge-1.21.1-NeoForge-1.1.1.jar'
+    dest downloadFile
+    overwrite false
+}
+
+tasks.register("downloadThaumaturgeSrcJar", Download) {
+    group = 'hackery'
+
+    src "https://github.com/Leclowndu93150/Thaumaturge/archive/${thaumaturge_commit}.zip"
+    dest downloadSrcFile
+    overwrite false
+}
+
+def buildThaumaturgeSourcesJar = tasks.register(
+        "buildThaumaturgeSourcesJar",
+        GithubSourcesJar
+) {
+    group = 'hackery'
+
+    dependsOn('downloadThaumaturgeSrcJar')
+
+    inputZip.set(downloadSrcFile)
+    outputJar.set(new File(outputDir, tcJarSrcName))
+}
+
+def patchThaumaturgeJar = tasks.register(
+        "patchThaumaturgeJar",
+        RemoveFinalModifier
+) {
+    group = 'hackery'
+
+    dependsOn('downloadThaumaturgeJar')
+    dependsOn(buildThaumaturgeSourcesJar)
+
+    inputJar.set(downloadFile)
+    outputJar.set(new File(outputDir, tcJarName))
+
+    def stripFinals = new LinkedHashSet()
+    sourceSets.getByName("main").getResources().find { it.name == 'accesstransformer.cfg' }.eachLine {
+        if (it.startsWith("public-f com.leclowndu93150.thaumaturge.") && it.split("\\s+").length == 2) {
+            def cname = it.substring(9)
+            targetClasses.add(cname)
+            stripFinals.add(cname)
+        }
+    }
+
+    doFirst {
+        stripFinals.each {
+            println "Stripping final modifier of class $it"
+        }
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn(patchThaumaturgeJar)
+}
+
+dependencies {
+    implementation "com.leclowndu93150.thaumaturge:$artifactName:$thaumaturge"
+}

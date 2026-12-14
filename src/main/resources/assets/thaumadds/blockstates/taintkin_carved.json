@@ -1,0 +1,8 @@
+{
+	"variants": {
+		"facing=north": { "model": "thaumadds:block/taintkin_carved" },
+		"facing=east":  { "model": "thaumadds:block/taintkin_carved", "y": 90 },
+		"facing=south": { "model": "thaumadds:block/taintkin_carved", "y": 180 },
+		"facing=west":  { "model": "thaumadds:block/taintkin_carved", "y": 270 }
+	}
+}

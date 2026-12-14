@@ -1,0 +1,59 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:aura_disperser",
+  "parents": [
+    "thaumaturge:base_artifice",
+    "thaumaturge:metallurgy@2",
+    "thaumadds:vis_salt"
+  ],
+  "column": 0,
+  "row": -2,
+  "icons": [
+    "thaumadds:aura_disperser"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:aura_disperser.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:aura_disperser.2",
+      "recipes": [
+        "thaumadds:aura_disperser"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumadds:fluctus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:ventus",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

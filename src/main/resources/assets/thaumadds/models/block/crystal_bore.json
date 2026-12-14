@@ -1,0 +1,34 @@
+{"__comment": "This is a part of ThaumicAdditions mod, developed and maintained by DragonForge team. Do not steal!",
+	"parent": "block/block",
+	"textures": {
+		"0": "thaumadds:block/crystal_bore",
+		"particle": "thaumadds:block/crystal_bore"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 13],
+			"to": [16, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [1, 0, 15]},
+			"faces": {
+				"north": {"uv": [0, 0, 8, 8], "texture": "#0"},
+				"east": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"south": {"uv": [0, 0, 8, 8], "texture": "#0"},
+				"west": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"up": {"uv": [8, 0, 9.5, 8], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [8, 8, 9.5, 0], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"from": [2, 2, 9],
+			"to": [14, 14, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [3, 2, 10]},
+			"faces": {
+				"north": {"uv": [0, 8, 6, 14], "texture": "#0"},
+				"east": {"uv": [6, 8, 8, 14], "texture": "#0"},
+				"west": {"uv": [6, 8, 8, 14], "texture": "#0"},
+				"up": {"uv": [6, 8, 8, 14], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [6, 14, 8, 8], "rotation": 90, "texture": "#0"}
+			}
+		}
+	]
+}

@@ -1,0 +1,52 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:crystal_water",
+  "parents": [
+    "thaumadds:base_thaumadds"
+  ],
+  "column": -2,
+  "row": 2,
+  "icons": [
+    "thaumadds:crystal_water_bucket"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:crystal_water.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "amount": 1
+        },
+        {
+          "items": "minecraft:water_bucket",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:crystal_water.2",
+      "recipes": [
+        "thaumadds:crystal_water_bucket",
+        "thaumadds:crystal_water_demo"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadds:fluctus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

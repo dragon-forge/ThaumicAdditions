@@ -1,0 +1,9 @@
+{
+  "color": 16755200,
+  "texture": "thaumadds:textures/aspect/sonus.png",
+  "components": [
+    "thaumadds:fluctus",
+    "thaumaturge:aer"
+  ],
+  "tag": "sonus"
+}

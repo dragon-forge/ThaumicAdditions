@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"facing=up": { "model": "thaumadds:block/flux_concentrator" },
+		"facing=down": { "model": "thaumadds:block/flux_concentrator", "x": 180 },
+		"facing=north": { "model": "thaumadds:block/flux_concentrator", "x": 90, "y": 180 },
+		"facing=south": { "model": "thaumadds:block/flux_concentrator", "x": 90 },
+		"facing=west": { "model": "thaumadds:block/flux_concentrator", "x": 90, "y": 90 },
+		"facing=east": { "model": "thaumadds:block/flux_concentrator", "x": 90, "y": 270 }
+	}
+}

@@ -1,0 +1,52 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:wormhole_mirror",
+  "parents": [
+    "thaumadds:void_thaumometer",
+    "thaumaturge:mirror_hand"
+  ],
+  "column": 2,
+  "row": 5,
+  "meta": [
+    "hidden",
+    "spiky"
+  ],
+  "icons": [
+    "thaumadds:wormhole_mirror"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:wormhole_mirror.1",
+      "warp": 3,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 2
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:wormhole_mirror.2",
+      "recipes": [
+        "thaumadds:wormhole_mirror"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

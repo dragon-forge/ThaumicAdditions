@@ -1,0 +1,51 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:phantom_ink",
+  "parents": [
+    "thaumadds:base_thaumadds",
+    "thaumaturge:unlock_alchemy"
+  ],
+  "column": -6,
+  "row": -1,
+  "icons": [
+    "thaumadds:phantom_ink_phial"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:phantom_ink.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:phantom_ink.2",
+      "recipes": [
+        "thaumadds:phantom_ink_phial"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadds:visum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:imperium",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

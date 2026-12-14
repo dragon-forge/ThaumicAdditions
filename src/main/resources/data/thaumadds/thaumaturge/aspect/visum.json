@@ -1,0 +1,9 @@
+{
+  "color": 4575029,
+  "texture": "thaumadds:textures/aspect/visum.png",
+  "components": [
+    "thaumaturge:cognitio",
+    "thaumaturge:machina"
+  ],
+  "tag": "visum"
+}

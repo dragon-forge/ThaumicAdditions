@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "thaumadds:item/arcane_cake",
+    "layer1": "thaumadds:item/arcane_cake_overlay"
+  }
+}

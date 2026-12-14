@@ -1,0 +1,9 @@
+{
+  "color": 16720660,
+  "texture": "thaumadds:textures/aspect/infernum.png",
+  "components": [
+    "thaumaturge:ignis",
+    "thaumaturge:mortuus"
+  ],
+  "tag": "infernum"
+}

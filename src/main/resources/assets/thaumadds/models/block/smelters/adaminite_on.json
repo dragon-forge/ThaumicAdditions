@@ -1,0 +1,9 @@
+{
+    "parent": "thaumadds:block/orientable",
+    "textures": {
+        "top": "thaumaturge:block/smelter_top",
+        "front": "thaumadds:block/smelters/adaminite/front_on",
+        "side": "thaumadds:block/smelters/adaminite/side",
+		"down": "thaumadds:block/adaminite_block"
+    }
+}

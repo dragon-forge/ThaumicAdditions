@@ -1,0 +1,82 @@
+{"__comment": "This is a part of ThaumicAdditions mod, developed and maintained by DragonForge team. Do not steal!",
+	"parent": "block/block",
+	"textures": {
+		"0": "thaumadds:block/crystal_bore",
+		"particle": "thaumadds:block/crystal_bore"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 13],
+			"to": [16, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [1, 0, 15]},
+			"faces": {
+				"north": {"uv": [0, 0, 8, 8], "texture": "#0"},
+				"east": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"south": {"uv": [0, 0, 8, 8], "texture": "#0"},
+				"west": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"up": {"uv": [8, 0, 9.5, 8], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [8, 8, 9.5, 0], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"from": [2, 2, 9],
+			"to": [14, 14, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [3, 2, 10]},
+			"faces": {
+				"north": {"uv": [0, 8, 6, 14], "texture": "#0"},
+				"east": {"uv": [6, 8, 8, 14], "texture": "#0"},
+				"west": {"uv": [6, 8, 8, 14], "texture": "#0"},
+				"up": {"uv": [6, 8, 8, 14], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [6, 14, 8, 8], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"from": [4, 4, 6],
+			"to": [12, 12, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5, 4, 7]},
+			"faces": {
+				"north": {"uv": [12, 0, 16, 4], "texture": "#0"},
+				"east": {"uv": [10, 0, 11.5, 4], "texture": "#0"},
+				"west": {"uv": [10, 0, 11.5, 4], "texture": "#0"},
+				"up": {"uv": [10, 0, 11.5, 4], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [11.5, 4, 10, 0], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"from": [5.5, 5.5, 1],
+			"to": [10.5, 10.5, 6],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6.5, 5.5, 2]},
+			"faces": {
+				"north": {"uv": [10, 7.5, 12.5, 10], "texture": "#0"},
+				"east": {"uv": [10, 4.5, 12.5, 7], "rotation": 90, "texture": "#0"},
+				"west": {"uv": [10, 4.5, 12.5, 7], "rotation": 270, "texture": "#0"},
+				"up": {"uv": [10, 4.5, 12.5, 7], "texture": "#0"},
+				"down": {"uv": [10, 4.5, 12.5, 7], "rotation": 180, "texture": "#0"}
+			}
+		},
+		{
+			"from": [6.5, 6.5, -1],
+			"to": [9.5, 9.5, 1],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.5, 6.5, 0]},
+			"faces": {
+				"north": {"uv": [13, 6.5, 14.5, 8], "texture": "#0"},
+				"east": {"uv": [13, 5.5, 14.5, 4.5], "rotation": 90, "texture": "#0"},
+				"west": {"uv": [13, 4.5, 14.5, 5.5], "rotation": 90, "texture": "#0"},
+				"up": {"uv": [14.5, 5.5, 13, 4.5], "texture": "#0"},
+				"down": {"uv": [13, 4.5, 14.5, 5.5], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7.5, 7.5, -4],
+			"to": [8.5, 8.5, -1],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.5, 7.5, -3]},
+			"faces": {
+				"north": {"uv": [15, 6.5, 15.5, 7], "texture": "#0"},
+				"east": {"uv": [15, 4.5, 15.5, 6], "rotation": 90, "texture": "#0"},
+				"west": {"uv": [15, 4.5, 15.5, 6], "rotation": 90, "texture": "#0"},
+				"up": {"uv": [15, 4.5, 15.5, 6], "texture": "#0"},
+				"down": {"uv": [15, 4.5, 15.5, 6], "texture": "#0"}
+			}
+		}
+	]
+}

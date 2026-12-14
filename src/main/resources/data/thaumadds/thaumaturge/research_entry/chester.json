@@ -1,0 +1,65 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:chester",
+  "parents": [
+    "thaumadds:base_thaumadds",
+    "thaumaturge:metallurgy@1"
+  ],
+  "column": -8,
+  "row": -1,
+  "meta": [
+    "spiky"
+  ],
+  "icons": [
+    "thaumadds:chester"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:chester.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:golemancy",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumaturge:golem_bell",
+          "amount": 1
+        },
+        {
+          "items": "#c:ingots/thaumium",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:chester.2",
+      "recipes": [
+        "thaumadds:chester",
+        "thaumadds:bone_eye"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:gula",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

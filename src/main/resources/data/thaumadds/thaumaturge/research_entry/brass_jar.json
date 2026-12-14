@@ -1,0 +1,52 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:brass_jar",
+  "parents": [
+    "thaumaturge:warded_jars"
+  ],
+  "column": 8,
+  "row": 5,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:brass_jar"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:brass_jar.1",
+      "required_research": [
+        "thaumaturge:scanned/aspect/thaumadds/exitium",
+        "thaumaturge:scanned/aspect/thaumadds/imperium"
+      ],
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:brass_jar.2",
+      "recipes": [
+        "thaumadds:brass_jar"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

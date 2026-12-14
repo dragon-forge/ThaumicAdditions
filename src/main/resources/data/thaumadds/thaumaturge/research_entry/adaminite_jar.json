@@ -1,0 +1,68 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:adaminite_jar",
+  "parents": [
+    "thaumadds:mithrillium_jar",
+    "thaumadds:adaminite"
+  ],
+  "column": 8,
+  "row": -3,
+  "meta": [
+    "hex",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:adaminite_jar"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:adaminite_jar.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumadds:adaminite_plate",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:adaminite_jar.2",
+      "recipes": [
+        "thaumadds:adaminite_jar"
+      ]
+    }
+  ],
+  "addenda": [
+    {
+      "text": "research_stage.thaumadds:adaminite_jar.3",
+      "required_research": [
+        "thaumadds:adaminite_jar_crafted"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

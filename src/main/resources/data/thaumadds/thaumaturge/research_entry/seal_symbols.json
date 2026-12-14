@@ -1,0 +1,41 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:seal_symbols",
+  "parents": [
+    "thaumadds:seal"
+  ],
+  "column": -4,
+  "row": -3,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:seal_symbol"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:seal_symbols.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:seal_symbols.2"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

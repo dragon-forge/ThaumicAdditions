@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root width="176" height="166" centered="int">
+    <img src="thaumadds:textures/gui/crystal_crusher.png"
+         image-width="176" image-height="166"
+         u-coord="0" v-coord="0"
+    >
+        <import from="c:player_hotbar" x="7" y="25" align-y="bottom"/>
+        <import from="c:player_inventory" x="7" y="83" align-y="bottom"/>
+
+        <slot index="(q) => q.slots.guiSlots[0]" x="44" y="30" width="16" height="16"/>
+        <slot index="(q) => q.slots.guiSlots[1]" x="116" y="30" width="16" height="16"/>
+
+        <img src="textures/gui/sprites/container/furnace/burn_progress.png"
+             x="79" y="30"
+             image-height="16" image-width="(q) => 1 + q.gui.progress * 22"
+             u-coord="0" v-coord="0"
+             file-width="24" file-height="16"
+        />
+    </img>
+</root>

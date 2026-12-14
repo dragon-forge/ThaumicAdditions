@@ -1,0 +1,9 @@
+{
+  "color": 13999174,
+  "texture": "thaumadds:textures/aspect/gula.png",
+  "components": [
+    "thaumaturge:desiderium",
+    "thaumaturge:vacuos"
+  ],
+  "tag": "gula"
+}

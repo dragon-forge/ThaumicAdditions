@@ -1,0 +1,60 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:arcane_cake",
+  "parents": [
+    "thaumadds:base_thaumadds",
+    "thaumaturge:primordial_pearl"
+  ],
+  "column": 2,
+  "row": 2,
+  "meta": [
+    "hex",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:arcane_cake"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:arcane_cake.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "minecraft:cake",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:arcane_cake.2",
+      "recipes": [
+        "thaumadds:arcane_cake"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:gula",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

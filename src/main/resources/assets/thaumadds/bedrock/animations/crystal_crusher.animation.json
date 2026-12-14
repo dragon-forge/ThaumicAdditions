@@ -1,0 +1,19 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"spinner": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"spinner": {
+					"rotation": [0, "-q.spin", 0],
+					"position": [
+						0,
+						"-2 * math.ease_in_out_sine(0, 1, q.craft_progress < 0.2 ? (q.craft_progress / 0.2) : (q.craft_progress < 0.8 ? 1 : (1 - (q.craft_progress - 0.8) / 0.2)))",
+						0
+					]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thaumadds:mithrillium_block"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "thaumadds:blocks/mithrillium_block"
+}

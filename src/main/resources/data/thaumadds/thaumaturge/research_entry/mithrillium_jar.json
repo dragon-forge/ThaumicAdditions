@@ -1,0 +1,51 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:mithrillium_jar",
+  "parents": [
+    "thaumadds:eldritch_jar",
+    "thaumadds:mithrillium"
+  ],
+  "column": 8,
+  "row": -1,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:mithrillium_jar"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:mithrillium_jar.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumadds:mithrillium_plate",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:mithrillium_jar.2",
+      "recipes": [
+        "thaumadds:mithrillium_jar"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,65 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:vis_seeds",
+  "parents": [
+    "thaumadds:base_thaumadds"
+  ],
+  "column": -10,
+  "row": 1,
+  "icons": [
+    "thaumadds:vis_seeds"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:vis_seeds.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "minecraft:wheat_seeds",
+          "amount": 1
+        },
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:herba",
+              "amount": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:vis_seeds.2",
+      "recipes": [
+        "thaumadds:vis_seeds/thaumaturge/aer"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

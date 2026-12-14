@@ -1,0 +1,9 @@
+{
+  "color": 7829367,
+  "texture": "thaumadds:textures/aspect/exitium.png",
+  "components": [
+    "thaumaturge:perditio",
+    "thaumaturge:instrumentum"
+  ],
+  "tag": "exitium"
+}

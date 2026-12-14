@@ -1,0 +1,67 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:void_anvil",
+  "parents": [
+    "thaumadds:base_eldritch"
+  ],
+  "column": 4,
+  "row": 7,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:void_anvil"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:void_anvil.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": [
+            "thaumaturge:essentia_crystal"
+          ],
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:alienis",
+              "amount": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:void_anvil.2",
+      "recipes": [
+        "thaumadds:void_anvil"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,80 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:totems",
+  "parents": [
+    "thaumadds:base_thaumadds"
+  ],
+  "column": 4,
+  "row": 1,
+  "meta": [
+    "spiky",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:dawn_totem",
+    "thaumadds:twilight_totem"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:totems.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        }
+      ],
+      "required_research": [
+        "thaumaturge:scanned/fluxrift"
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:totems.2",
+      "warp": 1,
+      "recipes": [
+        "thaumadds:twilight_totem"
+      ],
+      "craft": [
+        {
+          "items": "thaumadds:twilight_totem",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:totems.2",
+      "recipes": [
+        "thaumadds:twilight_totem",
+        "thaumadds:dawn_totem"
+      ]
+    }
+  ],
+  "addenda": [
+    {
+      "text": "research_stage.thaumadds:totems.3",
+      "required_research": [
+        "thaumaturge:scanned/item/thaumaturge/shimmerleaf",
+        "thaumadds:twilight_totem_crafted"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

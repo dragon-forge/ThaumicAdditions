@@ -1,0 +1,55 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:levitation_device",
+  "parents": [
+    "thaumaturge:levitator",
+    "thaumaturge:alumentum",
+    "thaumaturge:base_artifice"
+  ],
+  "column": 4,
+  "row": -12,
+  "meta": [
+    "hex",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:levitation_device"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:levitation_device.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:levitation_device.2",
+      "recipes": [
+        "thaumadds:levitation_device"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumadds:ventus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:fluctus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:volatus",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

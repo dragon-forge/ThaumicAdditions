@@ -1,0 +1,56 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:void_crop",
+  "parents": [
+    "thaumadds:base_eldritch"
+  ],
+  "column": 2,
+  "row": 9,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:void_seed"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:void_crop.1",
+      "warp": 2,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumaturge:void_seed",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:void_crop.2",
+      "recipes": [
+        "thaumadds:void_seed"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

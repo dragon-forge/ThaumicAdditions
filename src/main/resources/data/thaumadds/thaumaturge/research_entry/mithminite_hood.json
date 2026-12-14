@@ -1,0 +1,56 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:mithminite_hood",
+  "parents": [
+    "thaumadds:mithminite_fabric",
+    "thaumadds:seal_globe",
+    "thaumaturge:arcane_lamp",
+    "thaumaturge:warp",
+    "thaumaturge:jar_brain"
+  ],
+  "column": 1,
+  "row": -10,
+  "meta": [
+    "spiky",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:armor/mithminite_hood"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:mithminite_hood.1",
+      "warp": 5,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 2
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumadds:mithminite_fabric",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:mithminite_hood.2",
+      "recipes": [
+        "thaumadds:armor/mithminite_hood"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

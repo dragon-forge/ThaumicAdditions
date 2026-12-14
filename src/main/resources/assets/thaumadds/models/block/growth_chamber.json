@@ -1,0 +1,9 @@
+{
+    "parent": "thaumadds:block/orientable",
+    "textures": {
+        "top": "thaumaturge:block/metal_brass",
+        "front": "thaumadds:block/growth_chamber_front",
+        "side": "thaumadds:block/growth_chamber_side",
+		"down": "thaumaturge:block/metal_thaumium"
+    }
+}

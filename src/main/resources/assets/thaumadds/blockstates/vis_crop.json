@@ -1,0 +1,9 @@
+{
+	"variants": {
+		"age=0": { "model": "thaumadds:block/vis_crop/1" },
+		"age=1": { "model": "thaumadds:block/vis_crop/2" },
+		"age=2": { "model": "thaumadds:block/vis_crop/3" },
+		"age=3": { "model": "thaumadds:block/vis_crop/4" },
+		"age=4": { "model": "thaumadds:block/vis_crop/5" }
+	}
+}

@@ -1,0 +1,50 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:shadow_beam_staff",
+  "parents": [
+    "thaumadds:mithrillium"
+  ],
+  "column": 14,
+  "row": -1,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:shadow_beam_staff"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:shadow_beam_staff.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 2
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumaturge:vis_resonator",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:shadow_beam_staff.2",
+      "recipes": [
+        "thaumadds:shadow_beam_staff"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

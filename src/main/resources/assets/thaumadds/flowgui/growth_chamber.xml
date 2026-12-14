@@ -1,0 +1,38 @@
+<root width="176" height="166" centered="int">
+    <img src="thaumadds:textures/gui/growth_chamber.png"
+         image-width="176" image-height="166"
+         u-coord="0" v-coord="0"
+    >
+        <empty id="viewport" x="63" y="10" width="56" height="56"/>
+
+        <slot index="(q) => q.slots.guiSlots[0]" x="21" y="30" width="16" height="16"/>
+        <slot index="(q) => q.slots.guiSlots[1]" x="131" y="26" width="24" height="24"/>
+        <import from="c:player_hotbar" x="7" y="25" align-y="bottom"/>
+        <import from="c:player_inventory" x="7" y="83" align-y="bottom"/>
+
+        <empty x="45" y="7">
+            <empty x="2" y="6">
+                <img src="thaumadds:textures/gui/growth_chamber.png"
+                     image-width="8" u-coord="176"
+                     y="(q) => 50 - q.gui.fill * 50"
+                     image-height="(q) => q.gui.fill * 50"
+                     v-coord="(q) => 50 - q.gui.fill * 50"
+                     tint="(q) => q.gui.tint"
+                />
+
+                <img src="thaumadds:textures/gui/growth_chamber.png"
+                     image-width="8" u-coord="248"
+                     y="(q) => 50 - q.gui.fill * 50"
+                     image-height="(q) => q.gui.fill * 50"
+                     v-coord="(q) => 50 - q.gui.fill * 50 + q.gui.shift"
+                     tint="(q) => q.gui.tint"
+                />
+            </empty>
+
+            <img src="thaumadds:textures/gui/growth_chamber.png"
+                 image-width="12" image-height="62"
+                 u-coord="191" v-coord="0"
+            />
+        </empty>
+    </img>
+</root>

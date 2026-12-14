@@ -1,0 +1,12 @@
+{
+  "asset_name": "thaumaturge_essentia_crystal",
+  "description": {
+    "color": "#777777",
+    "translate": "trim_material.thaumaturge.essentia_crystal",
+    "with": [
+      "aspect=thaumadds:exitium"
+    ]
+  },
+  "ingredient": "thaumaturge:essentia_crystal",
+  "item_model_index": 0.034
+}

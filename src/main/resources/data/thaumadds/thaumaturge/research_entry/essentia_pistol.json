@@ -1,0 +1,52 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:essentia_pistol",
+  "parents": [
+    "thaumadds:aura_disperser"
+  ],
+  "column": 0,
+  "row": -4,
+  "icons": [
+    "thaumadds:essentia_pistol"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:essentia_pistol.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "minecraft:bow",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:essentia_pistol.2",
+      "recipes": [
+        "thaumadds:essentia_pistol"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

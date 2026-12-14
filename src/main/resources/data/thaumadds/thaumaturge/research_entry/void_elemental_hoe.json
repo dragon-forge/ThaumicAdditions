@@ -1,0 +1,51 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:void_elemental_hoe",
+  "parents": [
+    "thaumadds:base_eldritch",
+    "thaumaturge:elemental_tools"
+  ],
+  "column": -4,
+  "row": 9,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:void_elemental_hoe"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:void_elemental_hoe.1",
+      "warp": 2,
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:void_elemental_hoe.2",
+      "recipes": [
+        "thaumadds:void_elemental_hoe"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

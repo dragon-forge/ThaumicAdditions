@@ -1,0 +1,50 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:thaumadds",
+  "parents": [
+    "thaumaturge:unlock_infusion"
+  ],
+  "column": 0,
+  "row": 0,
+  "meta": [
+    "spiky",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:textures/research/thaumonomicon_icon.png"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:thaumadds.1",
+      "required_research": [
+        "thaumaturge:scanned/aspect/thaumadds/exitium",
+        "thaumaturge:scanned/aspect/thaumadds/imperium"
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:thaumadds.2",
+      "recipes": [
+        "thaumadds:essentia_sink",
+        "thaumadds:thaumic_lectern",
+        "thaumadds:chiseled_greatwood",
+        "thaumadds:iron_framed_greatwood",
+        "thaumadds:brass_plated_silverwood"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

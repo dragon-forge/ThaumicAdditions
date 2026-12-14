@@ -1,0 +1,52 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:crystal_bore",
+  "parents": [
+    "thaumadds:base_thaumadds"
+  ],
+  "column": 6,
+  "row": 1,
+  "meta": [
+    "spiky"
+  ],
+  "icons": [
+    "thaumadds:crystal_bore"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:crystal_bore.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:golemancy",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:crystal_bore.2"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

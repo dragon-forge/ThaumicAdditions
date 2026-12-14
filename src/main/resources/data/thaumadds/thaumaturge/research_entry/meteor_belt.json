@@ -1,0 +1,55 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:meteor_belt",
+  "parents": [
+    "thaumadds:striding_belt"
+  ],
+  "column": -12,
+  "row": 5,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:meteor_belt"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:meteor_belt.1",
+      "warp": 3,
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 3
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 2
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:meteor_belt.2",
+      "recipes": [
+        "thaumadds:meteor_belt"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:volatus",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

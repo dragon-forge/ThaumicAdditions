@@ -1,0 +1,53 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:vis_scribing_tools",
+  "parents": [
+    "thaumadds:base_thaumadds",
+    "thaumaturge:recharge_pedestal"
+  ],
+  "column": -10,
+  "row": -1,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:vis_scribing_tools"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:vis_scribing_tools.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:basics",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:vis_scribing_tools.2",
+      "recipes": [
+        "thaumadds:vis_scribing_tools"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    }
+  ],
+  "complexity": 3
+}

@@ -1,0 +1,56 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:mithrillium_smelter",
+  "parents": [
+    "thaumadds:mithrillium",
+    "thaumaturge:essentia_smelter_void"
+  ],
+  "column": 10,
+  "row": -1,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:mithrillium_smelter"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:mithrillium_smelter.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "craft": [
+        {
+          "items": "thaumadds:mithrillium_plate",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:mithrillium_smelter.2",
+      "recipes": [
+        "thaumadds:mithrillium_smelter"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

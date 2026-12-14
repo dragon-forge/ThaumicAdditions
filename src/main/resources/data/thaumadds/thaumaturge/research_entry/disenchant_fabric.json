@@ -1,0 +1,67 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:disenchant_fabric",
+  "parents": [
+    "thaumadds:base_thaumadds"
+  ],
+  "column": 17,
+  "row": 1,
+  "meta": [
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:disenchant_fabric"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:disenchant_fabric.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:basics",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": [
+            "thaumaturge:essentia_crystal"
+          ],
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:permutatio",
+              "amount": 1
+            }
+          }
+        },
+        {
+          "items": "thaumaturge:fabric",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:disenchant_fabric.2",
+      "recipes": [
+        "thaumadds:disenchant_fabric"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

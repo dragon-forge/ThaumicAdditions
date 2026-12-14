@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "thaumadds:block/shadow_enchanter"},
+    "facing=south": {"model": "thaumadds:block/shadow_enchanter", "y": 180},
+    "facing=west": {"model": "thaumadds:block/shadow_enchanter", "y": 270},
+    "facing=east": {"model": "thaumadds:block/shadow_enchanter", "y": 90}
+  }
+}

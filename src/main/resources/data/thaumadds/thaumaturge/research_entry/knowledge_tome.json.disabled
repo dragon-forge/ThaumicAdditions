@@ -1,0 +1,48 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:knowledge_tome",
+  "parents": [
+    "thaumadds:base_thaumadds"
+  ],
+  "column": -6,
+  "row": -1,
+  "meta": [
+    "round",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:knowledge_tome"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:knowledge_tome.1",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": "thaumaturge:thaumonomicon",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:knowledge_tome.2"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

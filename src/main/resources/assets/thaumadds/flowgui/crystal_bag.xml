@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root width="176" height="186" centered="int">
+    <img id="background" src="thaumadds:textures/gui/crystal_bag.png"
+         u-coord="0" v-coord="0"
+         image-width="176" image-height="186"
+         file-width="256" file-height="256"
+    >
+        <import from="c:player_hotbar" x="7" y="25" align-y="bottom"/>
+        <import from="c:player_inventory" x="7" y="83" align-y="bottom"/>
+
+        <empty x="14" y="4">
+            <button
+                    sprite-enabled="thaumadds:crystal_bag/sort_name_asc"
+                    sprite-enabled-hover="thaumadds:crystal_bag/sort_name_asc_hover"
+                    width="10" height="10"
+                    callback="(q) => q.gui.setSortRule(1)"
+                    if="(q) => q.gui.isSortRule(0)"
+            >
+                <tooltip width="10" height="10" text='[{"translate":"tooltip.thaumadds.cb_sort_rule.0"}]'/>
+            </button>
+
+            <button
+                    sprite-enabled="thaumadds:crystal_bag/sort_quanity_desc"
+                    sprite-enabled-hover="thaumadds:crystal_bag/sort_quanity_desc_hover"
+                    width="10" height="10"
+                    callback="(q) => q.gui.setSortRule(2)"
+                    if="(q) => q.gui.isSortRule(1)"
+            >
+                <tooltip width="10" height="10" text='[{"translate":"tooltip.thaumadds.cb_sort_rule.2"}]'/>
+            </button>
+
+            <button
+                    sprite-enabled="thaumadds:crystal_bag/sort_name_desc"
+                    sprite-enabled-hover="thaumadds:crystal_bag/sort_name_desc_hover"
+                    width="10" height="10"
+                    callback="(q) => q.gui.setSortRule(3)"
+                    if="(q) => q.gui.isSortRule(2)"
+            >
+                <tooltip width="10" height="10" text='[{"translate":"tooltip.thaumadds.cb_sort_rule.1"}]'/>
+            </button>
+
+            <button
+                    sprite-enabled="thaumadds:crystal_bag/sort_quanity_asc"
+                    sprite-enabled-hover="thaumadds:crystal_bag/sort_quanity_asc_hover"
+                    width="10" height="10"
+                    callback="(q) => q.gui.setSortRule(0)"
+                    if="(q) => q.gui.isSortRule(3)"
+            >
+                <tooltip width="10" height="10" text='[{"translate":"tooltip.thaumadds.cb_sort_rule.3"}]'/>
+            </button>
+        </empty>
+
+        <empty x="155" y="15" width="11" height="72" id="scroll_area">
+            <!-- Slider component gets injected here -->
+        </empty>
+
+        <com class="thaumadds:aspect_list"
+             x="10" y="15" width="144" height="72"
+             columns="8" rows="4" padding="2"
+             aspect-list="(q) => q.gui.aspects"
+             hoverable="true"
+             offer-ingredient="true"
+             always-scrollable="true"
+             id="aspect_browser"
+        />
+    </img>
+</root>

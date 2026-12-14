@@ -1,0 +1,60 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:flux_concentrator",
+  "parents": [
+    "thaumadds:base_thaumadds"
+  ],
+  "column": 10,
+  "row": 1,
+  "icons": [
+    "thaumadds:flux_concentrator"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:flux_concentrator.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": [
+            "thaumaturge:essentia_crystal"
+          ],
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:vitium",
+              "amount": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:flux_concentrator.2",
+      "recipes": [
+        "thaumadds:flux_concentrator"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

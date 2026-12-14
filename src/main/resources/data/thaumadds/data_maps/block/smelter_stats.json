@@ -1,0 +1,16 @@
+{
+  "values": {
+    "thaumadds:mithrillium_smelter": {
+      "smelt_interval": 20,
+      "efficiency": 1.0
+    },
+    "thaumadds:adaminite_smelter": {
+      "smelt_interval": 10,
+      "efficiency": 1.0
+    },
+    "thaumadds:mithminite_smelter": {
+      "smelt_interval": 5,
+      "efficiency": 1.0
+    }
+  }
+}
