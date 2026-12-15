@@ -6,13 +6,17 @@ import dev.zeith.thaumadds.api.aspect.AspectUnit;
 import dev.zeith.thaumadds.content.item.armor.effect.base.*;
 import dev.zeith.thaumadds.util.world.StoredItem;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.*;
+import net.minecraft.util.Unit;
 import org.zeith.hammerlib.annotations.*;
 import org.zeith.hammerlib.api.registrars.Registrar;
 
 @SimplyRegister
 public interface DataComponentsTA
 {
+	@RegistryName("seal_globe_upgrade")
+	Registrar<DataComponentType<Unit>> SEAL_GLOBE_UPGRADE = Registrar.dataComponentType(b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
+	
 	@RegistryName("aspect_type")
 	Registrar<DataComponentType<AspectUnit>> ASPECT_TYPE = Registrar.dataComponentType(b -> b.persistent(AspectUnit.CODEC).networkSynchronized(AspectUnit.STREAM_CODEC));
 	

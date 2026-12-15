@@ -30,6 +30,12 @@ public record SealRuntime(
 			i.dispose();
 	}
 	
+	public void onUnload()
+	{
+		for(var i : instanceList)
+			i.onUnload();
+	}
+	
 	public void entityInside(Entity entity)
 	{
 		for(var i : instanceList)

@@ -45,7 +45,8 @@ public class TileArcaneSeal
 	@Override
 	public void update()
 	{
-		refreshRuntime(registryAccess());
+		if(atTickRate(100))
+			refreshRuntime(registryAccess());
 	}
 	
 	@Override
@@ -74,6 +75,7 @@ public class TileArcaneSeal
 	public void onChunkUnloaded()
 	{
 		isUnloading = true;
+		if(runtime != null) runtime.onUnload();
 		super.onChunkUnloaded();
 	}
 	
@@ -81,24 +83,20 @@ public class TileArcaneSeal
 	public void setRemoved()
 	{
 		super.setRemoved();
-		if(!isUnloading)
-		{
-			if(runtime != null) runtime.dispose();
-			runtime = null;
-		}
+		if(!isUnloading) setRuntime(null);
 	}
 	
 	public void refreshRuntime(@NotNull RegistryAccess regs)
 	{
-		var combo = SealCombination.find(symbols, regs).orElse(null);
+		Holder<SealCombination> combo;
+		if(symbols.getFirst() == null) combo = null;
+		else if(runtime != null && runtime.combination().value().matches(symbols)) combo = runtime.combination();
+		else combo = SealCombination.find(symbols, regs).orElse(null);
+		
 		if(combo == null || !combo.isBound())
 		{
-			if(runtime != null)
-			{
-				runtime.dispose();
-				setChanged();
-			}
-			runtime = null;
+			setRuntime(null);
+			setChanged();
 			return;
 		}
 		
@@ -106,7 +104,7 @@ public class TileArcaneSeal
 		
 		if(runtime == null || !runtime.combination().equals(combo))
 		{
-			runtime = SealRuntime.create(this, combo);
+			setRuntime(SealRuntime.create(this, combo));
 			changed = true;
 		}
 		
@@ -125,6 +123,12 @@ public class TileArcaneSeal
 		}
 		
 		if(changed) setChanged();
+	}
+	
+	protected void setRuntime(SealRuntime runtime)
+	{
+		if(this.runtime != null && this.runtime != runtime) this.runtime.dispose();
+		this.runtime = runtime;
 	}
 	
 	@Override
@@ -207,6 +211,7 @@ public class TileArcaneSeal
 		var prev = getSymbol(index);
 		if(Objects.equals(prev.orElse(null), symbol)) return prev;
 		symbols.set(index, symbol);
+		refreshRuntime(registryAccess());
 		setChanged();
 		sync();
 		return prev;
@@ -252,7 +257,7 @@ public class TileArcaneSeal
 		for(int i = 0; i < symbols.size(); i++)
 			symbols.set(i, AspectUtil.readAspect(nbt, "Sym_" + i, provider));
 		this.dye = nbt.contains("Dye", Tag.TAG_INT) ? OptionalInt.of(nbt.getInt("Dye")) : OptionalInt.empty();
-		this.runtime = null;
+		setRuntime(null);
 		
 		if(nbt.contains("Runtime", Tag.TAG_COMPOUND))
 		{

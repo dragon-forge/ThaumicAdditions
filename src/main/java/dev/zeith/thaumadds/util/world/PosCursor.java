@@ -2,6 +2,7 @@ package dev.zeith.thaumadds.util.world;
 
 import net.minecraft.core.*;
 import net.minecraft.nbt.IntArrayTag;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.util.INBTSerializable;
 
 public class PosCursor
@@ -16,6 +17,11 @@ public class PosCursor
 	public Direction.Axis primaryAxis = Direction.Axis.X;
 	public Direction.Axis secondaryAxis = Direction.Axis.Y;
 	public Direction.Axis tertiaryAxis = Direction.Axis.Z;
+	
+	public AABB boundary()
+	{
+		return new AABB(minX, minY, minZ, maxX + 1, maxY + 1, maxZ + 1);
+	}
 	
 	private Direction.Axis calcTertiaryAxis()
 	{

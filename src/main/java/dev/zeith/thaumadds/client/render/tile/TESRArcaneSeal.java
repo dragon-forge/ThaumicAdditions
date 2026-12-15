@@ -8,7 +8,7 @@ import dev.zeith.thaumadds.content.tile.TileArcaneSeal;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.*;
 import org.zeith.hammerlib.client.render.tile.IBESR;
 
 public class TESRArcaneSeal
@@ -21,6 +21,8 @@ public class TESRArcaneSeal
 		rotateToDirection(entity.getSealDirection(), pose);
 		
 		float spin = entity.ticksExisted + partial;
+		float offset = (Mth.sin(spin * 0.1F) + 1.0F) / 2.0F;
+		
 		int symbols = entity.maxSymbols();
 		for(int i = 0; i < symbols; i++)
 		{
@@ -28,13 +30,16 @@ public class TESRArcaneSeal
 			if(aspect == null) break;
 			
 			int mul = (i % 2) * 2 - 1;
+			spin = (entity.ticksExisted + partial) / (i + 1);
 			
-			VertexConsumer output = buf.getBuffer(RenderTypesTA.entityTranslucentAdditive(InfoTA.tx("misc/seal_" + i)));
+			VertexConsumer output = buf.getBuffer(RenderTypesTA.entityTranslucentAdditiveBlur(InfoTA.tx("misc/seal_" + i)));
 			renderSealSymbol(
 					mul * spin, pose, output, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
-					i == 0 ? 0.9F : i == 1 ? 1.01F : 1.0F, FastColor.ARGB32.opaque(aspect.value().color()), i * 0.01F - 0.46875F
+					i == 0 ? 0.9F : i == 1 ? 1.01F : 1.0F, FastColor.ARGB32.opaque(aspect.value().color()), i * 0.01F - 0.46875F + offset * 0.01F
 			);
 		}
+		
+		// TODO: add seal instance rendering
 		
 		pose.popPose();
 	}

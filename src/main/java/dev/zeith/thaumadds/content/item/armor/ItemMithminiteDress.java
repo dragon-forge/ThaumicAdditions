@@ -57,6 +57,7 @@ public class ItemMithminiteDress
 				builder.effectDirect(ArmorEffectsTA.WARP_WARD);
 				builder.effectDirect(ArmorEffectsTA.NIGHT_VISION);
 				builder.effectDirect(ArmorEffectsTA.GOGGLES_UPGRADE);
+				builder.effectDirect(ArmorEffectsTA.SEAL_GLOBE_UPGRADE);
 			}
 			case CHESTPLATE ->
 			{

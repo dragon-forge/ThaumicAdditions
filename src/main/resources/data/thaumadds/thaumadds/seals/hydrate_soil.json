@@ -1,0 +1,10 @@
+{
+  "symbols": [
+    "thaumaturge:aqua"
+  ],
+  "effects": {
+    "thaumadds:hydrate_soil": {
+      "radius": 4
+    }
+  }
+}

@@ -182,7 +182,8 @@ public interface ItemsTA
 		}
 		
 		e.modify(ADAMINITE_HOOD, b -> b.set(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE));
-		e.modify(MITHMINITE_HOOD, b -> b.set(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE));
+		e.modify(MITHMINITE_HOOD, b -> b.set(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE).set(DataComponentsTA.SEAL_GLOBE_UPGRADE.get(), Unit.INSTANCE));
+		e.modify(SEAL_GLOBE, b -> b.set(DataComponentsTA.SEAL_GLOBE_UPGRADE.get(), Unit.INSTANCE));
 	}
 	
 	static ItemMaterial mat()

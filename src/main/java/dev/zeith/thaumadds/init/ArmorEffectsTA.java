@@ -35,6 +35,10 @@ public interface ArmorEffectsTA
 	@RegistryName("negate_fov_changes")
 	ArmorEffect NEGATE_FOV_CHANGES = new ArmorEffect();
 	
+	@RegistryName("seal_globe_upgrade")
+	ArmorEffect SEAL_GLOBE_UPGRADE = new ArmorEffectComponent<>(DataComponentsTA.SEAL_GLOBE_UPGRADE, enabled -> enabled ? Unit.INSTANCE : null)
+			.withDescriptionId("item.thaumadds.seal_globe");
+	
 	@RegistryName("goggles_upgrade")
 	ArmorEffect GOGGLES_UPGRADE = new ArmorEffectComponent<>(TTDataComponents.GOGGLES_UPGRADE, enabled -> enabled ? Unit.INSTANCE : null)
 			.withDescriptionId("item.thaumaturge.goggles_revealing");

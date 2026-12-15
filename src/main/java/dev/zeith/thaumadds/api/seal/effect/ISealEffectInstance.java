@@ -11,6 +11,8 @@ import org.zeith.hammerlib.api.io.IAutoNBTSerializable;
 public interface ISealEffectInstance
 		extends IAutoNBTSerializable
 {
+	ISealEntity getSeal();
+	
 	default void updateClient() {}
 	
 	default void updateServer(ServerLevel level) {}
@@ -18,6 +20,8 @@ public interface ISealEffectInstance
 	default void dispose() {}
 	
 	default void entityInside(Entity entity) {}
+	
+	default void onUnload() {}
 	
 	default boolean isDoingWork()
 	{

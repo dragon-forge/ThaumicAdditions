@@ -4,6 +4,16 @@
       "type": "directory",
       "source": "thaumadds/armor_effect",
       "prefix": ""
+    },
+    {
+      "type": "single",
+      "resource": "thaumaturge:item/goggles_revealing",
+      "sprite": "thaumadds:goggles_upgrade"
+    },
+    {
+      "type": "single",
+      "resource": "thaumadds:item/seal_globe",
+      "sprite": "thaumadds:seal_globe_upgrade"
     }
   ]
 }
