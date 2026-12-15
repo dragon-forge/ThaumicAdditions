@@ -13,7 +13,7 @@ import java.util.Optional;
 public interface IAspectEffect
 {
 	Codec<MoExpression> EXPRESSION_CODEC = MoExpression.CODEC;
-	Codec<IAspectEffect> CODEC = RegistriesTA.ASPECT_EFFECT_TYPES.byNameCodec().dispatch("type", IAspectEffect::getType, AspectEffectType::codec);
+	Codec<IAspectEffect> CODEC = Codec.lazyInitialized(() -> RegistriesTA.ASPECT_EFFECT_TYPES.byNameCodec().dispatch("type", IAspectEffect::getType, AspectEffectType::codec));
 	
 	static Optional<IAspectEffect> forAspect(Holder<IAspect> aspectHolder)
 	{

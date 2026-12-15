@@ -33,6 +33,12 @@ public class TileArcaneSeal
 	}
 	
 	@Override
+	public void update()
+	{
+	
+	}
+	
+	@Override
 	public CompoundTag writeNBT(CompoundTag nbt, HolderLookup.Provider provider)
 	{
 		nbt = super.writeNBT(nbt, provider);

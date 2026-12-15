@@ -1,24 +1,30 @@
 package dev.zeith.thaumadds.content.block;
 
+import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
+import com.leclowndu93150.thaumaturge.registry.*;
 import dev.zeith.thaumadds.content.tile.TileArcaneSeal;
 import dev.zeith.thaumadds.init.*;
 import dev.zeith.thaumadds.util.VoxelShapeUtils;
 import net.minecraft.core.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.*;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
 import org.zeith.hammerlib.api.blocks.*;
+import org.zeith.hammerlib.api.forge.BlockAPI;
 import org.zeith.hammerlib.core.adapter.TagAdapter;
 
 import java.util.List;
@@ -46,6 +52,63 @@ public class BlockArcaneSeal
 	{
 		Direction facing = pState.getValue(BlockStateProperties.FACING).getOpposite();
 		return Vec3.atLowerCornerOf(facing.getNormal()).scale(0.5 - (0.5 / 16.0) * 0.5);
+	}
+	
+	@Override
+	protected ItemInteractionResult useItemOn(ItemStack pStack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHitResult)
+	{
+		if(!(pLevel.getBlockEntity(pPos) instanceof TileArcaneSeal seal))
+			return ItemInteractionResult.FAIL;
+		
+		var clientSide = pLevel.isClientSide();
+		
+		if(pStack.is(ItemsTA.SEAL_SYMBOL))
+		{
+			AspectInstance aspect = ItemsTA.SEAL_SYMBOL.getAspect(pStack);
+			if(aspect == null)
+				return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			
+			if(!clientSide)
+			{
+				for(int i = 0, len = seal.maxSymbols(); i < len; i++)
+				{
+					var symbol = seal.getSymbol(i);
+					if(symbol.isPresent()) continue;
+					seal.setSymbol(i, aspect.aspect());
+					pLevel.playSound(null, pPos, SoundsTA.RUNE_SET, SoundSource.BLOCKS, 1.0F, 1.0F);
+					if(!pPlayer.hasInfiniteMaterials()) pStack.shrink(1);
+					break;
+				}
+			}
+			
+			return ItemInteractionResult.sidedSuccess(clientSide);
+		} else if(pStack.is(TTItems.WAND))
+		{
+			if(!clientSide)
+			{
+				for(int i = seal.maxSymbols() - 1; i >= 0; i--)
+				{
+					var symbol = seal.getSymbol(i);
+					if(symbol.isEmpty()) continue;
+					seal.setSymbol(i, null);
+					pLevel.playSound(null, pPos, TTSounds.ZAP.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+					if(!pPlayer.hasInfiniteMaterials()) popResource(pLevel, pPos, ItemsTA.SEAL_SYMBOL.forAspect(symbol.orElseThrow()));
+					break;
+				}
+				
+			}
+			
+			return ItemInteractionResult.sidedSuccess(clientSide);
+		}
+		
+		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+	}
+	
+	@Override
+	protected boolean canSurvive(BlockState pState, LevelReader pLevel, BlockPos pPos)
+	{
+		var face = pState.getValue(BlockStateProperties.FACING);
+		return canSupportCenter(pLevel, pPos.relative(face.getOpposite()), face);
 	}
 	
 	@Override
@@ -101,5 +164,11 @@ public class BlockArcaneSeal
 	public void onItemPostRegistered(Item item, ResourceLocation id)
 	{
 		TagAdapter.bind(ItemTags.DYEABLE, item);
+	}
+	
+	@Override
+	public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType)
+	{
+		return BlockAPI.ticker(pLevel);
 	}
 }

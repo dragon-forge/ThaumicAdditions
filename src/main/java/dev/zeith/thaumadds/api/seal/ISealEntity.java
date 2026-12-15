@@ -17,6 +17,11 @@ public interface ISealEntity
 	
 	Direction getSealDirection();
 	
+	default boolean isClientSide()
+	{
+		return getSealLevel().isClientSide();
+	}
+	
 	Optional<Holder<IAspect>> getSymbol(int index);
 	
 	Optional<Holder<IAspect>> setSymbol(int index, @Nullable Holder<IAspect> symbol);

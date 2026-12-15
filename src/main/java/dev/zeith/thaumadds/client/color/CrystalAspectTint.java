@@ -14,7 +14,7 @@ public class CrystalAspectTint
 	@Override
 	public int getColor(ItemStack stack, int tintIndex)
 	{
-		AspectInstance instance = AspectUtil.getCrystalAspect(stack);
+		AspectInstance instance = AspectUtil.getCrystalAspect(stack, true);
 		if(instance == null) return FALLBACK;
 		return FastColor.ARGB32.opaque(instance.aspect().value().color());
 	}

@@ -3,8 +3,10 @@ package dev.zeith.thaumadds.content.item.base;
 import com.leclowndu93150.thaumaturge.api.aspect.*;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import dev.zeith.thaumadds.ThaumicAdditions;
+import dev.zeith.thaumadds.util.AspectUtil;
 import net.minecraft.core.*;
 import net.minecraft.world.item.*;
+import org.jetbrains.annotations.Nullable;
 import org.zeith.hammerlib.api.items.ITabItem;
 import org.zeith.hammerlib.event.listeners.TagsUpdateListener;
 
@@ -34,5 +36,15 @@ public interface IAspectTypedItem
 		var it = new ItemStack((Item) this);
 		it.set(TTDataComponents.CRYSTAL_ASPECT, new AspectInstance(holder, 1));
 		return it;
+	}
+	
+	default @Nullable AspectInstance getAspect(ItemStack stack)
+	{
+		return AspectUtil.getCrystalAspect(stack, false);
+	}
+	
+	default @Nullable AspectInstance getAspect(ItemStack stack, boolean cycleIfMissing)
+	{
+		return AspectUtil.getCrystalAspect(stack, cycleIfMissing);
 	}
 }

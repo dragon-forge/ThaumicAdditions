@@ -6,7 +6,6 @@ import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import dev.zeith.thaumadds.content.item.base.IAspectTypedItem;
 import dev.zeith.thaumadds.content.tile.TileVisHolder;
 import dev.zeith.thaumadds.init.TilesTA;
-import dev.zeith.thaumadds.util.AspectUtil;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -157,7 +156,7 @@ public class BlockCrystalBlock
 		@Override
 		public Component getName(ItemStack pStack)
 		{
-			var asp = AspectUtil.getCrystalAspect(pStack);
+			var asp = getAspect(pStack, true);
 			if(asp == null) return super.getName(pStack);
 			return Component.translatable(this.getDescriptionId(pStack), AspectComponents.name(asp.aspect()));
 		}

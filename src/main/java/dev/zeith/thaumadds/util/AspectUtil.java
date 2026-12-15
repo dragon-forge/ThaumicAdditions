@@ -78,10 +78,10 @@ public class AspectUtil
 	}
 	
 	@Nullable
-	public static AspectInstance getCrystalAspect(ItemStack stack)
+	public static AspectInstance getCrystalAspect(ItemStack stack, boolean cycleIfMissing)
 	{
 		AspectInstance instance = stack.get(TTDataComponents.CRYSTAL_ASPECT.get());
-		if(instance == null)
+		if(instance == null && cycleIfMissing)
 		{
 			var regs = TagsUpdateListener.getRegistryAccess();
 			var registry = regs.registry(IAspect.REGISTRY_KEY).orElse(null);
