@@ -2,6 +2,7 @@ package dev.zeith.thaumadds.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.zeith.thaumadds.InfoTA;
+import dev.zeith.thaumadds.client.render.RenderTypesTA;
 import dev.zeith.thaumadds.content.entity.EntityMithminiteScythe;
 import dev.zeith.thaumadds.init.GeometryTA;
 import net.minecraft.client.renderer.*;
@@ -40,7 +41,7 @@ public class RendererMithminiteScythe
 		model.applySystem(pPartialTicks, pEntity.getAnimationSystem());
 		data.alpha = pEntity.getAlpha(pPartialTicks);
 		pMatrixStack.translate(0.5, 0, 0.5);
-		model.renderModel(data.apply(pMatrixStack, pBuffer.getBuffer(RenderType.entityTranslucent(TEXTURE)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY));
+		model.renderModel(data.apply(pMatrixStack, pBuffer.getBuffer(RenderTypesTA.entityTranslucentAdditive(TEXTURE)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY));
 	}
 	
 	@Override

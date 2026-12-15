@@ -5,8 +5,7 @@
     "thaumaturge:terra"
   ],
   "effects": {
-    "till": {
-      "type": "thaumadds:till_soil",
+    "thaumadds:till_soil": {
       "radius": 4,
       "pollution": 0.01,
       "pollution_chance": 20

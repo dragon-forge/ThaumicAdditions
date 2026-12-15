@@ -3,6 +3,7 @@ package dev.zeith.thaumadds.api.seal;
 import com.google.common.collect.*;
 import dev.zeith.thaumadds.api.seal.display.ISealDisplay;
 import dev.zeith.thaumadds.api.seal.effect.ISealEffectInstance;
+import dev.zeith.thaumadds.init.RegistriesTA;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -109,7 +110,7 @@ public record SealRuntime(
 		for(var e : combo.effects().entrySet())
 		{
 			var instance = e.getValue().createInstance(entity);
-			instances.put(e.getKey(), instance);
+			instances.put(RegistriesTA.SEAL_EFFECT_TYPES.getKey(e.getKey()), instance);
 			instanceList.add(instance);
 		}
 		return new SealRuntime(entity, combination, instances.build(), instanceList.build(), combo.display().orElse(null));

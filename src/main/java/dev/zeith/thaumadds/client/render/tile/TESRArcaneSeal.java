@@ -3,6 +3,7 @@ package dev.zeith.thaumadds.client.render.tile;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import dev.zeith.thaumadds.InfoTA;
+import dev.zeith.thaumadds.client.render.RenderTypesTA;
 import dev.zeith.thaumadds.content.tile.TileArcaneSeal;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -28,9 +29,11 @@ public class TESRArcaneSeal
 			
 			int mul = (i % 2) * 2 - 1;
 			
-			VertexConsumer output = buf.getBuffer(RenderType.entityTranslucentCull(InfoTA.tx("misc/seal_" + i)));
+			VertexConsumer output = buf.getBuffer(RenderTypesTA.entityTranslucentAdditive(InfoTA.tx("misc/seal_" + i)));
 			renderSealSymbol(
-					mul * spin, pose, output, lighting, OverlayTexture.NO_OVERLAY, i == 0 ? 0.9F : i == 1 ? 1.01F : 1.0F, FastColor.ARGB32.opaque(aspect.value().color()), i * 0.01F - 0.46875F);
+					mul * spin, pose, output, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
+					i == 0 ? 0.9F : i == 1 ? 1.01F : 1.0F, FastColor.ARGB32.opaque(aspect.value().color()), i * 0.01F - 0.46875F
+			);
 		}
 		
 		pose.popPose();
