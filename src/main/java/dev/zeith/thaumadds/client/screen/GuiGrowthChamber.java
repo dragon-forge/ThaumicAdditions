@@ -20,7 +20,7 @@ import org.zeith.hammerlib.client.flowgui.objects.GuiVirtualWorldObject;
 import org.zeith.hammerlib.client.flowgui.objects.base.GuiStencilObject;
 import org.zeith.hammerlib.client.flowgui.reader.XmlFlowgui;
 import org.zeith.hammerlib.client.screen.*;
-import org.zeith.hammerlib.client.utils.VirtualWorld;
+import org.zeith.hammerlib.util.world.VirtualWorld;
 
 @IAdvancedGui.ApplyToJEI
 @RequireStencil

@@ -72,8 +72,12 @@ public record SealRuntime(
 		var nbt = InstanceHelpers.newNBTCompound();
 		var effects = InstanceHelpers.newNBTCompound();
 		for(var e : instances().entrySet())
-			effects.put(e.getKey().toString(), e.getValue().serializeNBT(provider));
-		nbt.put("Effects", effects);
+		{
+			var tag = e.getValue().serializeNBT(provider);
+			if(!tag.isEmpty()) effects.put(e.getKey().toString(), tag);
+		}
+		if(!effects.isEmpty())
+			nbt.put("Effects", effects);
 		return nbt;
 	}
 	

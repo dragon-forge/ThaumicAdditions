@@ -171,7 +171,7 @@ public class BlockArcaneSeal
 	@Override
 	public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType)
 	{
-		return BlockAPI.ticker(pLevel);
+		return BlockAPI.normalizedTicker(pLevel);
 	}
 	
 	@Override

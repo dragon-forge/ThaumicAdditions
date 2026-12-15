@@ -10,14 +10,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.common.FarmlandWaterManager;
 import net.neoforged.neoforge.common.ticket.AABBTicket;
-import org.zeith.hammerlib.api.io.NBTSerializable;
 
 public class SealEffectHydrateSoil
 		extends BaseSealEffectInstance
 {
 	protected final SealEffectHydrateSoilConfigured config;
 	
-	@NBTSerializable
 	public final PosCursor cursor = new PosCursor();
 	
 	protected AABBTicket ticket;
@@ -32,7 +30,7 @@ public class SealEffectHydrateSoil
 	@Override
 	public void updateServer(ServerLevel level)
 	{
-		if(seal.tickCount() % 10 != 0 && ticket != null) return;
+		if(seal.tickCount() % 20 != 0 && ticket != null && cursor.volume > 0) return;
 		defineWorkingArea();
 		if(ticket == null || !ticket.axisAlignedBB.equals(cursor.boundary()))
 			setTicket(FarmlandWaterManager.addAABBTicket(level, cursor.boundary()));
