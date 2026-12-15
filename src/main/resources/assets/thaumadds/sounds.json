@@ -13,5 +13,10 @@
     "sounds": [
       "thaumadds:mithminite_scythe"
     ]
+  },
+  "rune_set": {
+    "sounds": [
+      "thaumadds:rune_set"
+    ]
   }
 }

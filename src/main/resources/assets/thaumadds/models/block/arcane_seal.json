@@ -1,0 +1,20 @@
+{
+  "loader": "thaumadds:transforming",
+  "render_type": "cutout",
+  "scale": 0.5,
+  "origin": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "cull_faces": [
+    "south"
+  ],
+  "model": {
+    "parent": "item/generated",
+    "textures": {
+      "layer0": "thaumadds:item/seal_base",
+      "layer1": "thaumadds:item/seal_inner"
+    }
+  }
+}

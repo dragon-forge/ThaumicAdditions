@@ -24,7 +24,10 @@
       ]
     },
     {
-      "text": "research_stage.thaumadds:seal_symbols.2"
+      "text": "research_stage.thaumadds:seal_symbols.2",
+      "recipes": [
+        "thaumadds:seal_symbol/thaumaturge/aer"
+      ]
     }
   ],
   "note_aspects": [
@@ -35,7 +38,11 @@
     {
       "aspect": "thaumaturge:ordo",
       "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

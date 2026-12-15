@@ -10,7 +10,7 @@ import dev.zeith.thaumadds.client.render.item.*;
 import dev.zeith.thaumadds.client.screen.*;
 import dev.zeith.thaumadds.client.screen.tooltip.ClientTooltipAspectGrid;
 import dev.zeith.thaumadds.compat.hammerlib.block.BlockLightContainer;
-import dev.zeith.thaumadds.content.block.BlockArcaneCake;
+import dev.zeith.thaumadds.content.block.*;
 import dev.zeith.thaumadds.content.item.ItemVisSalt;
 import dev.zeith.thaumadds.content.tooltip.TooltipAspectGrid;
 import dev.zeith.thaumadds.init.*;
@@ -102,7 +102,10 @@ public class ClientProxyTA
 	{
 		CrystalAspectTint aspect = new CrystalAspectTint();
 		e.register(aspect, BlocksTA.CRYSTAL_BLOCK, BlocksTA.CRYSTAL_LAMP, ItemsTA.VIS_POD);
-		e.register(new SecondLayerAspectTint(), ItemsTA.VIS_SEEDS);
+		
+		SecondLayerAspectTint secondLayerAspect = new SecondLayerAspectTint();
+		e.register(secondLayerAspect, ItemsTA.VIS_SEEDS, ItemsTA.SEAL_SYMBOL);
+		e.register(new SecondLayerDyeTint(BlockArcaneSeal.DEFAULT_DYE_COLOR), BlocksTA.ARCANE_SEAL);
 		
 		e.register(ItemVisSalt::getItemColor, ItemsTA.VIS_SALT);
 		e.register(BlockArcaneCake::getCakeColor, BlocksTA.ARCANE_CAKE);
@@ -117,6 +120,6 @@ public class ClientProxyTA
 			return 0xFFFFFFFF;
 		};
 		
-		e.register(tintedTile, BlocksTA.CRYSTAL_BLOCK, BlocksTA.VIS_CROP, BlocksTA.ARCANE_CAKE, BlocksTA.CRYSTAL_LAMP);
+		e.register(tintedTile, BlocksTA.CRYSTAL_BLOCK, BlocksTA.VIS_CROP, BlocksTA.ARCANE_CAKE, BlocksTA.CRYSTAL_LAMP, BlocksTA.ARCANE_SEAL);
 	}
 }

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "thaumadds:block/arcane_seal",
+      "x": 90
+    },
+    "facing=down": {
+      "model": "thaumadds:block/arcane_seal",
+      "x": 270
+    },
+    "facing=north": {
+      "model": "thaumadds:block/arcane_seal"
+    },
+    "facing=south": {
+      "model": "thaumadds:block/arcane_seal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumadds:block/arcane_seal",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "thaumadds:block/arcane_seal",
+      "y": 90
+    }
+  }
+}

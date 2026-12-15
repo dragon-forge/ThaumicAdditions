@@ -145,6 +145,9 @@ public interface BlocksTA
 	@RegistryName("crystal_bore")
 	BlockCrystalBore CRYSTAL_BORE = new BlockCrystalBore(device());
 	
+	@RegistryName("arcane_seal")
+	BlockArcaneSeal ARCANE_SEAL = new BlockArcaneSeal(device());
+	
 	@Setup
 	static void bindTags()
 	{

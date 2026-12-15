@@ -33,7 +33,7 @@ public final class ItemEssentiaPistol
 {
 	public ItemEssentiaPistol(Properties pProperties)
 	{
-		super(pProperties);
+		super(pProperties.stacksTo(1));
 	}
 	
 	public static void setJar(ItemStack pistol, ItemStack jar)
@@ -66,7 +66,7 @@ public final class ItemEssentiaPistol
 		int i = pStack.getOrDefault(DataComponentsTA.VIS_PAYLOAD, 1);
 		pTooltipComponents.add(Component.translatable("tooltip." + InfoTA.MOD_ID + ".essentia_pistol.shoot", i).withStyle(ChatFormatting.GRAY));
 		var jar = getJar(pStack);
-		if(!jar.isEmpty() && jar.getItem() instanceof JarItem ji)
+		if(!jar.isEmpty() && jar.getItem() instanceof JarItem)
 		{
 			pTooltipComponents.add(Component.literal("  ").append(jar.getHoverName()).withStyle(ChatFormatting.GRAY));
 			

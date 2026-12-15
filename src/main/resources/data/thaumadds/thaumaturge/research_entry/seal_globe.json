@@ -36,13 +36,21 @@
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:ordo",
+      "aspect": "thaumaturge:vitreus",
       "amount": 4
     },
     {
-      "aspect": "thaumaturge:potentia",
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:imperium",
       "amount": 3
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

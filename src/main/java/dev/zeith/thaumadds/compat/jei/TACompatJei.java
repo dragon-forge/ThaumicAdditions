@@ -31,6 +31,7 @@ public class TACompatJei
 		
 		registration.registerSubtypeInterpreter(BlocksTA.CRYSTAL_BLOCK.asItem(), crystalAspectInterpreter);
 		registration.registerSubtypeInterpreter(ItemsTA.VIS_POD, crystalAspectInterpreter);
+		registration.registerSubtypeInterpreter(ItemsTA.SEAL_SYMBOL, crystalAspectInterpreter);
 		registration.registerSubtypeInterpreter(ItemsTA.VIS_SEEDS, crystalAspectInterpreter);
 		registration.registerSubtypeInterpreter(ItemsTA.VIS_SALT, essentiaInterpreter);
 		

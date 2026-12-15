@@ -4,13 +4,12 @@ The how:
 - Gaussian Blur 8px, no gamma boost, max quality
 - duplicate 6x (7 total layers) then merge
 - Create copy, delete original image from it -> Gaussian Blur 4px
-- Duplicate outline -> Gaussian Blur 16px
-EXPERIMENTAL: Gaussian Blur 8px instead of 16x
-	- Remove original blurred layer
-	- Rescale to 32x32
-	- Merge layers
-- Merge all layers
-- Rescale to 32x32 (Adaptive / Sharp)
+- Duplicate outline -> Gaussian Blur 8px
+- Remove original blurred layer
+- Rescale to 32x32
+- Set outline to 127 alpha
+- Duplicate main 3 times (4 total)
+- Merge layers
 
 The what:
 ✓ aqua_affinity

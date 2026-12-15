@@ -69,6 +69,7 @@ public class RecipesTA
 		
 		var crystalBlockResearch = InfoTA.id("crystal_block");
 		var visSeedsResearch = InfoTA.id("vis_seeds");
+		var sealSymbolsResearch = InfoTA.id("seal_symbols");
 		
 		var aspectReg = regs.lookupOrThrow(IAspect.REGISTRY_KEY);
 		var it = aspectReg.listElements().iterator();
@@ -99,6 +100,16 @@ public class RecipesTA
 			     .result(VIS_SEEDS.forAspect(asp))
 			     .catalyst(Items.WHEAT_SEEDS)
 			     .aspect(HERBA, 10).aspect(aspectKey, 20)
+			     .register();
+			
+			magic.infusion()
+			     .id(InfoTA.id("seal_symbol/" + loc.getNamespace() + "/" + loc.getPath()))
+			     .instability(2)
+			     .gated(sealSymbolsResearch)
+			     .catalyst(crystal(aspectKey))
+			     .aspect(aspectKey, 10)
+			     .addAll(Tags.Items.NUGGETS_GOLD, Tags.Items.NUGGETS_GOLD, Tags.Items.NUGGETS_GOLD, Tags.Items.NUGGETS_GOLD)
+			     .result(SEAL_SYMBOL.forAspect(asp))
 			     .register();
 			
 			// Add missing vis crystal recipe since they are not dynamic:

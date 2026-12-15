@@ -26,7 +26,7 @@ public abstract class ItemArmorWithEffects
 	
 	public ItemArmorWithEffects(Holder<ArmorMaterial> pMaterial, Type pType, Properties pProperties)
 	{
-		super(pMaterial, pType, pProperties);
+		super(pMaterial, pType, pProperties.stacksTo(1));
 		this.slotGroup = slotGroupFromArmorPiece(pType);
 		this.equipmentSlot = slotFromArmorPiece(pType);
 		for(TagKey<Item> tag : getTags()) TagAdapter.bind(tag, this);

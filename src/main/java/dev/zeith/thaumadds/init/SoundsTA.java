@@ -20,4 +20,7 @@ public interface SoundsTA
 	
 	@RegistryName("mithminite_scythe")
 	SoundEvent MITHMINITE_SCYTHE = SoundEvent.createVariableRangeEvent(InfoTA.id("mithminite_scythe"));
+	
+	@RegistryName("rune_set")
+	SoundEvent rune_set = SoundEvent.createVariableRangeEvent(InfoTA.id("rune_set"));
 }

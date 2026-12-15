@@ -161,6 +161,9 @@ public interface ItemsTA
 	@RegistryName("shadow_beam_staff")
 	ItemShadowBeamStaff SHADOW_BEAM_STAFF = new ItemShadowBeamStaff(new Item.Properties());
 	
+	@RegistryName("seal_symbol")
+	ItemSealSymbol SEAL_SYMBOL = new ItemSealSymbol(new Item.Properties().stacksTo(16));
+	
 	static void modifyComponents(ModifyDefaultComponentsEvent e)
 	{
 		var itr = e.getAllItems().iterator();
