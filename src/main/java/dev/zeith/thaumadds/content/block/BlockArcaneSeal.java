@@ -9,7 +9,9 @@ import net.minecraft.core.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.*;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -170,5 +172,25 @@ public class BlockArcaneSeal
 	public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType)
 	{
 		return BlockAPI.ticker(pLevel);
+	}
+	
+	@Override
+	public void animateTick(BlockState pState, Level pLevel, BlockPos pPos, RandomSource pRandom)
+	{
+		if(pLevel.getBlockEntity(pPos) instanceof TileArcaneSeal seal)
+		{
+			seal.withRuntime(r ->
+			{
+				if(r.display() != null)
+					r.display().animateTick(seal, pRandom);
+			});
+		}
+	}
+	
+	@Override
+	protected void entityInside(BlockState pState, Level pLevel, BlockPos pPos, Entity pEntity)
+	{
+		if(pLevel.getBlockEntity(pPos) instanceof TileArcaneSeal seal)
+			seal.withRuntime(r -> r.entityInside(pEntity));
 	}
 }

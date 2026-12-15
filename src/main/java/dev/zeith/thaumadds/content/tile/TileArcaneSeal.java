@@ -1,7 +1,7 @@
 package dev.zeith.thaumadds.content.tile;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
-import dev.zeith.thaumadds.api.seal.ISealEntity;
+import dev.zeith.thaumadds.api.seal.*;
 import dev.zeith.thaumadds.api.tile.ITintedTile;
 import dev.zeith.thaumadds.api.utils.FixedSizeList;
 import dev.zeith.thaumadds.content.block.BlockArcaneSeal;
@@ -15,7 +15,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.*;
+import org.zeith.hammeranims.core.utils.InstanceHelpers;
+import org.zeith.hammerlib.net.properties.PropertyBool;
 import org.zeith.hammerlib.tiles.TileSyncableTickable;
 
 import java.util.*;
@@ -26,34 +28,90 @@ public class TileArcaneSeal
 {
 	protected final List<Holder<IAspect>> symbols = new FixedSizeList<>(maxSymbols());
 	protected OptionalInt dye = OptionalInt.empty();
+	protected boolean isUnloading = false;
+	
+	protected SealRuntime runtime;
+	protected CompoundTag pendingRuntimeTag, pendingSyncTag;
+	
+	protected final PropertyBool isWorking = new PropertyBool();
 	
 	public TileArcaneSeal(BlockEntityType<?> type, BlockPos pos, BlockState state)
 	{
 		super(type, pos, state);
+		dispatcher.registerProperty("working", isWorking);
 	}
 	
 	@Override
 	public void update()
 	{
-	
+		refreshRuntime(registryAccess());
 	}
 	
 	@Override
-	public CompoundTag writeNBT(CompoundTag nbt, HolderLookup.Provider provider)
+	public void clientTick()
 	{
-		nbt = super.writeNBT(nbt, provider);
-		for(int i = 0; i < symbols.size(); i++) AspectUtil.writeAspect(nbt, "Sym_" + i, symbols.get(i));
-		if(dye.isPresent()) nbt.putInt("Dye", dye.getAsInt());
-		return nbt;
+		update();
+		
+		if(runtime != null)
+		{
+			runtime.update();
+			var ds = runtime.display();
+			if(ds != null) ds.clientTick(this);
+		}
 	}
 	
 	@Override
-	public void readNBT(CompoundTag nbt, HolderLookup.Provider provider)
+	public void serverTick()
 	{
-		for(int i = 0; i < symbols.size(); i++)
-			symbols.set(i, AspectUtil.readAspect(nbt, "Sym_" + i, provider));
-		this.dye = nbt.contains("Dye", Tag.TAG_INT) ? OptionalInt.of(nbt.getInt("Dye")) : OptionalInt.empty();
-		super.readNBT(nbt, provider);
+		update();
+		
+		if(runtime != null) isWorking.setBool(runtime.update());
+		else isWorking.setBool(false);
+	}
+	
+	@Override
+	public void onChunkUnloaded()
+	{
+		isUnloading = true;
+		super.onChunkUnloaded();
+	}
+	
+	@Override
+	public void setRemoved()
+	{
+		super.setRemoved();
+		if(!isUnloading)
+		{
+			if(runtime != null) runtime.dispose();
+			runtime = null;
+		}
+	}
+	
+	public void refreshRuntime(@NotNull RegistryAccess regs)
+	{
+		var combo = SealCombination.find(symbols, regs).orElse(null);
+		if(combo == null || !combo.isBound())
+		{
+			if(runtime != null)
+				runtime.dispose();
+			runtime = null;
+			return;
+		}
+		
+		if(runtime == null || !runtime.combination().equals(combo))
+			runtime = SealRuntime.create(this, combo);
+		
+		if(pendingRuntimeTag != null)
+		{
+			runtime.deserializeNBT(regs, pendingRuntimeTag);
+			pendingRuntimeTag = null;
+		}
+		
+		if(pendingSyncTag != null)
+		{
+			runtime.deserializeUpdate(regs, pendingSyncTag);
+			pendingSyncTag = null;
+		}
 	}
 	
 	@Override
@@ -98,6 +156,25 @@ public class TileArcaneSeal
 	}
 	
 	@Override
+	public void sealChanged(boolean syncToClients)
+	{
+		setChanged();
+		if(syncToClients) sync();
+	}
+	
+	@Override
+	public int tickCount()
+	{
+		return ticksExisted;
+	}
+	
+	@Override
+	public @Nullable SealRuntime getRuntime()
+	{
+		return runtime;
+	}
+	
+	@Override
 	public int maxSymbols()
 	{
 		return 3;
@@ -120,5 +197,57 @@ public class TileArcaneSeal
 		setChanged();
 		sync();
 		return prev;
+	}
+	
+	@Override
+	public CompoundTag getUpdateTag(HolderLookup.Provider provider)
+	{
+		var nbt = InstanceHelpers.newNBTCompound();
+		for(int i = 0; i < symbols.size(); i++) AspectUtil.writeAspect(nbt, "Sym_" + i, symbols.get(i));
+		if(dye.isPresent()) nbt.putInt("Dye", dye.getAsInt());
+		if(runtime != null) nbt.put("Runtime", runtime.serializeUpdate(provider));
+		return nbt;
+	}
+	
+	@Override
+	public void handleUpdateTag(CompoundTag nbt, HolderLookup.Provider provider)
+	{
+		for(int i = 0; i < symbols.size(); i++)
+			symbols.set(i, AspectUtil.readAspect(nbt, "Sym_" + i, provider));
+		this.dye = nbt.contains("Dye", Tag.TAG_INT) ? OptionalInt.of(nbt.getInt("Dye")) : OptionalInt.empty();
+		
+		if(nbt.contains("Runtime", Tag.TAG_COMPOUND))
+			pendingSyncTag = nbt.getCompound("Runtime");
+		
+		if(provider instanceof RegistryAccess regs) refreshRuntime(regs);
+		else if(level != null) refreshRuntime(level.registryAccess());
+	}
+	
+	@Override
+	public CompoundTag writeNBT(CompoundTag nbt, HolderLookup.Provider provider)
+	{
+		nbt = super.writeNBT(nbt, provider);
+		for(int i = 0; i < symbols.size(); i++) AspectUtil.writeAspect(nbt, "Sym_" + i, symbols.get(i));
+		if(dye.isPresent()) nbt.putInt("Dye", dye.getAsInt());
+		if(runtime != null) nbt.put("Runtime", runtime.serializeNBT(provider));
+		return nbt;
+	}
+	
+	@Override
+	public void readNBT(CompoundTag nbt, HolderLookup.Provider provider)
+	{
+		for(int i = 0; i < symbols.size(); i++)
+			symbols.set(i, AspectUtil.readAspect(nbt, "Sym_" + i, provider));
+		this.dye = nbt.contains("Dye", Tag.TAG_INT) ? OptionalInt.of(nbt.getInt("Dye")) : OptionalInt.empty();
+		this.runtime = null;
+		
+		if(nbt.contains("Runtime", Tag.TAG_COMPOUND))
+		{
+			pendingRuntimeTag = nbt.getCompound("Runtime");
+			if(provider instanceof RegistryAccess regs) refreshRuntime(regs);
+			else if(level != null) refreshRuntime(level.registryAccess());
+		}
+		
+		super.readNBT(nbt, provider);
 	}
 }

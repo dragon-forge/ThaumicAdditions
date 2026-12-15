@@ -11,6 +11,10 @@ public interface ISealDisplay
 	
 	ISealDisplayType type();
 	
+	default void clientTick(ISealEntity seal)
+	{
+	}
+	
 	default void animateTick(ISealEntity seal, RandomSource pRandom)
 	{
 	}
