@@ -55,6 +55,7 @@ public interface TilesTA
 	BlockEntityType<TileCrystalBore> CRYSTAL_BORE = BlockAPI.createBlockEntityType(TileCrystalBore::new, BlocksTA.CRYSTAL_BORE);
 	
 	@RegistryName("arcane_seal")
+	@TileRenderer(TESRArcaneSeal.class)
 	BlockEntityType<TileArcaneSeal> ARCANE_SEAL = BlockAPI.createBlockEntityType(TileArcaneSeal::new, BlocksTA.ARCANE_SEAL);
 	
 	static void bindExtras(BlockEntityTypeAddBlocksEvent e)

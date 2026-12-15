@@ -2,7 +2,7 @@
   "category": "thaumadds:main",
   "name": "research_name.thaumadds:seal_symbols",
   "parents": [
-    "thaumadds:seal"
+    "thaumadds:arcane_seal"
   ],
   "column": -4,
   "row": -3,

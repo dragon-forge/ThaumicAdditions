@@ -333,9 +333,9 @@ research_name.thaumadds:growth_chamber=Kristallzüchtungskammer
 research_stage.thaumadds:growth_chamber.1=Das Züchten von Kristallen war mein Traum. Es hat sich als möglich erwiesen, Kristalle zu züchten, aber ich weiß, dass dies nicht der effizienteste und schnellste Weg ist. Ich muss einige Dinge tun und die Eigenschaft des Kristallblocks untersuchen und vielleicht finde ich etwas Neues ...
 research_stage.thaumadds:growth_chamber.2=Na sicher! Ich habe es geschafft, ein ganz besonderes Gerät zu entwickeln, mit dem jeder Kristall, auch der im Tiegel von mir hergestellte, leicht nachgebildet werden kann. Ich muss nur die Wachstumskammer an einer mit Vis gesättigten Stelle platzieren, dann Kristalle zusammenfügen, um einen Kristallcluster zu erzeugen, dann die Kammer mit dem Cluster versehen und ihm ein Vis vom gleichen Typ geben. Dann beginnt die Kammer, die Aura abzubauen und einen Kristall zu produzieren.
 
-research_name.thaumadds:seal=Arkane Siegel
-research_stage.thaumadds:seal.1=Ich denke an eine Art arkane Basis, die es erlaubt, Golems auf eine Art und Weise zu ersetzen. Ich nur weiter darüber nachdenken, wie das geht.
-research_stage.thaumadds:seal.2=Gold mit Wolle scheint gut genug für das zu sein, was ich in Zukunft tun werde. Jetzt brauche ich nur noch etwas das magisch genug ist, um dieses Siegel anzubringen. Scheint, als hätte es ungefähr drei Steckplätze für alles, was ich daran anbringen werde.
+research_name.thaumadds:arcane_seal=Arkane Siegel
+research_stage.thaumadds:arcane_seal.1=Ich denke an eine Art arkane Basis, die es erlaubt, Golems auf eine Art und Weise zu ersetzen. Ich nur weiter darüber nachdenken, wie das geht.
+research_stage.thaumadds:arcane_seal.2=Gold mit Wolle scheint gut genug für das zu sein, was ich in Zukunft tun werde. Jetzt brauche ich nur noch etwas das magisch genug ist, um dieses Siegel anzubringen. Scheint, als hätte es ungefähr drei Steckplätze für alles, was ich daran anbringen werde.
 
 research_name.thaumadds:seal_symbols=Siegel-Symbolik
 research_stage.thaumadds:seal_symbols.1=Dieses Siegel scheint mit einigermaßen runden Gegenständen zu funktionieren... Jetzt überlege ich mir, in diesem Setup Vis-Kristalle zusammen mit etwas Gold zu verwenden ... vielleicht?

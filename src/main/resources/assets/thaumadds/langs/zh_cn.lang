@@ -333,9 +333,9 @@ research_name.thaumadds:growth_chamber=晶体生长室
 research_stage.thaumadds:growth_chamber.1=种植水晶是我的梦想，虽然这已经被证明是可行的了，但是我知道这不是最有效最快的方式。我需要把一些东西和水晶块放到一起然后研究水晶块的属性，也许我会找到一些新的方法... 
 research_stage.thaumadds:growth_chamber.2=果然如此！我设法建造了一台可以很容易制造任何甚至是那些要在我的坩埚内才制造的出的魔力水晶碎片的特殊设备。 我只需要把生长室放在一个饱含 Vis 的地方，而后把魔力水晶碎片制造成水晶块，其次把水晶块提供给生长室，再给它提供一些相同类型的源质,然后生长室就开始消耗 Vis 制造魔力水晶碎片。
 
-research_name.thaumadds:seal=奥术纹章
-research_stage.thaumadds:seal.1=我在考虑某种基础奥术，能在某种程度上替代傀儡...只需要继续思考如何做到这一点。
-research_stage.thaumadds:seal.2=看起来羊毛和黄金足以满足我将来要做的事情。现在，我所需要的仅仅是一些有足够魔力能附在这个纹章上的东西。似乎它只有三个槽位来让我将一些东西附于其上。
+research_name.thaumadds:arcane_seal=奥术纹章
+research_stage.thaumadds:arcane_seal.1=我在考虑某种基础奥术，能在某种程度上替代傀儡...只需要继续思考如何做到这一点。
+research_stage.thaumadds:arcane_seal.2=看起来羊毛和黄金足以满足我将来要做的事情。现在，我所需要的仅仅是一些有足够魔力能附在这个纹章上的东西。似乎它只有三个槽位来让我将一些东西附于其上。
 
 research_name.thaumadds:seal_symbols=纹章符文学
 research_stage.thaumadds:seal_symbols.1=那个纹章有点像某些圆的物体...现在我想在这个装置中使用魔力水晶碎片以及一些金子...应该是这样吧？

@@ -35,7 +35,7 @@ public class BlockArcaneSeal
 		extends Block
 		implements EntityBlock, ICustomBlockItem, IBlockItemRegisterListener
 {
-	public static final int DEFAULT_DYE_COLOR = 0xFF_E8756F;
+	public static final int DEFAULT_DYE_COLOR = 0xFF_FF1E1E;
 	
 	public static final VoxelShape[] SHAPES = VoxelShapeUtils.createShapesFromUp(box(4.0, 0.0, 4.0, 12.0, 0.5, 12.0));
 	

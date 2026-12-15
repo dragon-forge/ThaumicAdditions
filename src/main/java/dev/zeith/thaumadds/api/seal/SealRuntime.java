@@ -6,6 +6,7 @@ import dev.zeith.thaumadds.api.seal.effect.ISealEffectInstance;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.*;
 import org.zeith.hammeranims.core.utils.InstanceHelpers;
@@ -34,12 +35,18 @@ public record SealRuntime(
 			i.entityInside(entity);
 	}
 	
-	public boolean update()
+	public void updateClient()
+	{
+		for(var i : instanceList)
+			i.updateClient();
+	}
+	
+	public boolean updateServer(ServerLevel level)
 	{
 		boolean working = false;
 		for(ISealEffectInstance inst : instanceList)
 		{
-			inst.update();
+			inst.updateServer(level);
 			if(inst.isDoingWork())
 				working = true;
 		}

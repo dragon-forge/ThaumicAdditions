@@ -40,7 +40,7 @@ public record TagOrEntryOrWildcard<T>(
 	
 	public boolean test(Holder<T> holder)
 	{
-		return wildcard || either == null || either.map(holder::is, holder::is);
+		return wildcard || either == null || (holder != null && either.map(holder::is, holder::is));
 	}
 	
 	public Iterable<? extends Holder<T>> getAll(RegistryAccess lookup)

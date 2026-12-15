@@ -9,6 +9,7 @@ import dev.zeith.thaumadds.util.AspectUtil;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.nbt.*;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.Level;
@@ -54,7 +55,7 @@ public class TileArcaneSeal
 		
 		if(runtime != null)
 		{
-			runtime.update();
+			runtime.updateClient();
 			var ds = runtime.display();
 			if(ds != null) ds.clientTick(this);
 		}
@@ -65,7 +66,7 @@ public class TileArcaneSeal
 	{
 		update();
 		
-		if(runtime != null) isWorking.setBool(runtime.update());
+		if(runtime != null && level instanceof ServerLevel sl) isWorking.setBool(runtime.updateServer(sl));
 		else isWorking.setBool(false);
 	}
 	
@@ -93,25 +94,37 @@ public class TileArcaneSeal
 		if(combo == null || !combo.isBound())
 		{
 			if(runtime != null)
+			{
 				runtime.dispose();
+				setChanged();
+			}
 			runtime = null;
 			return;
 		}
 		
+		boolean changed = false;
+		
 		if(runtime == null || !runtime.combination().equals(combo))
+		{
 			runtime = SealRuntime.create(this, combo);
+			changed = true;
+		}
 		
 		if(pendingRuntimeTag != null)
 		{
 			runtime.deserializeNBT(regs, pendingRuntimeTag);
 			pendingRuntimeTag = null;
+			changed = true;
 		}
 		
 		if(pendingSyncTag != null)
 		{
 			runtime.deserializeUpdate(regs, pendingSyncTag);
 			pendingSyncTag = null;
+			changed = true;
 		}
+		
+		if(changed) setChanged();
 	}
 	
 	@Override

@@ -780,6 +780,16 @@ public class RecipesTA
 		 .map('b', Items.STONE_BUTTON)
 		 .map('d', AURA_DISPERSER)
 		 .register();
+		
+		e.shapedArcane()
+		 .gated(InfoTA.id("arcane_seal"))
+		 .result(ARCANE_SEAL)
+		 .vis(50)
+		 .primals(1)
+		 .shape(" g ", "gwg", " g ")
+		 .map('g', Tags.Items.NUGGETS_GOLD)
+		 .map('w', ItemTags.WOOL)
+		 .register();
 	}
 	
 	private void crucible(ThaumaturgeRBExt e)
