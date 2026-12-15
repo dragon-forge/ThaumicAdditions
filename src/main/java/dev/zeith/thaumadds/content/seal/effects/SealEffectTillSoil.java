@@ -28,17 +28,14 @@ import org.zeith.hammerlib.util.java.reflection.SerializableMethodHandle;
 import org.zeith.hammerlib.util.mcf.LogicalSidePredictor;
 
 public class SealEffectTillSoil
-		extends BaseSealEffectInstance
+		extends SealEffectInstance<SealEffectTillSoil.SealEffectTillSoilConfigured>
 {
-	protected final SealEffectTillSoilConfigured config;
-	
 	@NBTSerializable
 	public final PosCursor cursor = new PosCursor();
 	
 	public SealEffectTillSoil(ISealEntity seal, SealEffectTillSoilConfigured config)
 	{
-		super(seal);
-		this.config = config;
+		super(seal, config);
 		this.cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
 	}
 	
@@ -103,11 +100,11 @@ public class SealEffectTillSoil
 	protected void defineWorkingArea()
 	{
 		int radius = config.radius();
-		ISealEffectInstance.fromSealAndRange(cursor, seal, radius);
+		SealEffectInstance.fromSealAndRange(cursor, seal, radius, -2, 1);
 	}
 	
 	public record SealEffectTillSoilConfigured(int radius, float pollution, int pollutionChance)
-			implements ISealEffect
+			implements ISealEffect<SealEffectTillSoil>
 	{
 		public static final MapCodec<SealEffectTillSoilConfigured> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
 				.group(
@@ -118,13 +115,13 @@ public class SealEffectTillSoil
 		);
 		
 		@Override
-		public ISealEffectType type()
+		public SealEffectType<SealEffectTillSoilConfigured, SealEffectTillSoil> type()
 		{
 			return SealEffectsTA.TILL_SOIL;
 		}
 		
 		@Override
-		public ISealEffectInstance createInstance(ISealEntity seal)
+		public SealEffectTillSoil createInstance(ISealEntity seal)
 		{
 			return new SealEffectTillSoil(seal, this);
 		}

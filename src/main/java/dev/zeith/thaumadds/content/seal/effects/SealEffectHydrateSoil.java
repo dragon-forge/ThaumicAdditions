@@ -12,18 +12,15 @@ import net.neoforged.neoforge.common.FarmlandWaterManager;
 import net.neoforged.neoforge.common.ticket.AABBTicket;
 
 public class SealEffectHydrateSoil
-		extends BaseSealEffectInstance
+		extends SealEffectInstance<SealEffectHydrateSoil.SealEffectHydrateSoilConfigured>
 {
-	protected final SealEffectHydrateSoilConfigured config;
-	
 	public final PosCursor cursor = new PosCursor();
 	
 	protected AABBTicket ticket;
 	
 	public SealEffectHydrateSoil(ISealEntity seal, SealEffectHydrateSoilConfigured config)
 	{
-		super(seal);
-		this.config = config;
+		super(seal, config);
 		this.cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
 	}
 	
@@ -57,11 +54,11 @@ public class SealEffectHydrateSoil
 	protected void defineWorkingArea()
 	{
 		int radius = config.radius();
-		ISealEffectInstance.fromSealAndRange(cursor, seal, radius);
+		SealEffectInstance.fromSealAndRange(cursor, seal, radius, -2, 1);
 	}
 	
 	public record SealEffectHydrateSoilConfigured(int radius)
-			implements ISealEffect
+			implements ISealEffect<SealEffectHydrateSoil>
 	{
 		public static final MapCodec<SealEffectHydrateSoilConfigured> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
 				.group(
@@ -70,13 +67,13 @@ public class SealEffectHydrateSoil
 		);
 		
 		@Override
-		public ISealEffectType type()
+		public SealEffectType<?, SealEffectHydrateSoil> type()
 		{
 			return SealEffectsTA.HYDRATE_SOIL;
 		}
 		
 		@Override
-		public ISealEffectInstance createInstance(ISealEntity seal)
+		public SealEffectHydrateSoil createInstance(ISealEntity seal)
 		{
 			return new SealEffectHydrateSoil(seal, this);
 		}

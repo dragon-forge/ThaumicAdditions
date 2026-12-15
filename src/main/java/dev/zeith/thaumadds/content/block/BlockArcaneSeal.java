@@ -2,6 +2,7 @@ package dev.zeith.thaumadds.content.block;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.registry.*;
+import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
 import dev.zeith.thaumadds.content.tile.TileArcaneSeal;
 import dev.zeith.thaumadds.init.*;
 import dev.zeith.thaumadds.util.VoxelShapeUtils;
@@ -11,7 +12,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.*;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -54,6 +55,24 @@ public class BlockArcaneSeal
 	{
 		Direction facing = pState.getValue(BlockStateProperties.FACING).getOpposite();
 		return Vec3.atLowerCornerOf(facing.getNormal()).scale(0.5 - (0.5 / 16.0) * 0.5);
+	}
+	
+	@Override
+	protected InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHitResult)
+	{
+		if(!(pLevel.getBlockEntity(pPos) instanceof TileArcaneSeal seal))
+			return InteractionResult.FAIL;
+		
+		return seal.withRuntime(rt ->
+				{
+					for(SealEffectInstance<?> fx : rt.instanceList())
+					{
+						var res = fx.useWithoutItem(pPlayer, pHitResult);
+						if(res.consumesAction()) return res;
+					}
+					return InteractionResult.PASS;
+				}, InteractionResult.PASS
+		);
 	}
 	
 	@Override
@@ -103,7 +122,22 @@ public class BlockArcaneSeal
 			return ItemInteractionResult.sidedSuccess(clientSide);
 		}
 		
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return seal.withRuntime(rt ->
+				{
+					for(SealEffectInstance<?> fx : rt.instanceList())
+					{
+						var res = fx.useItemOn(pStack, pPlayer, pHand, pHitResult);
+						if(res.consumesAction()) return res;
+					}
+					return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+				}, ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+		);
+	}
+	
+	@Override
+	public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, @Nullable LivingEntity pPlacer, ItemStack pStack)
+	{
+		super.setPlacedBy(pLevel, pPos, pState, pPlacer, pStack);
 	}
 	
 	@Override

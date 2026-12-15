@@ -2,7 +2,8 @@ package dev.zeith.thaumadds.api.seal;
 
 import com.google.common.collect.*;
 import dev.zeith.thaumadds.api.seal.display.ISealDisplay;
-import dev.zeith.thaumadds.api.seal.effect.ISealEffectInstance;
+import dev.zeith.thaumadds.api.seal.effect.*;
+import dev.zeith.thaumadds.api.seal.effect.client.*;
 import dev.zeith.thaumadds.init.RegistriesTA;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
@@ -12,18 +13,26 @@ import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.*;
 import org.zeith.hammeranims.core.utils.InstanceHelpers;
 import org.zeith.hammerlib.api.io.ICompoundSerializable;
+import org.zeith.hammerlib.util.java.Cast;
 
 import java.util.*;
 
 public record SealRuntime(
 		ISealEntity seal,
 		Holder<SealCombination> combination,
-		@Unmodifiable Map<ResourceLocation, ISealEffectInstance> instances,
-		@Unmodifiable List<ISealEffectInstance> instanceList,
-		@Nullable ISealDisplay display
+		@Unmodifiable Map<ResourceLocation, SealEffectInstance<?>> instances,
+		@Unmodifiable List<SealEffectInstance<?>> instanceList,
+		@Nullable ISealDisplay display,
+		@Unmodifiable List<SealRenderer<?>> renders
 )
-		implements ICompoundSerializable, Iterable<ISealEffectInstance>
+		implements ICompoundSerializable, Iterable<SealEffectInstance<?>>
 {
+	@Nullable
+	public <I extends SealEffectInstance<?>> I getInstance(SealEffectType<?, I> type, Class<I> expectedType)
+	{
+		return Cast.cast(instances.get(RegistriesTA.SEAL_EFFECT_TYPES.getKey(type)), expectedType);
+	}
+	
 	public void dispose()
 	{
 		for(var i : instanceList)
@@ -51,7 +60,7 @@ public record SealRuntime(
 	public boolean updateServer(ServerLevel level)
 	{
 		boolean working = false;
-		for(ISealEffectInstance inst : instanceList)
+		for(SealEffectInstance inst : instanceList)
 		{
 			inst.updateServer(level);
 			if(inst.isDoingWork())
@@ -61,7 +70,7 @@ public record SealRuntime(
 	}
 	
 	@Override
-	public @NotNull Iterator<ISealEffectInstance> iterator()
+	public @NotNull Iterator<SealEffectInstance<?>> iterator()
 	{
 		return instanceList.iterator();
 	}
@@ -112,17 +121,26 @@ public record SealRuntime(
 		}
 	}
 	
+	@SuppressWarnings({"rawtypes", "unchecked"})
 	public static SealRuntime create(ISealEntity entity, Holder<SealCombination> combination)
 	{
 		var combo = combination.value();
-		ImmutableMap.Builder<ResourceLocation, ISealEffectInstance> instances = ImmutableMap.builder();
-		ImmutableList.Builder<ISealEffectInstance> instanceList = ImmutableList.builder();
+		final var client = entity.isClientSide();
+		ImmutableMap.Builder<ResourceLocation, SealEffectInstance<?>> instances = ImmutableMap.builder();
+		ImmutableList.Builder<SealEffectInstance<?>> instanceList = ImmutableList.builder();
+		ImmutableList.Builder<SealRenderer<?>> renderList = ImmutableList.builder();
 		for(var e : combo.effects().entrySet())
 		{
 			var instance = e.getValue().createInstance(entity);
-			instances.put(RegistriesTA.SEAL_EFFECT_TYPES.getKey(e.getKey()), instance);
+			instances.put(Objects.requireNonNull(RegistriesTA.SEAL_EFFECT_TYPES.getKey(e.getKey()), () -> "Unregistered seal effect type: " + e.getKey()), instance);
 			instanceList.add(instance);
+			if(client)
+			{
+				IClientSealRenderer renderer = instance.type().getRenderer();
+				if(renderer != null) renderList.add(new SealRenderer(instance, renderer));
+			}
 		}
-		return new SealRuntime(entity, combination, instances.build(), instanceList.build(), combo.display().orElse(null));
+		
+		return new SealRuntime(entity, combination, instances.build(), instanceList.build(), combo.display().orElse(null), renderList.build());
 	}
 }

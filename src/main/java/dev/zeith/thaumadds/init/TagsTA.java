@@ -63,6 +63,7 @@ public interface TagsTA
 	interface EntityTypes
 	{
 		TagKey<EntityType<?>> PIGLINS = tag("piglins");
+		TagKey<EntityType<?>> PORTAL_SEAL_BLOCKLIST = tag("portal_seal_blocklist");
 		
 		private static TagKey<EntityType<?>> tag(String name)
 		{

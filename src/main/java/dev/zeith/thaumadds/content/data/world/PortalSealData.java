@@ -1,12 +1,14 @@
 package dev.zeith.thaumadds.content.data.world;
 
-import com.google.common.collect.*;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import dev.zeith.thaumadds.InfoTA;
+import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
+import lombok.extern.slf4j.Slf4j;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.*;
 import net.minecraft.resources.*;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -15,15 +17,18 @@ import org.zeith.hammeranims.core.utils.InstanceHelpers;
 import org.zeith.hammerlib.util.mcf.Resources;
 
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
+@Slf4j
 public class PortalSealData
 		extends SavedData
 {
+	private static final boolean LOGGING = InfoTA.modSystemProperty("logging.seals.portal");
 	private static final ResourceLocation DEFAULT_KEY = InfoTA.id("__unbound");
 	private static final String DATA_NAME = InfoTA.MOD_ID + "_portal_seals";
 	private static final SavedData.Factory<PortalSealData> FACTORY = new SavedData.Factory<>(PortalSealData::new, PortalSealData::new, DataFixTypes.LEVEL);
 	
-	protected final Map<UUID, SetMultimap<ResourceLocation, GlobalPos>> portals = new HashMap<>();
+	protected final Map<UUID, Map<ResourceLocation, Map<GlobalPos, Direction>>> portals = new HashMap<>();
 	
 	public PortalSealData()
 	{
@@ -33,11 +38,13 @@ public class PortalSealData
 	{
 		this();
 		
+		AtomicInteger positions = new AtomicInteger();
+		
 		var players = tag.getList("Players", Tag.TAG_COMPOUND);
 		for(int i = 0, len = players.size(); i < len; i++)
 		{
 			var plTag = players.getCompound(i);
-			var multimap = forPlayer(plTag.getUUID("Id"));
+			var keyed = forPlayer(plTag.getUUID("Id"));
 			
 			var portals = plTag.getCompound("Portals");
 			for(String key : portals.getAllKeys())
@@ -46,62 +53,84 @@ public class PortalSealData
 				var lst = portals.getList(key, Tag.TAG_COMPOUND);
 				if(aspectId == null || lst.isEmpty()) continue;
 				
-				multimap.putAll(aspectId, new Iterable<>()
-						{
-							@Override
-							public @NotNull Iterator<GlobalPos> iterator()
-							{
-								return lst
-										.stream()
-										.map(CompoundTag.class::cast)
-										.map(posTag ->
-										{
-											var dimId = Resources.locationOrNull(posTag.getString("Dim"));
-											if(dimId == null) return null;
-											return new GlobalPos(
-													ResourceKey.create(Registries.DIMENSION, dimId),
-													BlockPos.of(posTag.getLong("XYZ"))
-											);
-										})
-										.filter(Objects::nonNull)
-										.iterator();
-							}
-						}
-				);
+				Map<GlobalPos, Direction> map = new LinkedHashMap<>(lst.size());
+				for(int i1 = 0, len1 = lst.size(); i1 < len1; i1++)
+				{
+					var posTag = lst.getCompound(i1);
+					var dimId = Resources.locationOrNull(posTag.getString("Dim"));
+					if(dimId == null) continue;
+					var gpos = new GlobalPos(
+							ResourceKey.create(Registries.DIMENSION, dimId),
+							BlockPos.of(posTag.getLong("XYZ"))
+					);
+					var dir = Direction.values()[posTag.getByte("Dir")];
+					map.put(gpos, dir);
+				}
+				
+				keyed.put(aspectId, map);
 			}
 		}
+		
+		log.info("Loaded {} portal seals from {} players.", positions, players.size());
 	}
 	
 	public static PortalSealData get(ServerLevel level)
 	{
-		return level.getServer().overworld().getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
+		return get(level.getServer());
+	}
+	
+	public static PortalSealData get(MinecraftServer server)
+	{
+		return server.overworld().getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
 	}
 	
 	@UnmodifiableView
-	public @NotNull Set<GlobalPos> getPortalsFor(UUID playerId, @Nullable Holder<IAspect> aspect)
+	public @NotNull Map<GlobalPos, Direction> getPortalsFor(UUID playerId, @Nullable Holder<IAspect> aspect)
 	{
 		var mm = portals.get(playerId);
-		if(mm != null && !mm.isEmpty()) return Collections.unmodifiableSet(mm.get(fromAspect(aspect)));
-		return Set.of();
+		if(mm != null && !mm.isEmpty()) return Collections.unmodifiableMap(mm.get(fromAspect(aspect)));
+		return Map.of();
 	}
 	
-	public boolean registerPortal(UUID playerId, @Nullable Holder<IAspect> aspect, GlobalPos globalPos)
+	public void invalidatePosition(GlobalPos pos)
 	{
-		var mm = forPlayer(playerId);
-		if(mm.put(fromAspect(aspect), globalPos))
+		boolean changed = false;
+		for(var mm : portals.values())
+			for(var keyed : mm.values())
+				if(keyed.remove(pos) != null)
+					changed = true;
+		if(changed)
 		{
 			setDirty();
+			if(LOGGING)
+				log.info("Invalidated portal seal @ {}", pos);
+		}
+	}
+	
+	public boolean registerPortal(UUID playerId, @Nullable Holder<IAspect> aspect, OrientedGlobalPos pos)
+	{
+		final var mm = forPlayer(playerId);
+		final var key = fromAspect(aspect);
+		final var keyed = mm.computeIfAbsent(key, (s) -> new LinkedHashMap<>());
+		if(keyed.put(pos.globalPos(), pos.dir()) != pos.dir())
+		{
+			setDirty();
+			if(LOGGING)
+				log.info("Registered portal seal @ {} on channel {}", pos, key);
 			return true;
 		}
 		return false;
 	}
 	
-	public boolean unregisterPortal(UUID playerId, @Nullable Holder<IAspect> aspect, GlobalPos globalPos)
+	public boolean unregisterPortal(UUID playerId, @Nullable Holder<IAspect> aspect, OrientedGlobalPos OrientedGlobalPos)
 	{
-		var mm = forPlayer(playerId);
-		if(mm.remove(fromAspect(aspect), globalPos))
+		final var mm = forPlayer(playerId);
+		final var key = fromAspect(aspect);
+		if(mm.remove(key, OrientedGlobalPos))
 		{
 			setDirty();
+			if(LOGGING)
+				log.info("Unregistered portal seal @ {} on channel {}", OrientedGlobalPos, key);
 			return true;
 		}
 		return false;
@@ -113,9 +142,9 @@ public class PortalSealData
 		return aspect == null || (key = aspect.getKey()) == null ? DEFAULT_KEY : key.location();
 	}
 	
-	protected @NotNull SetMultimap<ResourceLocation, GlobalPos> forPlayer(UUID playerId)
+	protected @NotNull Map<ResourceLocation, Map<GlobalPos, Direction>> forPlayer(UUID playerId)
 	{
-		return portals.computeIfAbsent(playerId, i -> MultimapBuilder.hashKeys().linkedHashSetValues().build());
+		return portals.computeIfAbsent(playerId, i -> new HashMap<>());
 	}
 	
 	@Override
@@ -128,7 +157,7 @@ public class PortalSealData
 			boolean shouldSave = false;
 			
 			var portals = InstanceHelpers.newNBTCompound();
-			for(var e1 : e0.getValue().asMap().entrySet())
+			for(var e1 : e0.getValue().entrySet())
 			{
 				var possTag = InstanceHelpers.newNBTList();
 				
@@ -136,11 +165,13 @@ public class PortalSealData
 				if(posCoords.isEmpty()) continue; // Skip maps with no positions
 				else shouldSave = true;
 				
-				for(var gpos : posCoords)
+				for(var gpos : posCoords.entrySet())
 				{
 					var posTag = InstanceHelpers.newNBTCompound();
-					posTag.putString("Dim", gpos.dimension().location().toString());
-					posTag.putLong("XYZ", gpos.pos().asLong());
+					var gp = gpos.getKey();
+					posTag.putString("Dim", gp.dimension().location().toString());
+					posTag.putLong("XYZ", gp.pos().asLong());
+					posTag.putByte("Dir", (byte) gpos.getValue().get3DDataValue());
 					possTag.add(posTag);
 				}
 				

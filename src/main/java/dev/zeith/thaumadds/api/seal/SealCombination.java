@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceKey;
 
 import java.util.*;
 
-public record SealCombination(List<TagOrEntryOrWildcard<IAspect>> symbols, Map<ISealEffectType, ISealEffect> effects, Optional<ISealDisplay> display)
+public record SealCombination(List<TagOrEntryOrWildcard<IAspect>> symbols, Map<SealEffectType<?, ?>, ISealEffect<?>> effects, Optional<ISealDisplay> display)
 {
 	public static final ResourceKey<Registry<SealCombination>> REGISTRY_KEY = ResourceKey.createRegistryKey(InfoTA.id("seals"));
 	

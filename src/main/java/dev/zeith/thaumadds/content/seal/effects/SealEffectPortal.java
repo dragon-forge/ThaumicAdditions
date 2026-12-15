@@ -1,0 +1,356 @@
+package dev.zeith.thaumadds.content.seal.effects;
+
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.mojang.serialization.*;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.zeith.thaumadds.api.seal.ISealEntity;
+import dev.zeith.thaumadds.api.seal.effect.*;
+import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
+import dev.zeith.thaumadds.content.data.world.PortalSealData;
+import dev.zeith.thaumadds.content.seal.PortalSealEffectType;
+import dev.zeith.thaumadds.init.*;
+import dev.zeith.thaumadds.util.world.PosCursor;
+import net.minecraft.core.*;
+import net.minecraft.core.Direction.Axis;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.*;
+import org.jetbrains.annotations.NotNull;
+import org.zeith.hammerlib.api.io.*;
+import org.zeith.hammerlib.util.world.WorldSnapshot;
+
+import java.util.*;
+
+public class SealEffectPortal
+		extends SealEffectInstance<SealEffectPortal.SealEffectPortalConfigured>
+{
+	public final PosCursor cursor = new PosCursor();
+	
+	@NBTSerializable
+	public OrientedGlobalPos currentlyLinkedRemote;
+	
+	protected Optional<Holder<IAspect>> prevChannel;
+	
+	protected List<OrientedGlobalPos> allPositions = List.of();
+	
+	public final WorldSnapshot remoteViewArea = new WorldSnapshot();
+	
+	public int prevHoleSize, holeSize, targetHoleSize;
+	
+	public SealEffectPortal(ISealEntity seal, SealEffectPortalConfigured config)
+	{
+		super(seal, config);
+	}
+	
+	public static float[] transformViewAngles(Direction in, Direction out, float xRot, float yRot)
+	{
+		Vec3 sourceNormal = new Vec3(in.getStepX(), in.getStepY(), in.getStepZ());
+		Vec3 destinationNormal = new Vec3(-out.getStepX(), -out.getStepY(), -out.getStepZ());
+		Vec3 worldUp = new Vec3(0, 1, 0);
+		Vec3 sourceUp = worldUp.subtract(sourceNormal.scale(worldUp.dot(sourceNormal)));
+		Vec3 destinationUp = worldUp.subtract(destinationNormal.scale(worldUp.dot(destinationNormal)));
+		if(sourceUp.lengthSqr() < 1.0E-6) sourceUp = new Vec3(0, 0, 1);
+		if(destinationUp.lengthSqr() < 1.0E-6) destinationUp = new Vec3(0, 0, 1);
+		sourceUp = sourceUp.normalize();
+		destinationUp = destinationUp.normalize();
+		Vec3 sourceRight = sourceUp.cross(sourceNormal).normalize();
+		Vec3 destinationRight = destinationUp.cross(destinationNormal).normalize();
+		
+		float pitch = Mth.DEG_TO_RAD * xRot;
+		float yaw = Mth.DEG_TO_RAD * yRot;
+		Vec3 look = new Vec3(-Mth.sin(yaw) * Mth.cos(pitch), -Mth.sin(pitch), Mth.cos(yaw) * Mth.cos(pitch));
+		
+		Vec3 transformed = destinationRight.scale(look.dot(sourceRight)).add(destinationUp.scale(look.dot(sourceUp))).add(destinationNormal.scale(look.dot(sourceNormal))).normalize();
+		
+		return new float[] {
+				(float) -Math.toDegrees(Math.asin(Mth.clamp(transformed.y, -1.0, 1.0))),
+				(float) Math.toDegrees(Math.atan2(-transformed.x, transformed.z))
+		};
+	}
+	
+	@Override
+	public void entityInside(Entity entity)
+	{
+		if(entity.getType().is(TagsTA.EntityTypes.PORTAL_SEAL_BLOCKLIST))
+			return;
+		var world = seal.getSealLevel();
+		if(!(world instanceof ServerLevel sl))
+			return;
+		var pos = seal.getSealPos();
+		var sealShape = world.getBlockState(pos).getShape(world, pos);
+		if(sealShape.isEmpty() || !sealShape.bounds().move(pos).inflate(1.0 / 8.0).intersects(entity.getBoundingBox()))
+			return;
+		
+		var rem = currentlyLinkedRemote;
+		if(rem == null) return;
+		var server = sl.getServer();
+		
+		var level = server.getLevel(rem.dimension());
+		if(level == null) return;
+		if(!(level.getBlockEntity(rem.pos()) instanceof ISealEntity remoteSeal))
+		{
+			PortalSealData.get(server).invalidatePosition(rem.globalPos());
+			refreshAvailablePositions(server);
+			cyclePortal(server);
+			return;
+		}
+		var sr = remoteSeal.getRuntime();
+		SealEffectPortal remotePortal = sr != null ? sr.getInstance(SealEffectsTA.PORTAL, SealEffectPortal.class) : null;
+		if(remotePortal == null)
+		{
+			PortalSealData.get(server).invalidatePosition(rem.globalPos());
+			refreshAvailablePositions(server);
+			cyclePortal(server);
+			return;
+		}
+		
+		var remoteDir = remoteSeal.getSealDirection();
+		double yOff = remoteDir == Direction.UP ? 0.03125 : -1;
+		Vec3 placePos = Vec3.atLowerCornerWithOffset(rem.pos(), 0.5 + remoteDir.getStepX(), yOff + remoteDir.getStepY(), 0.5 + remoteDir.getStepZ());
+		
+		float[] outAngles = transformViewAngles(seal.getSealDirection(), remoteDir, entity.getXRot(), entity.getYRot());
+		
+		entity.teleportTo(level, placePos.x, placePos.y, placePos.z, Set.of(), outAngles[1], outAngles[0]);
+		seal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+		remoteSeal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+	}
+	
+	@Override
+	public void updateClient()
+	{
+		prevHoleSize = holeSize;
+		if(holeSize != targetHoleSize)
+			holeSize = targetHoleSize > holeSize ? holeSize + 1 : holeSize - 1;
+		if(holeSize == 0 && prevHoleSize > 0)
+			seal.playSound(SoundsTA.PORTAL_CLOSE, 0.5F, 1F);
+		else if(prevHoleSize == 0 && holeSize > 0)
+			seal.playSound(SoundsTA.PORTAL_OPEN, 0.5F, 1F);
+	}
+	
+	public float getHoleSize(float partialTicks)
+	{
+		return Mth.lerp(partialTicks, prevHoleSize, holeSize);
+	}
+	
+	@Override
+	public void updateServer(ServerLevel level)
+	{
+		int ticks = seal.tickCount();
+		if(ticks % 2 == 0)
+		{
+			int pths = targetHoleSize;
+			targetHoleSize = shouldBeOpen() ? 5 : 0;
+			if(pths != targetHoleSize)
+			{
+				gatherRemoteSnapshot(level.getServer());
+				seal.sealChanged(true);
+			}
+		}
+		if(ticks % 20 != 0 && cursor.volume > 0) return;
+		
+		var owner = seal.getOwner();
+		if(owner != null)
+		{
+			int index = config.channelIndex();
+			Optional<Holder<IAspect>> channel = index < 0 ? Optional.empty() : seal.getSymbol(config.channelIndex());
+			PortalSealData psd = PortalSealData.get(level);
+			
+			final var gpos = seal.getOrientedGlobalPos();
+			if(!Objects.equals(prevChannel, channel))
+			{
+				psd.invalidatePosition(gpos.globalPos());
+				psd.registerPortal(owner, channel.orElse(null), gpos);
+				prevChannel = channel;
+			}
+			
+			refreshAvailablePositions(level.getServer());
+		}
+	}
+	
+	public void refreshAvailablePositions(MinecraftServer server)
+	{
+		PortalSealData psd = PortalSealData.get(server);
+		var owner = seal.getOwner();
+		int index = config.channelIndex();
+		Optional<Holder<IAspect>> channel = index < 0 ? Optional.empty() : seal.getSymbol(config.channelIndex());
+		
+		final var gpos = seal.getGlobalPos();
+		
+		Map<GlobalPos, Direction> positions = owner == null ? Map.of() : psd.getPortalsFor(owner, channel.orElse(null));
+		allPositions = positions.entrySet().stream().filter(g -> !gpos.equals(g.getKey())).map(OrientedGlobalPos::ofEntry).toList();
+		
+		boolean linkedRemoteChanged = false;
+		if(currentlyLinkedRemote != null && !positions.containsKey(currentlyLinkedRemote.globalPos()))
+		{
+			currentlyLinkedRemote = null;
+			linkedRemoteChanged = true;
+		}
+		if(currentlyLinkedRemote == null && !allPositions.isEmpty())
+		{
+			currentlyLinkedRemote = allPositions.getFirst();
+			linkedRemoteChanged = true;
+		}
+		if(linkedRemoteChanged)
+			seal.sealChanged(true);
+	}
+	
+	public boolean shouldBeOpen()
+	{
+		var face = seal.getSealDirection();
+		float spreadNegX = face.getAxis() != Axis.X ? 1 : face == Direction.WEST ? 0.5F : 0;
+		float spreadNegY = face.getAxis() != Axis.Y ? 1 : face == Direction.DOWN ? 0.5F : 0;
+		float spreadNegZ = face.getAxis() != Axis.Z ? 1 : face == Direction.NORTH ? 0.5F : 0;
+		float spreadPosX = face.getAxis() != Axis.X ? 1 : face == Direction.EAST ? 0.5F : 0;
+		float spreadPosY = face.getAxis() != Axis.Y ? 1 : face == Direction.UP ? 0.5F : 0;
+		float spreadPosZ = face.getAxis() != Axis.Z ? 1 : face == Direction.SOUTH ? 0.5F : 0;
+		var pos = seal.getSealPos();
+		var viewArea = new AABB(pos.getX() - spreadNegX, pos.getY() - spreadNegY, pos.getZ() - spreadNegZ, pos.getX() + spreadPosX + 1, pos.getY() + spreadPosY + 1, pos.getZ() + spreadPosZ + 1);
+		return !seal.getSealLevel().getEntitiesOfClass(Entity.class, viewArea, e -> !e.getType().is(TagsTA.EntityTypes.PORTAL_SEAL_BLOCKLIST)).isEmpty();
+	}
+	
+	@Override
+	protected boolean onSealActivated(Player pPlayer, BlockHitResult pHitResult, InteractionHand hand, ItemStack maybeItem)
+	{
+		if(pPlayer.level() instanceof ServerLevel sl)
+			cyclePortal(sl.getServer());
+		pPlayer.playSound(SoundsTA.PORTAL_CLOSE, 1.0F, 1.0F);
+		return true;
+	}
+	
+	public void cyclePortal(@NotNull MinecraftServer server)
+	{
+		if(allPositions.isEmpty())
+		{
+			if(currentlyLinkedRemote != null)
+				setCurrentlyLinkedRemote(server, null);
+			return;
+		}
+		
+		int index;
+		if(currentlyLinkedRemote == null || (index = allPositions.indexOf(currentlyLinkedRemote)) < 0)
+		{
+			setCurrentlyLinkedRemote(server, allPositions.getFirst());
+			seal.sealChanged(true);
+			return;
+		}
+		
+		setCurrentlyLinkedRemote(server, allPositions.get((index + 1) % allPositions.size()));
+		seal.sealChanged(true);
+	}
+	
+	public void setCurrentlyLinkedRemote(@NotNull MinecraftServer server, OrientedGlobalPos currentlyLinkedRemote)
+	{
+		this.currentlyLinkedRemote = currentlyLinkedRemote;
+		gatherRemoteSnapshot(server);
+		seal.sealChanged(true);
+	}
+	
+	protected void gatherRemoteSnapshot(@NotNull MinecraftServer server)
+	{
+		this.remoteViewArea.clear();
+		var rem = currentlyLinkedRemote;
+		if(rem == null) return;
+		var level = server.getLevel(rem.dimension());
+		if(level == null) return;
+		if(!(level.getBlockEntity(rem.pos()) instanceof ISealEntity seal))
+		{
+			PortalSealData.get(server).invalidatePosition(rem.globalPos());
+			refreshAvailablePositions(server);
+			cyclePortal(server);
+			return;
+		}
+		var sr = seal.getRuntime();
+		SealEffectPortal remotePortal = sr != null ? sr.getInstance(SealEffectsTA.PORTAL, SealEffectPortal.class) : null;
+		if(remotePortal == null)
+		{
+			PortalSealData.get(server).invalidatePosition(rem.globalPos());
+			refreshAvailablePositions(server);
+			cyclePortal(server);
+			return;
+		}
+		remotePortal.defineWorkingArea();
+		remotePortal.captureMyArea(this.remoteViewArea, true);
+	}
+	
+	protected void captureMyArea(WorldSnapshot target, boolean fullCapture)
+	{
+		if(!fullCapture && target.isEmpty()) fullCapture = true;
+		if(fullCapture)
+		{
+			target.clear();
+			cursor.resetCursor();
+		}
+		var level = seal.getSealLevel();
+		do
+		{
+			var pos = cursor.next();
+			if(level.isEmptyBlock(pos) || seal.getSealPos().equals(pos)) continue;
+			target.capture(level, pos);
+		} while(cursor.index > 0);
+	}
+	
+	@Override
+	public void dispose()
+	{
+		super.dispose();
+		if(seal.getSealLevel() instanceof ServerLevel sl)
+			PortalSealData
+					.get(sl)
+					.invalidatePosition(seal.getGlobalPos());
+	}
+	
+	protected void defineWorkingArea()
+	{
+		int radius = config.viewDistance();
+		SealEffectInstance.fromSealAndRange(cursor, seal, radius, -radius, radius);
+	}
+	
+	public record SealEffectPortalConfigured(int channelIndex, int viewDistance)
+			implements ISealEffect<SealEffectPortal>
+	{
+		public static final MapCodec<SealEffectPortalConfigured> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
+				.group(
+						Codec.intRange(-1, 32).fieldOf("channel_index").forGetter(SealEffectPortalConfigured::channelIndex),
+						Codec.intRange(0, 48).fieldOf("view_distance").forGetter(SealEffectPortalConfigured::viewDistance)
+				).apply(inst, SealEffectPortalConfigured::new)
+		);
+		
+		@Override
+		public PortalSealEffectType type()
+		{
+			return SealEffectsTA.PORTAL;
+		}
+		
+		@Override
+		public SealEffectPortal createInstance(ISealEntity seal)
+		{
+			return new SealEffectPortal(seal, this);
+		}
+	}
+	
+	@Override
+	public CompoundTag writeSyncData(HolderLookup.Provider provider)
+	{
+		var tag = new CompoundTag();
+		tag.put("View", remoteViewArea.serializeNBT(provider));
+		NBTSerializationHelper.serializeField(provider, OrientedGlobalPos.class, currentlyLinkedRemote, tag, "Remote");
+		tag.putInt("TargetHoleSize", targetHoleSize);
+		return tag;
+	}
+	
+	@Override
+	public void readSyncData(HolderLookup.Provider provider, CompoundTag nbt)
+	{
+		remoteViewArea.deserializeNBT(provider, nbt.getCompound("View"));
+		if(nbt.contains("Remote")) currentlyLinkedRemote = (OrientedGlobalPos) NBTSerializationHelper.deserializeField(provider, OrientedGlobalPos.class, nbt, "Remote");
+		else currentlyLinkedRemote = null;
+		targetHoleSize = nbt.getInt("TargetHoleSize");
+	}
+}

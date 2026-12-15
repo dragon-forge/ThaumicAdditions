@@ -18,5 +18,15 @@
     "sounds": [
       "thaumadds:rune_set"
     ]
+  },
+  "portal_open": {
+    "sounds": [
+      "thaumadds:portal_open"
+    ]
+  },
+  "portal_close": {
+    "sounds": [
+      "thaumadds:portal_close"
+    ]
   }
 }

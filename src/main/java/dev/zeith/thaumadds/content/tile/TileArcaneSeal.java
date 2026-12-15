@@ -11,6 +11,7 @@ import net.minecraft.core.component.*;
 import net.minecraft.nbt.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.FastColor;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jetbrains.annotations.*;
 import org.zeith.hammeranims.core.utils.InstanceHelpers;
-import org.zeith.hammerlib.net.properties.PropertyBool;
+import org.zeith.hammerlib.net.properties.*;
 import org.zeith.hammerlib.tiles.TileSyncableTickable;
 
 import java.util.*;
@@ -35,11 +36,13 @@ public class TileArcaneSeal
 	protected CompoundTag pendingRuntimeTag, pendingSyncTag;
 	
 	protected final PropertyBool isWorking = new PropertyBool();
+	protected final PropertyUUID owner = new PropertyUUID();
 	
 	public TileArcaneSeal(BlockEntityType<?> type, BlockPos pos, BlockState state)
 	{
 		super(type, pos, state);
 		dispatcher.registerProperty("working", isWorking);
+		dispatcher.registerProperty("owner", owner);
 	}
 	
 	@Override
@@ -66,6 +69,12 @@ public class TileArcaneSeal
 	public void serverTick()
 	{
 		update();
+		
+		if(owner.get() == null && level instanceof ServerLevel sl)
+		{
+			var rp = sl.getNearestPlayer(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), -1.0, Entity::isAlive);
+			if(rp != null) owner.set(rp.getGameProfile().getId());
+		}
 		
 		if(runtime != null && level instanceof ServerLevel sl) isWorking.setBool(runtime.updateServer(sl));
 		else isWorking.setBool(false);
@@ -192,6 +201,12 @@ public class TileArcaneSeal
 	}
 	
 	@Override
+	public @Nullable UUID getOwner()
+	{
+		return owner.get();
+	}
+	
+	@Override
 	public int maxSymbols()
 	{
 		return 3;
@@ -248,6 +263,7 @@ public class TileArcaneSeal
 		for(int i = 0; i < symbols.size(); i++) AspectUtil.writeAspect(nbt, "Sym_" + i, symbols.get(i));
 		if(dye.isPresent()) nbt.putInt("Dye", dye.getAsInt());
 		if(runtime != null) nbt.put("Runtime", runtime.serializeNBT(provider));
+		if(owner.get() != null) nbt.putUUID("Owner", owner.get());
 		return nbt;
 	}
 	
@@ -265,6 +281,11 @@ public class TileArcaneSeal
 			if(provider instanceof RegistryAccess regs) refreshRuntime(regs);
 			else if(level != null) refreshRuntime(level.registryAccess());
 		}
+		
+		if(nbt.hasUUID("Owner"))
+			this.owner.set(nbt.getUUID("Owner"));
+		else
+			this.owner.set(null);
 		
 		super.readNBT(nbt, provider);
 	}

@@ -17,4 +17,9 @@ public class InfoTA
 	{
 		return id("textures/" + path + ".png");
 	}
+	
+	public static boolean modSystemProperty(String prop)
+	{
+		return Boolean.getBoolean(MOD_ID + "." + prop);
+	}
 }

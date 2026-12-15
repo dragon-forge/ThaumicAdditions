@@ -1,13 +1,17 @@
 package dev.zeith.thaumadds.api.seal;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
 import net.minecraft.core.*;
+import net.minecraft.sounds.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.zeith.hammerlib.HammerLib;
+import org.zeith.hammerlib.util.mcf.LogicalSidePredictor;
 
-import java.util.Optional;
-import java.util.function.Consumer;
+import java.util.*;
+import java.util.function.*;
 
 public interface ISealEntity
 {
@@ -16,6 +20,9 @@ public interface ISealEntity
 	@Nullable
 	SealRuntime getRuntime();
 	
+	@Nullable
+	UUID getOwner();
+	
 	int maxSymbols();
 	
 	Level getSealLevel();
@@ -23,6 +30,16 @@ public interface ISealEntity
 	BlockPos getSealPos();
 	
 	Direction getSealDirection();
+	
+	default GlobalPos getGlobalPos()
+	{
+		return GlobalPos.of(getSealLevel().dimension(), getSealPos());
+	}
+	
+	default OrientedGlobalPos getOrientedGlobalPos()
+	{
+		return new OrientedGlobalPos(getSealDirection(), getGlobalPos());
+	}
 	
 	default boolean isReceivingRedstone()
 	{
@@ -40,6 +57,13 @@ public interface ISealEntity
 		if(r != null) handler.accept(r);
 	}
 	
+	default <T> T withRuntime(Function<SealRuntime, T> handler, T defaultValue)
+	{
+		var r = getRuntime();
+		if(r != null) return handler.apply(r);
+		return defaultValue;
+	}
+	
 	default Vec3i getSealNormal()
 	{
 		return getSealDirection().getNormal();
@@ -54,10 +78,27 @@ public interface ISealEntity
 	
 	default boolean isClientSide()
 	{
-		return getSealLevel().isClientSide();
+		var level = getSealLevel();
+		return level != null ? level.isClientSide() : LogicalSidePredictor.getCurrentLogicalSide().isClient();
 	}
 	
 	Optional<Holder<IAspect>> getSymbol(int index);
 	
 	Optional<Holder<IAspect>> setSymbol(int index, @Nullable Holder<IAspect> symbol);
+	
+	default void playSound(SoundEvent sound)
+	{
+		playSound(sound, 1.0F, 1.0F);
+	}
+	
+	default void playSound(SoundEvent sound, float volume, float pitch)
+	{
+		playSound(sound, SoundSource.BLOCKS, volume, pitch);
+	}
+	
+	default void playSound(SoundEvent sound, SoundSource source, float volume, float pitch)
+	{
+		var lv = getSealLevel();
+		lv.playSound(lv.isClientSide() ? HammerLib.PROXY.getClientPlayer() : null, getSealPos(), sound, source, volume, pitch);
+	}
 }

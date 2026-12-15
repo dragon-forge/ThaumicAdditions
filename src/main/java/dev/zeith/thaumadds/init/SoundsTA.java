@@ -23,4 +23,10 @@ public interface SoundsTA
 	
 	@RegistryName("rune_set")
 	SoundEvent RUNE_SET = SoundEvent.createVariableRangeEvent(InfoTA.id("rune_set"));
+	
+	@RegistryName("portal_open")
+	SoundEvent PORTAL_OPEN = SoundEvent.createVariableRangeEvent(InfoTA.id("portal_open"));
+	
+	@RegistryName("portal_close")
+	SoundEvent PORTAL_CLOSE = SoundEvent.createVariableRangeEvent(InfoTA.id("portal_close"));
 }

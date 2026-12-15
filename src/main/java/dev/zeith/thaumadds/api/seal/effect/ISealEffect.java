@@ -9,10 +9,10 @@ import net.minecraft.resources.ResourceLocation;
 
 import java.util.Map;
 
-public interface ISealEffect
+public interface ISealEffect<I extends SealEffectInstance<?>>
 {
-	Codec<ISealEffect> CODEC = Codec.lazyInitialized(() -> RegistriesTA.SEAL_EFFECT_TYPES.byNameCodec().dispatch("type", ISealEffect::type, ISealEffectType::codec));
-	Codec<Map<ISealEffectType, ISealEffect>> EFFECT_MAP_CODEC = Codec
+	Codec<ISealEffect<?>> CODEC = Codec.lazyInitialized(() -> RegistriesTA.SEAL_EFFECT_TYPES.byNameCodec().dispatch("type", ISealEffect::type, SealEffectType::codec));
+	Codec<Map<SealEffectType<?, ?>, ISealEffect<?>>> EFFECT_MAP_CODEC = Codec
 			.of(ISealEffect::encodeEffects, ISealEffect::decodeEffects)
 			.validate(effects ->
 			{
@@ -22,11 +22,11 @@ public interface ISealEffect
 				return DataResult.success(effects);
 			});
 	
-	ISealEffectType type();
+	SealEffectType<?, I> type();
 	
-	ISealEffectInstance createInstance(ISealEntity seal);
+	I createInstance(ISealEntity seal);
 	
-	static <T> DataResult<T> encodeEffects(Map<ISealEffectType, ISealEffect> value, DynamicOps<T> ops, T prefix)
+	static <T> DataResult<T> encodeEffects(Map<SealEffectType<?, ?>, ISealEffect<?>> value, DynamicOps<T> ops, T prefix)
 	{
 		var builder = ops.mapBuilder();
 		for(var entry : value.entrySet())
@@ -39,22 +39,22 @@ public interface ISealEffect
 	}
 	
 	@SuppressWarnings({"rawtypes", "unchecked"})
-	static <T> DataResult<T> encodeEffect(ISealEffectType type, ISealEffect effect, DynamicOps<T> ops)
+	static <T> DataResult<T> encodeEffect(SealEffectType type, ISealEffect effect, DynamicOps<T> ops)
 	{
 		return ((Codec) type.codec().codec()).encodeStart(ops, effect);
 	}
 	
-	static <T> DataResult<Pair<Map<ISealEffectType, ISealEffect>, T>> decodeEffects(DynamicOps<T> ops, T input)
+	static <T> DataResult<Pair<Map<SealEffectType<?, ?>, ISealEffect<?>>, T>> decodeEffects(DynamicOps<T> ops, T input)
 	{
 		return ops.getMap(input).flatMap(map ->
 		{
-			ImmutableMap.Builder<ISealEffectType, ISealEffect> effects = ImmutableMap.builder();
+			ImmutableMap.Builder<SealEffectType<?, ?>, ISealEffect<?>> effects = ImmutableMap.builder();
 			for(Pair<T, T> entry : map.entries().toList())
 			{
 				var key = ResourceLocation.CODEC.parse(ops, entry.getFirst());
 				if(key.error().isPresent()) return DataResult.error(() -> key.error().orElseThrow().message());
 				
-				ISealEffectType type = RegistriesTA.SEAL_EFFECT_TYPES.get(key.result().orElseThrow());
+				SealEffectType<?, ?> type = RegistriesTA.SEAL_EFFECT_TYPES.get(key.result().orElseThrow());
 				if(type == null) return DataResult.error(() -> "Unknown seal effect type: " + key.result().orElseThrow());
 				
 				var effect = type.codec().codec().parse(ops, entry.getSecond());

@@ -1,0 +1,106 @@
+package dev.zeith.thaumadds.api.seal.effect;
+
+import dev.zeith.thaumadds.api.seal.ISealEntity;
+import dev.zeith.thaumadds.util.world.PosCursor;
+import net.minecraft.core.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.BlockHitResult;
+import org.zeith.hammerlib.api.io.IAutoNBTSerializable;
+
+public abstract class SealEffectInstance<T extends ISealEffect<?>>
+		implements IAutoNBTSerializable
+{
+	protected final ISealEntity seal;
+	protected final T config;
+	
+	public SealEffectInstance(ISealEntity seal, T config)
+	{
+		this.seal = seal;
+		this.config = config;
+	}
+	
+	public final SealEffectType<?, ?> type()
+	{
+		return config.type();
+	}
+	
+	public final ISealEntity getSeal()
+	{
+		return this.seal;
+	}
+	
+	public void updateClient() {}
+	
+	public void updateServer(ServerLevel level) {}
+	
+	public void dispose() {}
+	
+	public ItemInteractionResult useItemOn(ItemStack pStack, Player pPlayer, InteractionHand pHand, BlockHitResult pHitResult)
+	{
+		return onSealActivated(pPlayer, pHitResult, pHand, pStack) ? ItemInteractionResult.sidedSuccess(pPlayer.level().isClientSide()) : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+	}
+	
+	public InteractionResult useWithoutItem(Player pPlayer, BlockHitResult pHitResult)
+	{
+		return onSealActivated(pPlayer, pHitResult, InteractionHand.MAIN_HAND, ItemStack.EMPTY) ? InteractionResult.sidedSuccess(pPlayer.level().isClientSide()) : InteractionResult.PASS;
+	}
+	
+	protected boolean onSealActivated(Player pPlayer, BlockHitResult pHitResult, InteractionHand hand, ItemStack maybeItem)
+	{
+		return false;
+	}
+	
+	public void entityInside(Entity entity) {}
+	
+	public void onUnload() {}
+	
+	public boolean isDoingWork()
+	{
+		return false;
+	}
+	
+	public CompoundTag writeSyncData(HolderLookup.Provider provider)
+	{
+		return serializeNBT(provider);
+	}
+	
+	public void readSyncData(HolderLookup.Provider provider, CompoundTag nbt)
+	{
+		deserializeNBT(provider, nbt);
+	}
+	
+	public static void fromSealAndRange(PosCursor cursor, ISealEntity seal, int radius, int minYOffset, int maxYOffset)
+	{
+		Direction dir = seal.getSealDirection();
+		BlockPos pos = seal.getSealPos();
+		
+		if(dir.getAxis().isVertical())
+		{
+			BlockPos min = pos.offset(-radius, 0, -radius);
+			BlockPos max = pos.offset(radius, radius * dir.getStepY(), radius);
+			cursor.setRange(min, max);
+			return;
+		}
+		
+		BlockPos center = pos.relative(dir, radius);
+		
+		BlockPos min = center.offset(
+				-radius,
+				minYOffset,
+				-radius
+		);
+		
+		BlockPos max = center.offset(
+				radius,
+				maxYOffset,
+				radius
+		);
+		
+		cursor.setRange(min, max);
+	}
+}

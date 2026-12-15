@@ -1,0 +1,13 @@
+{
+  "symbols": [
+    "thaumaturge:praecantatio",
+    "thaumaturge:aer",
+    "?"
+  ],
+  "effects": {
+    "thaumadds:portal": {
+      "channel_index": 2,
+      "view_distance": 8
+    }
+  }
+}

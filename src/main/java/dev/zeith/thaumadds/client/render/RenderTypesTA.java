@@ -58,6 +58,20 @@ public final class RenderTypesTA
 		return RenderType.create("thaumadds_entity_translucent_additive", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, true, true, state);
 	});
 	
+	private static final BiFunction<ResourceLocation, Boolean, RenderType> ENTITY_TRANSLUCENT_BLUR = Util.memoize((texture, outline) ->
+	{
+		RenderType.CompositeState state = RenderType.CompositeState
+				.builder()
+				.setShaderState(RenderType.RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
+				.setTextureState(new RenderStateShard.TextureStateShard(texture, true, false))
+				.setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
+				.setCullState(RenderStateShard.NO_CULL)
+				.setWriteMaskState(RenderStateShard.COLOR_WRITE)
+				.setOverlayState(RenderStateShard.OVERLAY)
+				.createCompositeState(outline);
+		return RenderType.create("thaumadds_entity_translucent_additive", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, true, true, state);
+	});
+	
 	private RenderTypesTA() {}
 	
 	public static RenderType entityTranslucentAdditiveBlur(ResourceLocation pLocation, boolean pOutline)
@@ -68,6 +82,16 @@ public final class RenderTypesTA
 	public static RenderType entityTranslucentAdditiveBlur(ResourceLocation pLocation)
 	{
 		return entityTranslucentAdditiveBlur(pLocation, true);
+	}
+	
+	public static RenderType entityTranslucentBlur(ResourceLocation pLocation, boolean pOutline)
+	{
+		return ENTITY_TRANSLUCENT_BLUR.apply(pLocation, pOutline);
+	}
+	
+	public static RenderType entityTranslucentBlur(ResourceLocation pLocation)
+	{
+		return entityTranslucentBlur(pLocation, true);
 	}
 	
 	public static RenderType entityTranslucentAdditive(ResourceLocation pLocation, boolean pOutline)
