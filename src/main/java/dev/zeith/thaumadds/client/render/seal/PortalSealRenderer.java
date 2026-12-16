@@ -117,9 +117,9 @@ public class PortalSealRenderer
 				
 				if(alpha > 0)
 				{
-					renderWorldToImage(seal.getOrientedGlobalPos(), effect.currentlyLinkedRemote);
+					renderWorldToImage(seal.getOrientedGlobalPos(), effect.currentlyLinkedRemote, radius * scale);
 					
-					viewSpin = 100F * (portalPlaneRotation(seal.getSealDirection()) + Mth.DEG_TO_RAD * 180);
+					viewSpin = 100F * (portalPlaneRotation(seal.getSealDirection()) + Mth.DEG_TO_RAD * 0);
 					output = buffers.getBuffer(RenderType.entityTranslucent(PORTAL_WORLD_VIEW_TEXTURE));
 					TESRArcaneSeal.renderSealPlaneMirrored(
 							viewSpin, pose, output, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
@@ -145,7 +145,7 @@ public class PortalSealRenderer
 		}
 	}
 	
-	protected void renderWorldToImage(OrientedGlobalPos localSealPos, OrientedGlobalPos remoteSealPos)
+	protected void renderWorldToImage(OrientedGlobalPos localSealPos, OrientedGlobalPos remoteSealPos, float radius)
 	{
 		Minecraft mc = Minecraft.getInstance();
 		Camera camera = mc.gameRenderer.getMainCamera();
@@ -174,28 +174,43 @@ public class PortalSealRenderer
 		Matrix4f M_src = portalMatrix(localSealPos);
 		Matrix4f M_dest = portalMatrix(remoteSealPos);
 		
-		Matrix4f flip = new Matrix4f()
-				.rotationZ((float) Math.PI);
+		Matrix4f flip = new Matrix4f().rotationZ((float) Math.PI);
+		
 		Matrix4f portalTransform = new Matrix4f(M_dest)
 				.mul(flip)
 				.mul(new Matrix4f(M_src).invert());
+		
 		Matrix4f cameraWorld = new Matrix4f()
 				.translationRotate(
 						camera.getPosition().toVector3f(),
 						camera.rotation()
 				);
+		
 		Matrix4f remoteCameraWorld = new Matrix4f(portalTransform)
 				.mul(cameraWorld);
-		var v2 = remoteCameraWorld.transformPosition(new Vector3f());
-		Matrix4f mvMatrix = remoteCameraWorld.invert();
 		
+		Vector3f remoteCameraPosition =
+				remoteCameraWorld.getTranslation(new Vector3f());
 		
-		var v1 = M_dest.transformPosition(new Vector3f());
-		
-		float fov = 70F;
-		float aspect = (float) target.width / target.height;
-		float near = v1.distance(v2);
+		float near = 0.01F;
 		float far = 256F;
+		
+		Matrix4f mvMatrix = createPortalView(
+				M_dest,
+				remoteCameraPosition
+		);
+		
+		Matrix4f projection = createPortalProjection(
+				M_dest,
+				mvMatrix,
+				radius * 2F,
+				radius * 2F,
+				near,
+				far
+		);
+		
+		if(projection == null)
+			return;
 		
 		var mainTarget = mc.getMainRenderTarget();
 		try
@@ -213,25 +228,14 @@ public class PortalSealRenderer
 				GEOMETRIES.add(g);
 			}
 			
-			Matrix4f projection = new Matrix4f()
-					.perspective(Mth.DEG_TO_RAD * fov, aspect, near, far);
-
-//			Matrix4f projection = createPortalProjection(
-//					M_dest,
-//					mvMatrix,
-//					target.width,
-//					target.height,
-//					near,
-//					far
-//			);
-			
 			float[] fog = RenderSystem.getShaderFogColor();
 			float pRed = fog[0];
 			float pGreen = fog[1];
 			float pBlue = fog[2];
 			float pAlpha = fog[3];
 			RenderSystem.setShaderFogColor(1.0F, 1.0F, 1.0F, 0.0F);
-			g.render(mvMatrix, projection);
+			if(projection != null)
+				g.render(mvMatrix, projection);
 			RenderSystem.setShaderFogColor(pRed, pGreen, pBlue, pAlpha);
 		} catch(Exception e)
 		{
@@ -242,15 +246,18 @@ public class PortalSealRenderer
 		}
 	}
 	
+	public static Matrix4f createPortalView(Matrix4f destinationPortal, Vector3f cameraPosition)
+	{
+		Vector3f forward = destinationPortal.transformDirection(new Vector3f(0, 1, 0)).normalize();
+		Vector3f up = destinationPortal.transformDirection(new Vector3f(0, 0, 1)).normalize();
+		return new Matrix4f().lookAt(
+				cameraPosition,
+				new Vector3f(cameraPosition).add(forward),
+				up
+		);
+	}
 	
-	public static Matrix4f createPortalProjection(
-			Matrix4f destinationPortal,
-			Matrix4f remoteView,
-			float portalWidth,
-			float portalHeight,
-			float near,
-			float far
-	)
+	public static Matrix4f createPortalProjection(Matrix4f destinationPortal, Matrix4f portalView, float portalWidth, float portalHeight, float near, float far)
 	{
 		float halfW = portalWidth * 0.5F;
 		float halfH = portalHeight * 0.5F;
@@ -271,10 +278,10 @@ public class PortalSealRenderer
 				);
 				
 				destinationPortal.transformPosition(corner);
-				remoteView.transformPosition(corner);
+				portalView.transformPosition(corner);
 				
-				if(corner.z >= 0)
-					throw new IllegalStateException("Portal corner is behind the remote camera: " + corner);
+				if(corner.z >= -near)
+					return null;
 				
 				float px = -near * corner.x / corner.z;
 				float py = -near * corner.y / corner.z;
@@ -285,6 +292,9 @@ public class PortalSealRenderer
 				top = Math.max(top, py);
 			}
 		}
+		
+		if(right - left < 1.0E-6F || top - bottom < 1.0E-6F)
+			return null;
 		
 		return new Matrix4f().frustum(
 				left, right,
@@ -300,9 +310,9 @@ public class PortalSealRenderer
 		
 		return new Matrix4f()
 				.translate(
-						p.getX() + 0.5F + dir.getStepX() * 0.5F,
-						p.getY() + 0.5F + dir.getStepY() * 0.5F,
-						p.getZ() + 0.5F + dir.getStepZ() * 0.5F
+						p.getX() + 0.5F - dir.getStepX() * 0.5F,
+						p.getY() + 0.5F - dir.getStepY() * 0.5F,
+						p.getZ() + 0.5F - dir.getStepZ() * 0.5F
 				)
 				.rotate(dir.getRotation());
 	}
