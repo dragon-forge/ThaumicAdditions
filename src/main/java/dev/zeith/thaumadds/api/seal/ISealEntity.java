@@ -5,6 +5,7 @@ import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
 import net.minecraft.core.*;
 import net.minecraft.sounds.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.zeith.hammerlib.HammerLib;
@@ -100,5 +101,10 @@ public interface ISealEntity
 	{
 		var lv = getSealLevel();
 		lv.playSound(lv.isClientSide() ? HammerLib.PROXY.getClientPlayer() : null, getSealPos(), sound, source, volume, pitch);
+	}
+	
+	default LevelChunk getSealChunk()
+	{
+		return getSealLevel().getChunkAt(getSealPos());
 	}
 }

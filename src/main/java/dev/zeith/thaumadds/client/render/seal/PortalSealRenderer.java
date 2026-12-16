@@ -1,29 +1,41 @@
 package dev.zeith.thaumadds.client.render.seal;
 
 import com.google.common.base.Suppliers;
+import com.leclowndu93150.thaumaturge.client.render.blockentity.EldritchPortalSurface;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import dev.zeith.thaumadds.InfoTA;
+import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.client.IClientSealRenderer;
 import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
 import dev.zeith.thaumadds.client.render.RenderTypesTA;
 import dev.zeith.thaumadds.client.render.tile.TESRArcaneSeal;
+import dev.zeith.thaumadds.content.data.world.PortalSealData;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectPortal;
+import lombok.extern.slf4j.Slf4j;
 import net.minecraft.client.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.texture.*;
+import net.minecraft.core.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.Mth;
+import net.minecraft.util.*;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.joml.*;
-import org.zeith.hammerlib.client.render.VirtualWorldRenderer;
+import org.zeith.hammerlib.client.render.world.*;
 import org.zeith.hammerlib.util.world.VirtualWorld;
 
 import java.lang.Math;
+import java.util.*;
 import java.util.function.Supplier;
 
+@Slf4j
+@EventBusSubscriber(Dist.CLIENT)
 public class PortalSealRenderer
 		implements IClientSealRenderer<SealEffectPortal>
 {
@@ -31,53 +43,91 @@ public class PortalSealRenderer
 	public static final ResourceLocation PORTAL_SEETHROUGH = InfoTA.tx("misc/portal_seethrough");
 	public static final ResourceLocation PORTAL_WORLD_VIEW_TEXTURE = InfoTA.tx("dynamic/world_view");
 	
+	private static final List<VirtualWorldGeometry> GEOMETRIES = new LinkedList<>();
+	
 	protected VirtualWorld currentWorld;
-	protected final Supplier<TextureTarget> portalViewTarget = Suppliers.memoize(() ->
+	public static final Supplier<TextureTarget> PORTAL_VIEW_TARGET = Suppliers.memoize(() ->
 	{
 		var tx = new TextureTarget(1024, 1024, true, Minecraft.ON_OSX);
 		tx.enableStencil();
 		return tx;
 	});
 	protected boolean worldTextureRegistered;
-	protected final VirtualWorldRenderer renderer = new VirtualWorldRenderer()
+	
+	@SubscribeEvent
+	public static void onClientTick(ClientTickEvent.Post event)
 	{
-		@Override
-		public VirtualWorld getWorld()
+		if(Minecraft.getInstance().level == null)
 		{
-			return currentWorld;
+			GEOMETRIES.forEach(VirtualWorldGeometry::dispose);
+			GEOMETRIES.clear();
+			return;
 		}
-	};
+		
+		var it = GEOMETRIES.iterator();
+		while(it.hasNext())
+		{
+			var geom = it.next();
+			if(geom.sinceLastUse().toSeconds() > 30)
+			{
+				geom.dispose();
+				it.remove();
+				if(PortalSealData.LOGGING)
+					log.info("Disposed portal view that wasn't in use for over 30 seconds.");
+			}
+		}
+	}
 	
 	@Override
 	public void render(SealEffectPortal effect, MultiBufferSource buffers, PoseStack pose, int packedLighting, int packedOverlay, float partialTicks)
 	{
-		float spin = effect.getSeal().tickCount() + partialTicks;
+		ISealEntity seal = effect.getSeal();
+		float spin = seal.tickCount() + partialTicks;
 		float radius = effect.getHoleSize(partialTicks) * 0.25F;
 		if(radius <= 0.01F) return;
 		
 		view:
 		{
 			VertexConsumer output;
-			float scale = 1.5F;
-			float viewSpin = spin;
-			
-			if(effect.currentlyLinkedRemote == null)
-			{
-				output = buffers.getBuffer(RenderTypesTA.entityTranslucentBlur(PORTAL_OPAQUE));
-			} else
-			{
-				currentWorld = effect.remoteViewArea;
-				renderWorldToImage(effect.getSeal().getOrientedGlobalPos(), effect.currentlyLinkedRemote);
-				scale = 0.75F;
-				viewSpin = 100F * (portalPlaneRotation(effect.getSeal().getSealDirection()) + (float) Math.PI);
-				output = buffers.getBuffer(RenderType.entitySolid(PORTAL_WORLD_VIEW_TEXTURE));
-			}
-			
+			float scale = 0.75F;
+			float viewSpin = 0;
+
+//			output = buffers.getBuffer(RenderTypesTA.entityTranslucentBlur(PORTAL_OPAQUE));
+			output = buffers.getBuffer(EldritchPortalSurface.SURFACE);
 			TESRArcaneSeal.renderSealPlaneMirrored(
 					viewSpin, pose, output, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
-					radius * scale, 0xFFFFFFFF, -0.46F,
+					radius * scale, 0xFFFFFFFF, -0.45F,
 					16
 			);
+			
+			if(effect.currentlyLinkedRemote != null)
+			{
+				currentWorld = effect.remoteViewArea;
+				
+				var sd = seal.getSealDirection().getOpposite();
+				var distToCam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceTo(
+						Vec3.atLowerCornerWithOffset(
+								seal.getSealPos(),
+								0.5 + 0.5 * sd.getStepX(),
+								0.5 + 0.5 * sd.getStepY(),
+								0.5 + 0.5 * sd.getStepZ()
+						)
+				);
+				int alpha = Math.clamp((int) ((1 - (distToCam - 1.5) * 0.125) * 255.0), 0, 255);
+				
+				if(alpha > 0)
+				{
+					renderWorldToImage(seal.getOrientedGlobalPos(), effect.currentlyLinkedRemote);
+					
+					viewSpin = 100F * (portalPlaneRotation(seal.getSealDirection()) + Mth.DEG_TO_RAD * 180);
+					output = buffers.getBuffer(RenderType.entityTranslucent(PORTAL_WORLD_VIEW_TEXTURE));
+					TESRArcaneSeal.renderSealPlaneMirrored(
+							viewSpin, pose, output, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
+							radius * scale, FastColor.ARGB32.color(alpha, 0xFFFFFF), -0.445F,
+							16
+					);
+				}
+			}
 		}
 		
 		for(int i = 0; i < 5; i++)
@@ -97,12 +147,11 @@ public class PortalSealRenderer
 	
 	protected void renderWorldToImage(OrientedGlobalPos localSealPos, OrientedGlobalPos remoteSealPos)
 	{
-		var mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getInstance();
 		Camera camera = mc.gameRenderer.getMainCamera();
-		TextureTarget target = portalViewTarget.get();
 		
+		TextureTarget target = PORTAL_VIEW_TARGET.get();
 		target.setClearColor(0.0F, 0.0F, 0.0F, 0.0F);
-		
 		if(!worldTextureRegistered)
 		{
 			mc.getTextureManager().register(PORTAL_WORLD_VIEW_TEXTURE, new AbstractTexture()
@@ -122,94 +171,143 @@ public class PortalSealRenderer
 			worldTextureRegistered = true;
 		}
 		
-		Vec3 sourceNormal = direction(localSealPos.dir());
-		Vec3 destinationNormal = direction(remoteSealPos.dir()).scale(-1);
-		Vec3 sourceUp = portalUp(sourceNormal);
-		Vec3 destinationUp = portalUp(destinationNormal);
-		Vec3 sourceRight = sourceUp.cross(sourceNormal).normalize();
-		Vec3 destinationRight = destinationUp.cross(destinationNormal).normalize();
+		Matrix4f M_src = portalMatrix(localSealPos);
+		Matrix4f M_dest = portalMatrix(remoteSealPos);
 		
-		Vec3 sourceCenter = center(localSealPos).add(sourceNormal.scale(0.5));
-		Vec3 destinationCenter = center(remoteSealPos).add(direction(remoteSealPos.dir()).scale(0.5));
-		Vec3 sourceCamera = camera.getPosition();
-		Vec3 relativeCamera = sourceCamera.subtract(sourceCenter);
-		Vec3 remoteCamera = destinationCenter
-				.add(destinationRight.scale(relativeCamera.dot(sourceRight)))
-				.add(destinationUp.scale(relativeCamera.dot(sourceUp)))
-				// Keep the virtual camera on the outward side of the destination
-				// seal. The view direction uses the portal's 180-degree crossing
-				// rotation, but the camera position must not start inside the seal block.
-				.add(destinationNormal.scale(relativeCamera.dot(sourceNormal)));
+		Matrix4f flip = new Matrix4f()
+				.rotationZ((float) Math.PI);
+		Matrix4f portalTransform = new Matrix4f(M_dest)
+				.mul(flip)
+				.mul(new Matrix4f(M_src).invert());
+		Matrix4f cameraWorld = new Matrix4f()
+				.translationRotate(
+						camera.getPosition().toVector3f(),
+						camera.rotation()
+				);
+		Matrix4f remoteCameraWorld = new Matrix4f(portalTransform)
+				.mul(cameraWorld);
+		var v2 = remoteCameraWorld.transformPosition(new Vector3f());
+		Matrix4f mvMatrix = remoteCameraWorld.invert();
 		
-		// Use the same angle transform as teleportation, then construct the
-		// camera-to-world quaternion with Minecraft's Camera.setRotation convention.
-		float[] remoteAngles = SealEffectPortal.transformViewAngles(
-				localSealPos.dir(), remoteSealPos.dir(), camera.getXRot(), camera.getYRot()
-		);
-		Quaternionf remoteRotation = new Quaternionf().rotationYXZ(
-				(float) java.lang.Math.PI - remoteAngles[1] * ((float) java.lang.Math.PI / 180F),
-				-remoteAngles[0] * ((float) java.lang.Math.PI / 180F),
-				0F
-		);
 		
-		Matrix4f oldProjection = new Matrix4f(RenderSystem.getProjectionMatrix());
-		Matrix4f projection = mc.gameRenderer.getProjectionMatrix(50F);
+		var v1 = M_dest.transformPosition(new Vector3f());
+		
+		float fov = 70F;
+		float aspect = (float) target.width / target.height;
+		float near = v1.distance(v2);
+		float far = 256F;
 		
 		var mainTarget = mc.getMainRenderTarget();
-		var modelView = RenderSystem.getModelViewStack();
-		boolean modelViewPushed = false;
 		try
 		{
-			target.bindWrite(true);
 			target.clear(Minecraft.ON_OSX);
 			target.bindWrite(true);
 			
-			RenderSystem.setProjectionMatrix(projection, VertexSorting.DISTANCE_TO_ORIGIN);
-			
-			modelView.pushMatrix();
-			modelViewPushed = true;
-			modelView.identity();
-			modelView.rotate(remoteRotation.conjugate());
-			RenderSystem.applyModelViewMatrix();
-			
-			PoseStack pose = new PoseStack();
-			pose.translate(-remoteCamera.x, -remoteCamera.y, -remoteCamera.z);
-			MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-			renderer.collectRenderBuckets();
-			renderer.render(buffers, pose);
-			buffers.endLastBatch();
-		} finally
-		{
-			if(modelViewPushed)
+			VirtualWorldGeometry g;
+			if(currentWorld.renderState instanceof VirtualWorldGeometry geom && !geom.isDisposed())
+				g = geom;
+			else
 			{
-				modelView.popMatrix();
-				RenderSystem.applyModelViewMatrix();
+				var remPos = remoteSealPos.pos();
+				g = VirtualWorldRenderer.compile(currentWorld, VertexSorting.byDistance(remPos.getX() + 0.5F, remPos.getY() + 0.5F, remPos.getZ() + 0.5F));
+				GEOMETRIES.add(g);
 			}
 			
-			RenderSystem.setProjectionMatrix(oldProjection, VertexSorting.DISTANCE_TO_ORIGIN);
+			Matrix4f projection = new Matrix4f()
+					.perspective(Mth.DEG_TO_RAD * fov, aspect, near, far);
+
+//			Matrix4f projection = createPortalProjection(
+//					M_dest,
+//					mvMatrix,
+//					target.width,
+//					target.height,
+//					near,
+//					far
+//			);
 			
+			float[] fog = RenderSystem.getShaderFogColor();
+			float pRed = fog[0];
+			float pGreen = fog[1];
+			float pBlue = fog[2];
+			float pAlpha = fog[3];
+			RenderSystem.setShaderFogColor(1.0F, 1.0F, 1.0F, 0.0F);
+			g.render(mvMatrix, projection);
+			RenderSystem.setShaderFogColor(pRed, pGreen, pBlue, pAlpha);
+		} catch(Exception e)
+		{
+			log.error("Failed to render camera:", e);
+		} finally
+		{
 			mainTarget.bindWrite(true);
 		}
 	}
 	
-	private static Vec3 direction(net.minecraft.core.Direction direction)
+	
+	public static Matrix4f createPortalProjection(
+			Matrix4f destinationPortal,
+			Matrix4f remoteView,
+			float portalWidth,
+			float portalHeight,
+			float near,
+			float far
+	)
 	{
-		return new Vec3(direction.getStepX(), direction.getStepY(), direction.getStepZ());
+		float halfW = portalWidth * 0.5F;
+		float halfH = portalHeight * 0.5F;
+		
+		float left = Float.POSITIVE_INFINITY;
+		float right = Float.NEGATIVE_INFINITY;
+		float bottom = Float.POSITIVE_INFINITY;
+		float top = Float.NEGATIVE_INFINITY;
+		
+		for(int x = -1; x <= 1; x += 2)
+		{
+			for(int z = -1; z <= 1; z += 2)
+			{
+				Vector3f corner = new Vector3f(
+						x * halfW,
+						0,
+						z * halfH
+				);
+				
+				destinationPortal.transformPosition(corner);
+				remoteView.transformPosition(corner);
+				
+				if(corner.z >= 0)
+					throw new IllegalStateException("Portal corner is behind the remote camera: " + corner);
+				
+				float px = -near * corner.x / corner.z;
+				float py = -near * corner.y / corner.z;
+				
+				left = Math.min(left, px);
+				right = Math.max(right, px);
+				bottom = Math.min(bottom, py);
+				top = Math.max(top, py);
+			}
+		}
+		
+		return new Matrix4f().frustum(
+				left, right,
+				bottom, top,
+				near, far
+		);
 	}
 	
-	private static Vec3 center(OrientedGlobalPos pos)
+	private static Matrix4f portalMatrix(OrientedGlobalPos pos)
 	{
-		return Vec3.atCenterOf(pos.pos());
+		BlockPos p = pos.pos();
+		Direction dir = pos.dir();
+		
+		return new Matrix4f()
+				.translate(
+						p.getX() + 0.5F + dir.getStepX() * 0.5F,
+						p.getY() + 0.5F + dir.getStepY() * 0.5F,
+						p.getZ() + 0.5F + dir.getStepZ() * 0.5F
+				)
+				.rotate(dir.getRotation());
 	}
 	
-	private static Vec3 portalUp(Vec3 normal)
-	{
-		Vec3 up = new Vec3(0, 1, 0).subtract(normal.scale(normal.y));
-		if(up.lengthSqr() < 1.0E-6) up = new Vec3(0, 0, 1);
-		return up.normalize();
-	}
-	
-	private static float portalPlaneRotation(net.minecraft.core.Direction direction)
+	private static float portalPlaneRotation(Direction direction)
 	{
 		return switch(direction)
 		{

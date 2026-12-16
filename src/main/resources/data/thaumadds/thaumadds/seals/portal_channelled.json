@@ -7,7 +7,7 @@
   "effects": {
     "thaumadds:portal": {
       "channel_index": 2,
-      "view_distance": 8
+      "view_distance": 12
     }
   }
 }

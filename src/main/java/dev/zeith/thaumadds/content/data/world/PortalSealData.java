@@ -23,7 +23,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class PortalSealData
 		extends SavedData
 {
-	private static final boolean LOGGING = InfoTA.modSystemProperty("logging.seals.portal");
+	public static final boolean LOGGING = InfoTA.modSystemProperty("logging.seals.portal");
 	private static final ResourceLocation DEFAULT_KEY = InfoTA.id("__unbound");
 	private static final String DATA_NAME = InfoTA.MOD_ID + "_portal_seals";
 	private static final SavedData.Factory<PortalSealData> FACTORY = new SavedData.Factory<>(PortalSealData::new, PortalSealData::new, DataFixTypes.LEVEL);

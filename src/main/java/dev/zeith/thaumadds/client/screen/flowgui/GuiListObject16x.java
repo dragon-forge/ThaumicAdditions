@@ -106,6 +106,9 @@ public abstract class GuiListObject16x<E extends GuiListObject16x<E, T>, T>
 		final int inset = padding / 2;
 		final int gap = 16 + padding;
 		
+		if(skipRows > 0 && !entries.isEmpty() && skipRows * cols >= entries.size())
+			--skipRows;
+		
 		for(int i = skipRows * cols, counter = 0, len = entries.size(); i < len; i++, counter++)
 		{
 			var entry = entries.get(i);

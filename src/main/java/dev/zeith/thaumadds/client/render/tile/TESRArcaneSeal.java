@@ -89,6 +89,45 @@ public class TESRArcaneSeal
 		pose.popPose();
 	}
 	
+	public static void renderSealPlane(float spin, PoseStack pose, VertexConsumer buf, int lighting, int overlay, float radius, int color, float y, int points)
+	{
+		if(points < 3)
+			throw new IllegalArgumentException("A circle requires at least 3 points!");
+		
+		pose.pushPose();
+		pose.translate(0.5F, 0.501F, 0.5F);
+		pose.mulPose(Axis.YP.rotation(spin * 0.01F));
+		
+		PoseStack.Pose last = pose.last();
+		
+		float half = radius * 0.5F;
+		
+		for(int i = 0; i < points; i++)
+		{
+			float a0 = (float) (Math.PI * 2.0 * i / points);
+			float a1 = (float) (Math.PI * 2.0 * (i + 1) / points);
+			
+			float x0 = (float) Math.cos(a0) * half;
+			float z0 = (float) Math.sin(a0) * half;
+			
+			float x1 = (float) Math.cos(a1) * half;
+			float z1 = (float) Math.sin(a1) * half;
+			
+			float u0 = x0 / radius + 0.5F;
+			float u1 = x1 / radius + 0.5F;
+			
+			float v0 = z0 / radius + 0.5F;
+			float v1 = z1 / radius + 0.5F;
+			
+			vertex(buf, last, 0.0F, y, 0.0F, 0.5F, 0.5F, lighting, overlay, color);
+			vertex(buf, last, x1, y, z1, u1, v1, lighting, overlay, color);
+			vertex(buf, last, x0, y, z0, u0, v0, lighting, overlay, color);
+			vertex(buf, last, x0, y, z0, u0, v0, lighting, overlay, color);
+		}
+		
+		pose.popPose();
+	}
+	
 	public static void renderSealPlaneMirrored(float spin, PoseStack pose, VertexConsumer buf, int lighting, int overlay, float radius, int color, float y, int points)
 	{
 		if(points < 3)

@@ -9,6 +9,7 @@ import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
 import dev.zeith.thaumadds.content.data.world.PortalSealData;
 import dev.zeith.thaumadds.content.seal.PortalSealEffectType;
 import dev.zeith.thaumadds.init.*;
+import dev.zeith.thaumadds.net.S2CPacketSyncPortalTerrain;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
 import net.minecraft.core.Direction.Axis;
@@ -21,9 +22,11 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.NotNull;
 import org.zeith.hammerlib.api.io.*;
+import org.zeith.hammerlib.net.Network;
 import org.zeith.hammerlib.util.world.WorldSnapshot;
 
 import java.util.*;
@@ -149,8 +152,13 @@ public class SealEffectPortal
 			targetHoleSize = shouldBeOpen() ? 5 : 0;
 			if(pths != targetHoleSize)
 			{
-				gatherRemoteSnapshot(level.getServer());
 				seal.sealChanged(true);
+				if(targetHoleSize > 0)
+				{
+					gatherRemoteSnapshot(level.getServer());
+					Network.sendToTracking(seal.getSealChunk(), new S2CPacketSyncPortalTerrain(seal.getSealPos(), remoteViewArea.serializeNBT(level.registryAccess())));
+					remoteViewArea.clear();
+				}
 			}
 		}
 		if(ticks % 20 != 0 && cursor.volume > 0) return;
@@ -204,12 +212,12 @@ public class SealEffectPortal
 	public boolean shouldBeOpen()
 	{
 		var face = seal.getSealDirection();
-		float spreadNegX = face.getAxis() != Axis.X ? 1 : face == Direction.WEST ? 0.5F : 0;
-		float spreadNegY = face.getAxis() != Axis.Y ? 1 : face == Direction.DOWN ? 0.5F : 0;
-		float spreadNegZ = face.getAxis() != Axis.Z ? 1 : face == Direction.NORTH ? 0.5F : 0;
-		float spreadPosX = face.getAxis() != Axis.X ? 1 : face == Direction.EAST ? 0.5F : 0;
-		float spreadPosY = face.getAxis() != Axis.Y ? 1 : face == Direction.UP ? 0.5F : 0;
-		float spreadPosZ = face.getAxis() != Axis.Z ? 1 : face == Direction.SOUTH ? 0.5F : 0;
+		float spreadNegX = face.getAxis() != Axis.X ? 1 : face == Direction.WEST ? 1F : 0;
+		float spreadNegY = face.getAxis() != Axis.Y ? 1 : face == Direction.DOWN ? 1F : 0;
+		float spreadNegZ = face.getAxis() != Axis.Z ? 1 : face == Direction.NORTH ? 1F : 0;
+		float spreadPosX = face.getAxis() != Axis.X ? 1 : face == Direction.EAST ? 1F : 0;
+		float spreadPosY = face.getAxis() != Axis.Y ? 1 : face == Direction.UP ? 1F : 0;
+		float spreadPosZ = face.getAxis() != Axis.Z ? 1 : face == Direction.SOUTH ? 1F : 0;
 		var pos = seal.getSealPos();
 		var viewArea = new AABB(pos.getX() - spreadNegX, pos.getY() - spreadNegY, pos.getZ() - spreadNegZ, pos.getX() + spreadPosX + 1, pos.getY() + spreadPosY + 1, pos.getZ() + spreadPosZ + 1);
 		return !seal.getSealLevel().getEntitiesOfClass(Entity.class, viewArea, e -> !e.getType().is(TagsTA.EntityTypes.PORTAL_SEAL_BLOCKLIST)).isEmpty();
@@ -291,9 +299,9 @@ public class SealEffectPortal
 		do
 		{
 			var pos = cursor.next();
-			if(level.isEmptyBlock(pos) || seal.getSealPos().equals(pos)) continue;
 			target.capture(level, pos);
 		} while(cursor.index > 0);
+		target.setBlock(seal.getSealPos(), Blocks.AIR.defaultBlockState());
 	}
 	
 	@Override
@@ -339,7 +347,6 @@ public class SealEffectPortal
 	public CompoundTag writeSyncData(HolderLookup.Provider provider)
 	{
 		var tag = new CompoundTag();
-		tag.put("View", remoteViewArea.serializeNBT(provider));
 		NBTSerializationHelper.serializeField(provider, OrientedGlobalPos.class, currentlyLinkedRemote, tag, "Remote");
 		tag.putInt("TargetHoleSize", targetHoleSize);
 		return tag;
@@ -348,7 +355,6 @@ public class SealEffectPortal
 	@Override
 	public void readSyncData(HolderLookup.Provider provider, CompoundTag nbt)
 	{
-		remoteViewArea.deserializeNBT(provider, nbt.getCompound("View"));
 		if(nbt.contains("Remote")) currentlyLinkedRemote = (OrientedGlobalPos) NBTSerializationHelper.deserializeField(provider, OrientedGlobalPos.class, nbt, "Remote");
 		else currentlyLinkedRemote = null;
 		targetHoleSize = nbt.getInt("TargetHoleSize");
