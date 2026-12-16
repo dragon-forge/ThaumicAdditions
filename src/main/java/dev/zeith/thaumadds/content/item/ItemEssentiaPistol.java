@@ -64,7 +64,7 @@ public final class ItemEssentiaPistol
 	public void appendHoverText(ItemStack pStack, TooltipContext pContext, List<Component> pTooltipComponents, TooltipFlag pTooltipFlag)
 	{
 		int i = pStack.getOrDefault(DataComponentsTA.VIS_PAYLOAD, 1);
-		pTooltipComponents.add(Component.translatable("tooltip." + InfoTA.MOD_ID + ".essentia_pistol.shoot", i).withStyle(ChatFormatting.GRAY));
+		pTooltipComponents.add(InfoTA.tooltip("essentia_pistol.shoot", i).withStyle(ChatFormatting.GRAY));
 		var jar = getJar(pStack);
 		if(!jar.isEmpty() && jar.getItem() instanceof JarItem)
 		{

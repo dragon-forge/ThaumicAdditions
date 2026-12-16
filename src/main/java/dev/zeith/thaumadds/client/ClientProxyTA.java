@@ -106,6 +106,7 @@ public class ClientProxyTA
 		SecondLayerAspectTint secondLayerAspect = new SecondLayerAspectTint();
 		e.register(secondLayerAspect, ItemsTA.VIS_SEEDS, ItemsTA.SEAL_SYMBOL);
 		e.register(new SecondLayerDyeTint(BlockArcaneSeal.DEFAULT_DYE_COLOR), BlocksTA.ARCANE_SEAL);
+		e.register(ItemsTA.ENTITY_CELL::getColor, ItemsTA.ENTITY_CELL);
 		
 		e.register(ItemVisSalt::getItemColor, ItemsTA.VIS_SALT);
 		e.register(BlockArcaneCake::getCakeColor, BlocksTA.ARCANE_CAKE);

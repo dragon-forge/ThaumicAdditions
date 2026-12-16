@@ -1,0 +1,392 @@
+{
+  "values": {
+    "minecraft:allay": {
+      "primary": "daff",
+      "secondary": "adff"
+    },
+    "minecraft:armadillo": {
+      "primary": "ad716d",
+      "secondary": "824848"
+    },
+    "minecraft:axolotl": {
+      "primary": "fbc1e3",
+      "secondary": "a62d74"
+    },
+    "minecraft:bat": {
+      "primary": "4c3e30",
+      "secondary": "f0f0f"
+    },
+    "minecraft:bee": {
+      "primary": "edc343",
+      "secondary": "43241b"
+    },
+    "minecraft:blaze": {
+      "primary": "f6b201",
+      "secondary": "fff87e"
+    },
+    "minecraft:bogged": {
+      "primary": "8a9c72",
+      "secondary": "314d1b"
+    },
+    "minecraft:breeze": {
+      "primary": "af94df",
+      "secondary": "9166df"
+    },
+    "minecraft:camel": {
+      "primary": "fcc369",
+      "secondary": "cb9337"
+    },
+    "minecraft:cat": {
+      "primary": "efc88e",
+      "secondary": "957256"
+    },
+    "minecraft:cave_spider": {
+      "primary": "c424e",
+      "secondary": "a80e0e"
+    },
+    "minecraft:chicken": {
+      "primary": "a1a1a1",
+      "secondary": "ff0000"
+    },
+    "minecraft:cod": {
+      "primary": "c1a76a",
+      "secondary": "e5c48b"
+    },
+    "minecraft:cow": {
+      "primary": "443626",
+      "secondary": "a1a1a1"
+    },
+    "minecraft:creeper": {
+      "primary": "da70b",
+      "secondary": "0"
+    },
+    "minecraft:dolphin": {
+      "primary": "223b4d",
+      "secondary": "f9f9f9"
+    },
+    "minecraft:donkey": {
+      "primary": "534539",
+      "secondary": "867566"
+    },
+    "minecraft:drowned": {
+      "primary": "8ff1d7",
+      "secondary": "799c65"
+    },
+    "minecraft:elder_guardian": {
+      "primary": "ceccba",
+      "secondary": "747693"
+    },
+    "minecraft:enderman": {
+      "primary": "161616",
+      "secondary": "0"
+    },
+    "minecraft:endermite": {
+      "primary": "161616",
+      "secondary": "6e6e6e"
+    },
+    "minecraft:evoker": {
+      "primary": "959b9b",
+      "secondary": "1e1c1a"
+    },
+    "minecraft:fox": {
+      "primary": "d5b69f",
+      "secondary": "cc6920"
+    },
+    "minecraft:frog": {
+      "primary": "d07444",
+      "secondary": "ffc77c"
+    },
+    "minecraft:ghast": {
+      "primary": "f9f9f9",
+      "secondary": "bcbcbc"
+    },
+    "minecraft:giant": {
+      "primary": "afaf",
+      "secondary": "799c65"
+    },
+    "minecraft:glow_squid": {
+      "primary": "95656",
+      "secondary": "85f1bc"
+    },
+    "minecraft:goat": {
+      "primary": "a5947c",
+      "secondary": "55493e"
+    },
+    "minecraft:guardian": {
+      "primary": "5a8272",
+      "secondary": "f17d30"
+    },
+    "minecraft:hoglin": {
+      "primary": "c66e55",
+      "secondary": "5f6464"
+    },
+    "minecraft:horse": {
+      "primary": "c09e7d",
+      "secondary": "eee500"
+    },
+    "minecraft:husk": {
+      "primary": "797061",
+      "secondary": "e6cc94"
+    },
+    "minecraft:iron_golem": {
+      "primary": "dbcdc2",
+      "secondary": "74a332"
+    },
+    "minecraft:llama": {
+      "primary": "c09e7d",
+      "secondary": "995f40"
+    },
+    "minecraft:magma_cube": {
+      "primary": "340000",
+      "secondary": "fcfc00"
+    },
+    "minecraft:mooshroom": {
+      "primary": "a00f10",
+      "secondary": "b7b7b7"
+    },
+    "minecraft:mule": {
+      "primary": "1b0200",
+      "secondary": "51331d"
+    },
+    "minecraft:ocelot": {
+      "primary": "efde7d",
+      "secondary": "564434"
+    },
+    "minecraft:panda": {
+      "primary": "e7e7e7",
+      "secondary": "1b1b22"
+    },
+    "minecraft:parrot": {
+      "primary": "da70b",
+      "secondary": "ff0000"
+    },
+    "minecraft:phantom": {
+      "primary": "43518a",
+      "secondary": "88ff00"
+    },
+    "minecraft:pig": {
+      "primary": "f0a5a2",
+      "secondary": "db635f"
+    },
+    "minecraft:piglin": {
+      "primary": "995f40",
+      "secondary": "f9f3a4"
+    },
+    "minecraft:piglin_brute": {
+      "primary": "592a10",
+      "secondary": "f9f3a4"
+    },
+    "minecraft:pillager": {
+      "primary": "532f36",
+      "secondary": "959b9b"
+    },
+    "minecraft:polar_bear": {
+      "primary": "eeeede",
+      "secondary": "d5d6cd"
+    },
+    "minecraft:pufferfish": {
+      "primary": "f6b201",
+      "secondary": "37c3f2"
+    },
+    "minecraft:rabbit": {
+      "primary": "995f40",
+      "secondary": "734831"
+    },
+    "minecraft:ravager": {
+      "primary": "757470",
+      "secondary": "5b5049"
+    },
+    "minecraft:salmon": {
+      "primary": "a00f10",
+      "secondary": "e8474"
+    },
+    "minecraft:sheep": {
+      "primary": "e7e7e7",
+      "secondary": "ffb5b5"
+    },
+    "minecraft:shulker": {
+      "primary": "946794",
+      "secondary": "4d3852"
+    },
+    "minecraft:silverfish": {
+      "primary": "6e6e6e",
+      "secondary": "303030"
+    },
+    "minecraft:skeleton": {
+      "primary": "c1c1c1",
+      "secondary": "494949"
+    },
+    "minecraft:skeleton_horse": {
+      "primary": "68684f",
+      "secondary": "e5e5d8"
+    },
+    "minecraft:slime": {
+      "primary": "51a03e",
+      "secondary": "7ebf6e"
+    },
+    "minecraft:sniffer": {
+      "primary": "871e09",
+      "secondary": "25ab70"
+    },
+    "minecraft:snow_golem": {
+      "primary": "d9f2f2",
+      "secondary": "81a4a4"
+    },
+    "minecraft:spider": {
+      "primary": "342d27",
+      "secondary": "a80e0e"
+    },
+    "minecraft:squid": {
+      "primary": "223b4d",
+      "secondary": "708899"
+    },
+    "minecraft:stray": {
+      "primary": "617677",
+      "secondary": "ddeaea"
+    },
+    "minecraft:strider": {
+      "primary": "9c3436",
+      "secondary": "4d494d"
+    },
+    "minecraft:tadpole": {
+      "primary": "6d533d",
+      "secondary": "160a00"
+    },
+    "minecraft:trader_llama": {
+      "primary": "eaa430",
+      "secondary": "456296"
+    },
+    "minecraft:tropical_fish": {
+      "primary": "ef6915",
+      "secondary": "fff9ef"
+    },
+    "minecraft:turtle": {
+      "primary": "e7e7e7",
+      "secondary": "afaf"
+    },
+    "minecraft:vex": {
+      "primary": "7a90a4",
+      "secondary": "e8edf1"
+    },
+    "minecraft:villager": {
+      "primary": "563c33",
+      "secondary": "bd8b72"
+    },
+    "minecraft:vindicator": {
+      "primary": "959b9b",
+      "secondary": "275e61"
+    },
+    "minecraft:wandering_trader": {
+      "primary": "456296",
+      "secondary": "eaa430"
+    },
+    "minecraft:warden": {
+      "primary": "f4649",
+      "secondary": "39d6e0"
+    },
+    "minecraft:witch": {
+      "primary": "340000",
+      "secondary": "51a03e"
+    },
+    "minecraft:wither_skeleton": {
+      "primary": "141414",
+      "secondary": "474d4d"
+    },
+    "minecraft:wolf": {
+      "primary": "d7d3d3",
+      "secondary": "ceaf96"
+    },
+    "minecraft:zoglin": {
+      "primary": "c66e55",
+      "secondary": "e6e6e6"
+    },
+    "minecraft:zombie": {
+      "primary": "afaf",
+      "secondary": "799c65"
+    },
+    "minecraft:zombie_horse": {
+      "primary": "315234",
+      "secondary": "97c284"
+    },
+    "minecraft:zombie_villager": {
+      "primary": "563c33",
+      "secondary": "799c65"
+    },
+    "minecraft:zombified_piglin": {
+      "primary": "ea9393",
+      "secondary": "4c7129"
+    },
+    "thaumaturge:brainy_zombie": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:brainy_drowned": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:brainy_husk": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:giant_brainy_zombie": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:mind_spider": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:firebat": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:thaumic_slime": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:taint_seed": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:taint_seed_prime": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:taint_swarm": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:taintacle": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:pech": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:eldritch_crab": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:inhabited_zombie": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:eldritch_guardian": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:cultist_knight": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:cultist_cleric": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    },
+    "thaumaturge:cultist_leader": {
+      "primary": "51436c",
+      "secondary": "b399cf"
+    }
+  }
+}

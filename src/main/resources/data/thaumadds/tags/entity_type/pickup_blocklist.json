@@ -1,0 +1,17 @@
+{
+  "values": [
+    "#c:bosses",
+    "#c:capturing_not_supported",
+    "thaumaturge:cultist_portal_greater",
+    "thaumaturge:eldritch_golem",
+    "thaumaturge:eldritch_warden",
+    "thaumaturge:taintacle_giant",
+    "thaumaturge:cultist_portal_lesser",
+    "thaumaturge:golem",
+    "thaumaturge:turret_crossbow",
+    "thaumaturge:turret_crossbow_advanced",
+    "thaumaturge:arcane_bore",
+    "thaumaturge:eldritch_hierophant",
+    "thaumadds:chester"
+  ]
+}

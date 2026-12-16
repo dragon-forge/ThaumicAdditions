@@ -19,9 +19,9 @@ public class TooltipEvents
 	{
 		var it = e.getStack();
 		if(it.getOrDefault(DataComponentsTA.PHANTOM, false))
-			e.addTooltipLines(Component.translatable("tooltip." + InfoTA.MOD_ID + ".phantom").withStyle(ChatFormatting.BLUE));
+			e.addTooltipLines(InfoTA.tooltip("phantom").withStyle(ChatFormatting.BLUE));
 		if(it.getOrDefault(DataComponentsTA.DISABLE_ARMOR_EFFECT, false))
-			e.addTooltipLines(Component.translatable("tooltip." + InfoTA.MOD_ID + ".armor_effects_disabled").withColor(0xE26838));
+			e.addTooltipLines(InfoTA.tooltip("armor_effects_disabled").withColor(0xE26838));
 	}
 	
 	@SubscribeEvent
@@ -33,11 +33,7 @@ public class TooltipEvents
 		int maxSalt = it.getOrDefault(DataComponentsTA.VIS_SALT_CAPACITY, ItemVisSalt.MAX_VIS);
 		
 		var out = e.getToolTip();
-		out.add(Component
-				.translatable("tooltip." + InfoTA.MOD_ID + ".vis_salt",
-						Component.literal(Integer.toString(salt.totalAmount())), Component.literal(Integer.toString(maxSalt))
-				).withColor(InfoTA.AURA_COLOR)
-		);
+		out.add(InfoTA.tooltip("vis_salt", Component.literal(Integer.toString(salt.totalAmount())), Component.literal(Integer.toString(maxSalt))).withColor(InfoTA.AURA_COLOR));
 		var aspects = salt.contents().sortedByAmount().reversed();
 		
 		for(int i = 0, len = aspects.size(); i < len; i++)

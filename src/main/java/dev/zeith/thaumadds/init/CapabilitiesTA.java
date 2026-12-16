@@ -31,6 +31,8 @@ public class CapabilitiesTA
 		e.registerBlockEntity(AspectCapabilities.CONTAINER, TilesTA.ESSENTIA_COMBINER, (be, side) -> be);
 		e.registerBlockEntity(AspectCapabilities.CONTAINER, TilesTA.ESSENTIA_SINK, (be, side) -> be);
 		e.registerBlockEntity(AspectCapabilities.CONTAINER, TilesTA.AURA_CHARGER, (be, side) -> be);
+		e.registerBlockEntity(AspectCapabilities.CONTAINER, TilesTA.SHADOW_ENCHANTER, (be, side) -> be);
+		e.registerBlockEntity(AspectCapabilities.CONTAINER, TilesTA.ENTITY_SUMMONER, (be, side) -> be);
 		
 		e.registerItem(EssentiaCapabilities.CONTAINER, fixedCrystalAspect(9), BlocksTA.CRYSTAL_BLOCK.asItem());
 		e.registerItem(EssentiaCapabilities.CONTAINER, fixedCrystalAspect(5), ItemsTA.VIS_POD.asItem());

@@ -63,7 +63,7 @@ public class ArmorEffect
 	
 	public MutableComponent getName(Player player, boolean enabled)
 	{
-		return Component.translatable(descriptionId != null ? descriptionId : "armor_effect." + this.registryName.getNamespace() + "." + this.registryName.getPath())
+		return Component.translatable(descriptionId != null ? descriptionId : registryName.toLanguageKey("armor_effect"))
 				.withStyle(enabled ? ChatFormatting.DARK_GREEN : ChatFormatting.DARK_RED);
 	}
 	

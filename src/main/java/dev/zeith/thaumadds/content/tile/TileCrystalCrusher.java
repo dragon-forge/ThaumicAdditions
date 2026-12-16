@@ -18,6 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammeranims.api.animsys.*;
@@ -56,11 +57,12 @@ public class TileCrystalCrusher
 	
 	protected final PropertyBool isCrafting = new PropertyBool(DirectStorage.create(v -> crafting = v, () -> crafting));
 	
-	private final EssentiaSources essentiaSources = new EssentiaSources(this.worldPosition);
+	private final EssentiaSources essentiaSources;
 	
 	public TileCrystalCrusher(BlockEntityType<?> type, BlockPos pos, BlockState state)
 	{
 		super(type, pos, state);
+		essentiaSources = new EssentiaSources(worldPosition).drainEffectTarget(Vec3.atCenterOf(pos));
 		dispatcher.registerProperty("crafting", isCrafting);
 		inventory.isStackValid = (i, stack) -> i == 0 && stack.is(TTItems.ESSENTIA_CRYSTAL) && ItemEssentiaCrystal.aspectOf(stack).getData(DataMapsTA.ASPECT_EFFECTS) != null;
 		spinner.friction = 0.5F;

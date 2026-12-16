@@ -11,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.*;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
@@ -303,7 +302,7 @@ public class EntityChester
 		if(owner != null && !owner.equals(player.getUUID()))
 		{
 			if(!level().isClientSide() && player instanceof ServerPlayer sp)
-				sp.displayClientMessage(Component.translatable("chat." + InfoTA.MOD_ID + ".chester.not_master"), false);
+				sp.displayClientMessage(InfoTA.chat("chester.not_master"), false);
 			return InteractionResult.SUCCESS;
 		}
 		
@@ -332,7 +331,7 @@ public class EntityChester
 				staying = !staying;
 				level().playSound(null, blockPosition(), TTSounds.KEY.get(), SoundSource.PLAYERS, 0.5F, 1.0F);
 				if(player instanceof ServerPlayer sp)
-					sp.displayClientMessage(Component.translatable("chat." + InfoTA.MOD_ID + ".chester." + (staying ? "stay" : "follow")), true);
+					sp.displayClientMessage(InfoTA.chat("chester." + (staying ? "stay" : "follow")), true);
 			}
 			
 			return InteractionResult.CONSUME;

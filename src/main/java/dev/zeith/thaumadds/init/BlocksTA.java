@@ -148,6 +148,9 @@ public interface BlocksTA
 	@RegistryName("arcane_seal")
 	BlockArcaneSeal ARCANE_SEAL = new BlockArcaneSeal(device());
 	
+	@RegistryName("entity_summoner")
+	BlockEntitySummoner ENTITY_SUMMONER = new BlockEntitySummoner(device());
+	
 	@Setup
 	static void bindTags()
 	{

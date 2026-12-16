@@ -42,7 +42,7 @@ public class BlockArcaneSeal
 	
 	public BlockArcaneSeal(Properties props)
 	{
-		super(withOffsetFunction(props.destroyTime(0.1F).dynamicShape().noOcclusion().noCollission()));
+		super(withOffsetFunction(props.destroyTime(0.1F).dynamicShape().noOcclusion().noCollission()).sound(SoundType.LANTERN));
 	}
 	
 	public static Properties withOffsetFunction(Properties props)

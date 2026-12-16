@@ -3,6 +3,7 @@ package dev.zeith.thaumadds.init;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaList;
 import com.mojang.serialization.Codec;
 import dev.zeith.thaumadds.api.aspect.AspectUnit;
+import dev.zeith.thaumadds.content.data.CapturedEntity;
 import dev.zeith.thaumadds.content.item.armor.effect.base.*;
 import dev.zeith.thaumadds.util.world.StoredItem;
 import net.minecraft.core.component.DataComponentType;
@@ -52,4 +53,7 @@ public interface DataComponentsTA
 	
 	@RegistryName("swinging")
 	Registrar<DataComponentType<Boolean>> SWINGING = Registrar.dataComponentType(b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+	
+	@RegistryName("captured_entity")
+	Registrar<DataComponentType<CapturedEntity>> CAPTURED_ENTITY = Registrar.dataComponentType(b -> b.persistent(CapturedEntity.CODEC).networkSynchronized(CapturedEntity.STREAM_CODEC_WITHOUT_DATA));
 }

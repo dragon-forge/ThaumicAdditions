@@ -511,6 +511,14 @@ public class RecipesTA
 		 .result(VOID_ELEMENTAL_SWORD)
 		 .gated(InfoTA.id("void_elemental_sword"))
 		 .register();
+		
+		e.infusion().instability(5)
+		 .catalyst(TTItemTags.STORAGE_BLOCKS_THAUMIUM)
+		 .addAll(ENTITY_CELL, TTItems.MECHANISM_COMPLEX, TTItems.FILTER, TTItems.ALUMENTUM, TTItemTags.NITORS, TWILIGHT_TOTEM)
+		 .aspect(DRACO, 30).aspect(IMPERIUM, 50).aspect(EXITIUM, 50).aspect(INFERNUM, 100).aspect(VICTUS, 50).aspect(SPIRITUS, 75).aspect(HUMANUS, 30).aspect(BESTIA, 50)
+		 .result(ENTITY_SUMMONER)
+		 .gated(InfoTA.id("entity_summoner"))
+		 .register();
 	}
 	
 	private void arcaneCrafting(ThaumaturgeRBExt e)
@@ -789,6 +797,19 @@ public class RecipesTA
 		 .shape(" g ", "gwg", " g ")
 		 .map('g', Tags.Items.NUGGETS_GOLD)
 		 .map('w', ItemTags.WOOL)
+		 .register();
+		
+		e.shapedArcane()
+		 .gated(InfoTA.id("entity_summoner"), 1)
+		 .result(ENTITY_CELL)
+		 .vis(100)
+		 .primals(6)
+		 .shape("tit", "rpr", "tmt")
+		 .map('r', TTItems.MECHANISM_SIMPLE)
+		 .map('t', TTItemTags.INGOTS_THAUMIUM)
+		 .map('i', MITHRILLIUM_RESONATOR)
+		 .map('m', TTItems.MORPHIC_RESONATOR)
+		 .map('p', TTItemTags.PLATES_THAUMIUM)
 		 .register();
 	}
 	

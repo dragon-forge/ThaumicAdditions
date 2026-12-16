@@ -47,7 +47,7 @@ block.thaumadds.mithminite_jar=Мифминитовая банка
 block.thaumadds.growth_chamber=Камера роста кристалов
 block.thaumadds.dawn_totem=Тотем рассвета
 block.thaumadds.twilight_totem=Тотем сумерок
-block.thaumadds.dusk_totem=Totem of Dusk [NYI] - перевод не нужен, блока нет в игре.
+block.thaumadds.dusk_totem=Totem of Dusk
 block.thaumadds.arcane_seal=Волшебная печать
 block.thaumadds.arcane_cake=Волшебный торт
 block.thaumadds.flux_concentrator=Концентратор выбросов
@@ -89,9 +89,7 @@ item.thaumadds.mithminite_plate=Мифминитовая пластина
 item.thaumadds.vis_salt=Соль вис
 item.thaumadds.zeith_fur=Шерсть синего волка
 item.thaumadds.zeith_fur.tip=Выпадает из мистического дикого животного
-item.thaumadds.dna_sample=Ячейка существа
-item.thaumadds.dna_sample.blank=Пусто
-item.thaumadds.dna_sample.entity=Существо
+item.thaumadds.entity_cell=Ячейка существа
 item.thaumadds.recharge_charm=Шарм перезарядки
 item.thaumadds.recharge_charm.tooltip0=Нет рецепта/изучения!
 item.thaumadds.seal_symbol=Печатный символ: %s
@@ -210,8 +208,6 @@ armor_effect.thaumadds.mithminite_boots_jump_boost=Jump Boost
 
 ##MISC MESSAGES##
 
-gui.thaumadds.flux_rift.collapsing=Collapsing...
-
 chat.thaumadds.chester.stay=Честер останеться здесь.
 chat.thaumadds.chester.follow=Честер будет следовать за вами.
 chat.thaumadds.chester.not_master=Вы не мой хозяин.
@@ -223,6 +219,9 @@ tooltip.thaumadds.cb_sort_rule.0=Сортировать по имени (A->Z)
 tooltip.thaumadds.cb_sort_rule.1=Сортировать по имени (Z->A)
 tooltip.thaumadds.cb_sort_rule.2=Сортировать по количеству (спад.)
 tooltip.thaumadds.cb_sort_rule.3=Сортировать по количеству (возрост.)
+tooltip.thaumadds.flux_rift.collapsing=Коллапсирует...
+tooltip.thaumadds.captured_entity.name=Существо: %s
+tooltip.thaumadds.captured_entity.health=Здоровье: %s / %s
 
 #################
 
@@ -316,10 +315,10 @@ research_name.thaumadds:enchanted_golden_apple=Зачарованное золо
 research_stage.thaumadds:enchanted_golden_apple.1=Легенды говорят о древних подземельях, в которых иногда хранятся зачарованные яблоки. Думаю, тауматургия может предложить способ как сделать эти яблоки, используя эссенцию Desiderium.
 research_stage.thaumadds:enchanted_golden_apple.2=На удивление зачарованные золотые яблоки не такие уж и дорогие, по крайней не настолько как о них говорят в легендах. Возможно, это из-за того, что я создал их по-другому. Для того, чтобы зачаровать обычное золотое яблоко мне понадобится эссенция Desiderium и несколько золотых блоков.
 
-research_name.thaumadds:mob_summoning=Воссоздание существ
-research_stage.thaumadds:mob_summoning.1=У меня есть теория о воссоздании существ, в которой замешан вис и четвёртое измерение. Мне понадобиться словить животное или монстра для того, чтобы использовать его как 'образец' или как своеобразный шаблон.
-research_stage.thaumadds:mob_summoning.2=Я чувствую прогресс, медленный, но я знаю, что я у цели. Думаю, у меня теперь есть способ как ловить мобов, осталось его повторить.
-research_stage.thaumadds:mob_summoning.3=Success! Kind of! In my small-scale tests I managed to summon... something. By creating a makeshift cage akin to the spawners I've grown accustomed to, infused with dark magic akin to the Twilight Totem and a few other trinkets, I had a basic summoning cage. Before putting in the template and starting it up though, a slimy purple tendril - a beast of the Taint, I assume - grew out the totemic base of the cage and tore it apart! My newer design is much better fortified, with a Thaumium block at its core and a self-cleaning filter, which should prevent repeats of that mess.<LINE>First, for simplicity sake, I'll repeat this: the Entity Cell can capture any mob by punching it with one, and can then be released wherever I please. Now, from what I've seen so far, it seems that aside from the cost and a few other key bits, the Entity Summoner functions about the same as the natural spawners I've seen. As for the differences: first of all, I can easily swap out the Mob being spawned by simply inserting a new Entity Cell of my choice. Second, I can also deactivate the spawner with redstone, as with most of my machines. Third, not a difference but still an important note: it will require the same lack of light as normal spawners.<BR> The biggest and most important difference is vis cost: obviously, I can't tap into whatever dark magics create the mobs from nothing - my solution is to recreate them bit-by-bit, using all their component aspects. The summoner will draw the component vis from nearby jars, so I'll need documentation on what vis each mob will need, as well as a steady supply of said vis.
+research_name.thaumadds:entity_summoner=Воссоздание существ
+research_stage.thaumadds:entity_summoner.1=У меня есть теория о воссоздании существ, в которой замешан вис и четвёртое измерение. Мне понадобиться словить животное или монстра для того, чтобы использовать его как 'образец' или как своеобразный шаблон.
+research_stage.thaumadds:entity_summoner.2=Я чувствую прогресс, медленный, но я знаю, что я у цели. Думаю, у меня теперь есть способ как ловить мобов, осталось его повторить.
+research_stage.thaumadds:entity_summoner.3=Success! Kind of! In my small-scale tests I managed to summon... something. By creating a makeshift cage akin to the spawners I've grown accustomed to, infused with dark magic akin to the Twilight Totem and a few other trinkets, I had a basic summoning cage. Before putting in the template and starting it up though, a slimy purple tendril - a beast of the Taint, I assume - grew out the totemic base of the cage and tore it apart! My newer design is much better fortified, with a Thaumium block at its core and a self-cleaning filter, which should prevent repeats of that mess.<LINE>First, for simplicity sake, I'll repeat this: the Entity Cell can capture any mob by punching it with one, and can then be released wherever I please. Now, from what I've seen so far, it seems that aside from the cost and a few other key bits, the Entity Summoner functions about the same as the natural spawners I've seen. As for the differences: first of all, I can easily swap out the Mob being spawned by simply inserting a new Entity Cell of my choice. Second, I can also deactivate the spawner with redstone, as with most of my machines. Third, not a difference but still an important note: it will require the same lack of light as normal spawners.<BR> The biggest and most important difference is vis cost: obviously, I can't tap into whatever dark magics create the mobs from nothing - my solution is to recreate them bit-by-bit, using all their component aspects. The summoner will draw the component vis from nearby jars, so I'll need documentation on what vis each mob will need, as well as a steady supply of said vis.
 
 research_name.thaumadds:puriflower=Чистоцвет
 research_stage.thaumadds:puriflower.1=Я проводил эксперименты с висоморами, не смотря на то, насколько они бесполезные, я ищу способ как их можно использовать. Быть может, если я использую их мерцающим цветком и тотемом рассвета, то я смогу использовать их для очистки ауры, так как висоморы, кажется, мощный источник вис.

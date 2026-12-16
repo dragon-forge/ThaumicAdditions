@@ -1,6 +1,7 @@
 package dev.zeith.thaumadds.content.tile;
 
 import com.leclowndu93150.thaumaturge.api.aspect.*;
+import com.leclowndu93150.thaumaturge.content.aspect.ReadOnlyAspectContainer;
 import com.leclowndu93150.thaumaturge.content.infusion.EssentiaSources;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -8,6 +9,7 @@ import com.mojang.serialization.Codec;
 import dev.zeith.thaumadds.content.container.ContainerShadowEnchanter;
 import dev.zeith.thaumadds.content.data.ShadowEnchantmentInfo;
 import dev.zeith.thaumadds.init.DataMapsTA;
+import dev.zeith.thaumadds.util.AspectUtil;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -28,13 +30,15 @@ import org.zeith.hammeranims.api.animation.interp.*;
 import org.zeith.hammerlib.api.inv.SimpleInventory;
 import org.zeith.hammerlib.api.io.NBTSerializable;
 import org.zeith.hammerlib.api.tiles.IContainerTile;
+import org.zeith.hammerlib.net.properties.*;
 import org.zeith.hammerlib.tiles.TileSyncableTickable;
+import org.zeith.hammerlib.util.java.DirectStorage;
 
 import java.util.*;
 
 public class TileShadowEnchanter
 		extends TileSyncableTickable
-		implements IContainerTile
+		implements IContainerTile, ReadOnlyAspectContainer
 {
 	@NBTSerializable("Items")
 	public final SimpleInventory items = new SimpleInventory(2);
@@ -46,18 +50,20 @@ public class TileShadowEnchanter
 	@NBTSerializable("Infusing")
 	public boolean infusing;
 	
-	public AspectList pending = AspectList.EMPTY;
+	@NBTSerializable("Pending")
+	protected AspectList _pending = AspectList.EMPTY;
 	
 	@NBTSerializable("CraftTimer")
 	public int craftTimer;
 	
+	public final PropertyBase<AspectList> pending = new PropertyBaseCodec<>(AspectUtil.ASPECT_LIST_CODEC_SERIALIZER, DirectStorage.create(n -> _pending = n, () -> _pending));
 	private final EssentiaSources essentiaSources;
 	
 	public TileShadowEnchanter(BlockEntityType<?> type, BlockPos pos, BlockState state)
 	{
 		super(type, pos, state);
-		essentiaSources = new EssentiaSources(worldPosition)
-				.drainEffectTarget(Vec3.atLowerCornerWithOffset(pos, 0.5, 1.0, 0.5));
+		dispatcher.registerProperty("pending", pending);
+		essentiaSources = new EssentiaSources(worldPosition).drainEffectTarget(Vec3.atLowerCornerWithOffset(pos, 0.5, 1.0, 0.5));
 		items.isStackValid = (slot, stack) -> slot == 0
 				&& !stack.isEmpty()
 				&& EnchantmentHelper.canStoreEnchantments(stack)
@@ -135,7 +141,7 @@ public class TileShadowEnchanter
 		if(level == null || level.isClientSide || infusing || enchants.isEmpty() || !items.getItem(1).isEmpty()) return;
 		AspectList cost = calculateAspects(player);
 		if(cost.isEmpty()) return;
-		pending = cost;
+		pending.set(cost);
 		infusing = true;
 		craftTimer = 0;
 		setChanged();
@@ -156,9 +162,9 @@ public class TileShadowEnchanter
 				enchants.clear();
 				changed = true;
 			}
-			if(pending != null && !pending.isEmpty())
+			if(pending != null && !_pending.isEmpty())
 			{
-				pending = AspectList.EMPTY;
+				pending.set(AspectList.EMPTY);
 				changed = true;
 			}
 			if(changed)
@@ -173,7 +179,7 @@ public class TileShadowEnchanter
 		if(item0.isEmpty() || !items.getItem(1).isEmpty())
 		{
 			infusing = false;
-			pending = AspectList.EMPTY;
+			pending.set(AspectList.EMPTY);
 			enchants.clear();
 			craftTimer = 0;
 			level.playSound(null, worldPosition, TTSounds.CRAFTFAIL.get(), SoundSource.BLOCKS, 1.0F, 0.6F);
@@ -182,7 +188,7 @@ public class TileShadowEnchanter
 			return;
 		}
 		
-		if(pending.isEmpty())
+		if(_pending.isEmpty())
 		{
 			ItemStack output = item0.split(1);
 			ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(EnchantmentHelper.getEnchantmentsForCrafting(output));
@@ -201,10 +207,10 @@ public class TileShadowEnchanter
 		++craftTimer;
 		if(craftTimer % 6 != 0) return;
 		
-		AspectInstance aspect = pending.entries().getFirst();
+		AspectInstance aspect = _pending.entries().getFirst();
 		if(essentiaSources.drain(server, aspect.aspect(), 0))
 		{
-			pending = pending.remove(aspect.aspect(), 1);
+			pending.set(_pending.remove(aspect.aspect(), 1));
 			setChanged();
 			sync();
 		}
@@ -215,7 +221,6 @@ public class TileShadowEnchanter
 	{
 		nbt = super.writeNBT(nbt, provider);
 		TTNbt.store(nbt, "Enchantments", ENCHANTMENTS_CODEC, provider, enchants);
-		TTNbt.store(nbt, "PendingAspects", AspectList.CODEC, provider, pending);
 		return nbt;
 	}
 	
@@ -225,7 +230,6 @@ public class TileShadowEnchanter
 		super.readNBT(nbt, provider);
 		enchants.clear();
 		enchants.putAll(TTNbt.read(nbt, "Enchantments", ENCHANTMENTS_CODEC, provider).orElse(Map.of()));
-		pending = TTNbt.read(nbt, "PendingAspects", AspectList.CODEC, provider).orElse(AspectList.EMPTY);
 	}
 	
 	public void dropContents()
@@ -253,5 +257,11 @@ public class TileShadowEnchanter
 	public List<Holder<Enchantment>> applicableEnchantments(ItemStack stack, Player player)
 	{
 		return shadowEnchantments().stream().filter(enchantment -> isApplicableBy(stack, enchantment, player)).toList();
+	}
+	
+	@Override
+	public AspectList getAspects()
+	{
+		return _pending;
 	}
 }

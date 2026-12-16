@@ -116,7 +116,7 @@ public class SealEffectPortal
 		
 		var remoteDir = remoteSeal.getSealDirection();
 		double yOff = remoteDir == Direction.UP ? 0.03125 : -1;
-		Vec3 placePos = Vec3.atLowerCornerWithOffset(rem.pos(), 0.5 + remoteDir.getStepX(), yOff + remoteDir.getStepY(), 0.5 + remoteDir.getStepZ());
+		Vec3 placePos = Vec3.atLowerCornerWithOffset(rem.pos(), 0.5 + remoteDir.getStepX() * 0.25, yOff + remoteDir.getStepY(), 0.5 + remoteDir.getStepZ() * 0.25);
 		
 		float[] outAngles = transformViewAngles(seal.getSealDirection(), remoteDir, entity.getXRot(), entity.getYRot());
 		

@@ -164,6 +164,9 @@ public interface ItemsTA
 	@RegistryName("seal_symbol")
 	ItemSealSymbol SEAL_SYMBOL = new ItemSealSymbol(new Item.Properties().stacksTo(16));
 	
+	@RegistryName("entity_cell")
+	ItemEntityCell ENTITY_CELL = new ItemEntityCell(new Item.Properties());
+	
 	static void modifyComponents(ModifyDefaultComponentsEvent e)
 	{
 		var itr = e.getAllItems().iterator();

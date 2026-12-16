@@ -52,8 +52,8 @@ public class GuiShadowEnchanter
 			selected = null;
 		
 		AspectList shown;
-		if(tile.infusing && tile.pending != null)
-			shown = tile.pending;
+		if(tile.infusing && tile.pending.get() != null)
+			shown = tile.pending.get();
 		else
 			shown = tile.calculateAspects(player);
 		aspects = AspectList.ofEntries(shown.sortedByAmount());

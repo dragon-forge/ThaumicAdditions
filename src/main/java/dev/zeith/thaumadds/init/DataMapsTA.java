@@ -5,6 +5,7 @@ import dev.zeith.thaumadds.InfoTA;
 import dev.zeith.thaumadds.api.aspect.effect.IAspectEffect;
 import dev.zeith.thaumadds.content.data.*;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -28,11 +29,17 @@ public final class DataMapsTA
 			.synced(ShadowEnchantmentInfo.CODEC, true)
 			.build();
 	
+	public static final DataMapType<EntityType<?>, EntityDualColorInfo> DUAL_COLOR_INFO = DataMapType
+			.builder(InfoTA.id("dual_color_info"), Registries.ENTITY_TYPE, EntityDualColorInfo.CODEC)
+			.synced(EntityDualColorInfo.CODEC, true)
+			.build();
+	
 	@SubscribeEvent
 	public static void registerDataMapTypes(RegisterDataMapTypesEvent e)
 	{
 		e.register(ADDENDUM_UNLOCKING);
 		e.register(ASPECT_EFFECTS);
 		e.register(SHADOW_ENCHANTMENTS);
+		e.register(DUAL_COLOR_INFO);
 	}
 }

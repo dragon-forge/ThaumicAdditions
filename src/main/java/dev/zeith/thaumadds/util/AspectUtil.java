@@ -13,8 +13,10 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
+import org.zeith.hammerlib.api.io.serializers.codec.*;
 import org.zeith.hammerlib.event.listeners.TagsUpdateListener;
 import org.zeith.hammerlib.util.colors.ColorHelper;
+import org.zeith.hammerlib.util.java.Cast;
 import org.zeith.hammerlib.util.mcf.Resources;
 
 import java.util.*;
@@ -40,6 +42,9 @@ public class AspectUtil
 						return Collections.unmodifiableMap(map);
 					}
 			);
+	
+	@CodecSerializer
+	public static final ICodecSerializer<AspectList> ASPECT_LIST_CODEC_SERIALIZER = ICodecSerializer.of(AspectList.class, ASPECT_AS_MAP_CODEC, Cast.constant(AspectList.EMPTY));
 	
 	public static boolean same(Holder<IAspect> a, Holder<IAspect> b)
 	{

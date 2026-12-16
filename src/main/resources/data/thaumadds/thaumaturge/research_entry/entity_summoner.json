@@ -1,0 +1,136 @@
+{
+  "category": "thaumadds:main",
+  "name": "research_name.thaumadds:entity_summoner",
+  "parents": [
+    "thaumadds:mithrillium",
+    "thaumadds:totems@2"
+  ],
+  "column": 4,
+  "row": -1,
+  "meta": [
+    "spiky",
+    "hidden"
+  ],
+  "icons": [
+    "thaumadds:entity_summoner"
+  ],
+  "stages": [
+    {
+      "text": "research_stage.thaumadds:entity_summoner.1",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": [
+            "thaumaturge:essentia_crystal"
+          ],
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:victus",
+              "amount": 1
+            }
+          }
+        },
+        {
+          "items": [
+            "thaumaturge:essentia_crystal"
+          ],
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:mortuus",
+              "amount": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:entity_summoner.2",
+      "recipes": [
+        "thaumadds:entity_cell"
+      ],
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumadds:main",
+          "amount": 1
+        }
+      ],
+      "obtain": [
+        {
+          "items": [
+            "thaumaturge:essentia_crystal"
+          ],
+          "amount": 1,
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:permutatio",
+              "amount": 1
+            }
+          }
+        }
+      ],
+      "craft": [
+        {
+          "items": [
+            "thaumadds:entity_cell"
+          ],
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research_stage.thaumadds:entity_summoner.3",
+      "recipes": [
+        "thaumadds:entity_cell",
+        "thaumadds:entity_summoner"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:imperium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:infernum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:gula",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

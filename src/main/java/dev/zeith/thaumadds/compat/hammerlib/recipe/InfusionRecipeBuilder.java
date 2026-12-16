@@ -35,15 +35,10 @@ public class InfusionRecipeBuilder
 		return this;
 	}
 	
-	public InfusionRecipeBuilder aspects(AspectList aspects)
-	{
-		this.aspects = this.aspects.add(aspects);
-		return this;
-	}
-	
 	public InfusionRecipeBuilder primals(int amount)
 	{
-		return aspects(AspectUtil.primals(registries, amount));
+		this.aspects = this.aspects.add(AspectUtil.primals(registries, amount));
+		return this;
 	}
 	
 	public InfusionRecipeBuilder catalyst(Object ingredient)

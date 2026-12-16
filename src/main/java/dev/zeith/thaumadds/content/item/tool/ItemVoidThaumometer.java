@@ -33,7 +33,7 @@ public class ItemVoidThaumometer
 	{
 		var mc = Component.translatable("gui.thaumaturge.infusion.stability." + rift.stabilityTier().name().toLowerCase(Locale.ROOT));
 		if(rift.isCollapsing())
-			mc = mc.append(", ").append(Component.translatable("gui." + InfoTA.MOD_ID + ".flux_rift.collapsing"));
+			mc = mc.append(", ").append(InfoTA.tooltip("flux_rift.collapsing"));
 		return mc.withStyle(ChatFormatting.LIGHT_PURPLE);
 	}
 }

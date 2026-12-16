@@ -58,6 +58,10 @@ public interface TilesTA
 	@TileRenderer(TESRArcaneSeal.class)
 	BlockEntityType<TileArcaneSeal> ARCANE_SEAL = BlockAPI.createBlockEntityType(TileArcaneSeal::new, BlocksTA.ARCANE_SEAL);
 	
+	@RegistryName("entity_summoner")
+	@TileRenderer(TESREntitySummoner.class)
+	BlockEntityType<TileEntitySummoner> ENTITY_SUMMONER = BlockAPI.createBlockEntityType(TileEntitySummoner::new, BlocksTA.ENTITY_SUMMONER);
+	
 	static void bindExtras(BlockEntityTypeAddBlocksEvent e)
 	{
 		BlockEntityAdapter.addBlocksToEntityType(TTBlockEntities.JAR_VOID.value(), BlocksTA.MITHMINITE_JAR);

@@ -47,7 +47,7 @@ block.thaumadds.mithminite_jar=秘金源质罐子
 block.thaumadds.growth_chamber=晶体生长室
 block.thaumadds.dawn_totem=黎明图腾
 block.thaumadds.twilight_totem=暮色图腾
-block.thaumadds.dusk_totem=黄昏图腾 [NYI]
+block.thaumadds.dusk_totem=黄昏图腾
 block.thaumadds.arcane_seal=奥术纹章
 block.thaumadds.arcane_cake=奥术蛋糕
 block.thaumadds.flux_concentrator=咒波集中器
@@ -89,9 +89,7 @@ item.thaumadds.mithminite_plate=秘金板
 item.thaumadds.vis_salt=魔力盐
 item.thaumadds.zeith_fur=苍狼皮
 item.thaumadds.zeith_fur.tip=从一个神秘的野生生物上掉落
-item.thaumadds.dna_sample=生物球
-item.thaumadds.dna_sample.blank=空白
-item.thaumadds.dna_sample.entity=实体
+item.thaumadds.entity_cell=生物球
 item.thaumadds.recharge_charm=充能护符
 item.thaumadds.recharge_charm.tooltip0=还没有配方或研究！
 item.thaumadds.seal_symbol=纹章符文: %s
@@ -210,8 +208,6 @@ armor_effect.thaumadds.mithminite_boots_jump_boost=Jump Boost
 
 ##MISC MESSAGES##
 
-gui.thaumadds.flux_rift.collapsing=Collapsing...
-
 chat.thaumadds.chester.stay=箱子精将会呆在这。
 chat.thaumadds.chester.follow=箱子精将会跟随你。
 chat.thaumadds.chester.not_master=你不是我的主人。
@@ -223,6 +219,9 @@ tooltip.thaumadds.cb_sort_rule.0=名称顺序排序 (A->Z)
 tooltip.thaumadds.cb_sort_rule.1=名称倒叙排序 (Z->A)
 tooltip.thaumadds.cb_sort_rule.2=源质数量排序 (降序)
 tooltip.thaumadds.cb_sort_rule.3=源质数量排序 (升序)
+tooltip.thaumadds.flux_rift.collapsing=Collapsing...
+tooltip.thaumadds.captured_entity.name=实体: %s
+tooltip.thaumadds.captured_entity.health=Health: %s / %s
 
 #################
 
@@ -316,10 +315,10 @@ research_name.thaumadds:enchanted_golden_apple=附魔金苹果
 research_stage.thaumadds:enchanted_golden_apple.1=传说古代地牢中有时候会有一种超级附魔金苹果。我想神秘学或许能提供一个方法来用 Desiderium 制作这种苹果。
 research_stage.thaumadds:enchanted_golden_apple.2=令人惊讶的是附魔金苹果不像传说中说的那样昂贵，也许是因为我做的方式不同。我需要一些 Desiderium 魔力水晶碎片和少量金块来附魔普通金苹果。
 
-research_name.thaumadds:mob_summoning=生物重构
-research_stage.thaumadds:mob_summoning.1=我有一个关于生物重构的理论研究，这牵涉到 Vis 和第四维度。我需要捕获一个生物用来当做一个“样本”，或者模板。
-research_stage.thaumadds:mob_summoning.2=我正在缓慢地推进这个研究。我想现在有一个方式捕捉生物了，我将需要用某种方式重构它们。
-research_stage.thaumadds:mob_summoning.3=Success! Kind of! In my small-scale tests I managed to summon... something. By creating a makeshift cage akin to the spawners I've grown accustomed to, infused with dark magic akin to the Twilight Totem and a few other trinkets, I had a basic summoning cage. Before putting in the template and starting it up though, a slimy purple tendril - a beast of the Taint, I assume - grew out the totemic base of the cage and tore it apart! My newer design is much better fortified, with a Thaumium block at its core and a self-cleaning filter, which should prevent repeats of that mess.<LINE>First, for simplicity sake, I'll repeat this: the Entity Cell can capture any mob by punching it with one, and can then be released wherever I please. Now, from what I've seen so far, it seems that aside from the cost and a few other key bits, the Entity Summoner functions about the same as the natural spawners I've seen. As for the differences: first of all, I can easily swap out the Mob being spawned by simply inserting a new Entity Cell of my choice. Second, I can also deactivate the spawner with redstone, as with most of my machines. Third, not a difference but still an important note: it will require the same lack of light as normal spawners.<BR> The biggest and most important difference is vis cost: obviously, I can't tap into whatever dark magics create the mobs from nothing - my solution is to recreate them bit-by-bit, using all their component aspects. The summoner will draw the component vis from nearby jars, so I'll need documentation on what vis each mob will need, as well as a steady supply of said vis.
+research_name.thaumadds:entity_summoner=生物重构
+research_stage.thaumadds:entity_summoner.1=我有一个关于生物重构的理论研究，这牵涉到 Vis 和第四维度。我需要捕获一个生物用来当做一个“样本”，或者模板。
+research_stage.thaumadds:entity_summoner.2=我正在缓慢地推进这个研究。我想现在有一个方式捕捉生物了，我将需要用某种方式重构它们。
+research_stage.thaumadds:entity_summoner.3=Success! Kind of! In my small-scale tests I managed to summon... something. By creating a makeshift cage akin to the spawners I've grown accustomed to, infused with dark magic akin to the Twilight Totem and a few other trinkets, I had a basic summoning cage. Before putting in the template and starting it up though, a slimy purple tendril - a beast of the Taint, I assume - grew out the totemic base of the cage and tore it apart! My newer design is much better fortified, with a Thaumium block at its core and a self-cleaning filter, which should prevent repeats of that mess.<LINE>First, for simplicity sake, I'll repeat this: the Entity Cell can capture any mob by punching it with one, and can then be released wherever I please. Now, from what I've seen so far, it seems that aside from the cost and a few other key bits, the Entity Summoner functions about the same as the natural spawners I've seen. As for the differences: first of all, I can easily swap out the Mob being spawned by simply inserting a new Entity Cell of my choice. Second, I can also deactivate the spawner with redstone, as with most of my machines. Third, not a difference but still an important note: it will require the same lack of light as normal spawners.<BR> The biggest and most important difference is vis cost: obviously, I can't tap into whatever dark magics create the mobs from nothing - my solution is to recreate them bit-by-bit, using all their component aspects. The summoner will draw the component vis from nearby jars, so I'll need documentation on what vis each mob will need, as well as a steady supply of said vis.
 
 research_name.thaumadds:puriflower=纯净之花
 research_stage.thaumadds:puriflower.1=我在用纤毛菇做实验，尝试寻找它的用途，它们实在是太没用了。倘若我把它与水银花或黎明图腾结合起来，也许可以利用它的灵气清洁咒波，因为纤毛菇看上去是 Vis 的强大源泉。
