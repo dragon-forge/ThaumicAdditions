@@ -9,14 +9,14 @@ import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
 import dev.zeith.thaumadds.content.data.world.PortalSealData;
 import dev.zeith.thaumadds.content.seal.PortalSealEffectType;
 import dev.zeith.thaumadds.init.*;
-import dev.zeith.thaumadds.net.S2CPacketSyncPortalTerrain;
+import dev.zeith.thaumadds.net.*;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.*;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -120,9 +120,17 @@ public class SealEffectPortal
 		
 		float[] outAngles = transformViewAngles(seal.getSealDirection(), remoteDir, entity.getXRot(), entity.getYRot());
 		
-		entity.teleportTo(level, placePos.x, placePos.y, placePos.z, Set.of(), outAngles[1], outAngles[0]);
-		seal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
-		remoteSeal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+		server.execute(() -> entity.teleportTo(level, placePos.x, placePos.y, placePos.z, Set.of(), outAngles[1], outAngles[0]));
+		if(entity instanceof Player pl)
+		{
+			level.playSound(pl, seal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
+			level.playSound(pl, remoteSeal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
+			Network.sendTo(pl, new S2CPacketUISound(SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F));
+		} else
+		{
+			seal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+			remoteSeal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+		}
 	}
 	
 	@Override
