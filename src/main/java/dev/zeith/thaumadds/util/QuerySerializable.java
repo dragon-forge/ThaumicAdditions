@@ -1,0 +1,75 @@
+package dev.zeith.thaumadds.util;
+
+import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
+import dev.zeith.lzvm.op.*;
+import dev.zeith.lzvm.program.*;
+import lombok.*;
+import net.minecraft.core.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
+import org.zeith.hammeranims.api.animation.interp.*;
+import org.zeith.hammerlib.api.io.ICompoundSerializable;
+
+import java.util.*;
+import java.util.function.Supplier;
+
+public class QuerySerializable
+		extends Query
+		implements ICompoundSerializable
+{
+	@Setter
+	@Getter
+	protected boolean loaded;
+	
+	protected final Map<String, ReadWriteVariable> savedVariables = new HashMap<>();
+	protected final Map<String, LzCallOp> functions = new HashMap<>();
+	
+	@Override
+	public LzVarOp findVar(String name)
+	{
+		return vars.computeIfAbsent(name, l -> savedVariables.computeIfAbsent(l, _v -> new ReadWriteVariable()));
+	}
+	
+	@Override
+	public LzCallOp findCall(String name, String descriptor)
+	{
+		return functions.get(name + descriptor);
+	}
+	
+	public void register(Level level, Supplier<BlockPos> position)
+	{
+		setVariable("query.x", LzVarOp.readOnly(() -> position.get().getX()));
+		setVariable("query.y", LzVarOp.readOnly(() -> position.get().getY()));
+		setVariable("query.z", LzVarOp.readOnly(() -> position.get().getZ()));
+		setVariable("query.aura.base", LzVarOp.readOnly(() -> AuraHelper.getAuraBase(level, position.get())));
+		setVariable("query.aura.vis", LzVarOp.readOnly(() -> AuraHelper.getVis(level, position.get())));
+		setVariable("query.aura.flux", LzVarOp.readOnly(() -> AuraHelper.getFlux(level, position.get())));
+		setVariable("query.aura.total", LzVarOp.readOnly(() -> AuraHelper.getTotalAura(level, position.get())));
+		setVariable("query.aura.saturation", LzVarOp.readOnly(() -> AuraHelper.getFluxSaturation(level, position.get())));
+		setVariable("query.aura.remaining_capacity", LzVarOp.readOnly(() -> AuraHelper.capacityRemaining(level, position.get())));
+	}
+	
+	public void registerFunction(String name, ArgType returnType, LzCallOp op, ArgType... argTypes)
+	{
+		var insn = new LzCallInsn(name, returnType, argTypes);
+		functions.put(insn.name + insn.descriptor, op);
+	}
+	
+	@Override
+	public CompoundTag serializeNBT(@Nullable HolderLookup.Provider provider)
+	{
+		CompoundTag tag = new CompoundTag();
+		for(Map.Entry<String, ReadWriteVariable> e : savedVariables.entrySet())
+			tag.putDouble(e.getKey(), e.getValue().get());
+		return tag;
+	}
+	
+	@Override
+	public void deserializeNBT(@Nullable HolderLookup.Provider provider, CompoundTag nbt)
+	{
+		for(String key : nbt.getAllKeys())
+			if(findVar(key) instanceof ReadWriteVariable rw)
+				rw.set(nbt.getDouble(key));
+	}
+}

@@ -19,7 +19,7 @@ public record SealCombination(List<TagOrEntryOrWildcard<IAspect>> symbols, Map<S
 	public static final Codec<SealCombination> CODEC = RecordCodecBuilder.create(inst -> inst
 			.group(
 					TagOrEntryOrWildcard.codec(IAspect.REGISTRY_KEY).listOf().fieldOf("symbols").forGetter(SealCombination::symbols),
-					ISealEffect.EFFECT_MAP_CODEC.fieldOf("effects").forGetter(SealCombination::effects),
+					ISealEffect.EFFECT_MAP_CODEC.fieldOf("instances").forGetter(SealCombination::effects),
 					ISealDisplay.CODEC.optionalFieldOf("display").forGetter(SealCombination::display)
 			).apply(inst, SealCombination::new)
 	);

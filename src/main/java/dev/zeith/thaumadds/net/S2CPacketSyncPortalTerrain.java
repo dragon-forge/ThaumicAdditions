@@ -1,7 +1,7 @@
 package dev.zeith.thaumadds.net;
 
 import dev.zeith.thaumadds.api.seal.ISealEntity;
-import dev.zeith.thaumadds.content.seal.effects.SealEffectPortal;
+import dev.zeith.thaumadds.content.seal.instances.SealInstPortal;
 import dev.zeith.thaumadds.init.SealEffectsTA;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.*;
@@ -48,7 +48,7 @@ public class S2CPacketSyncPortalTerrain
 			return;
 		s.withRuntime(sr ->
 		{
-			SealEffectPortal inst = sr.getInstance(SealEffectsTA.PORTAL, SealEffectPortal.class);
+			SealInstPortal inst = sr.getInstance(SealEffectsTA.PORTAL, SealInstPortal.class);
 			if(inst != null)
 				inst.remoteViewArea.deserializeNBT(l.registryAccess(), worldNbt);
 		});

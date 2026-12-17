@@ -12,7 +12,7 @@ import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
 import dev.zeith.thaumadds.client.render.RenderTypesTA;
 import dev.zeith.thaumadds.client.render.tile.TESRArcaneSeal;
 import dev.zeith.thaumadds.content.data.world.PortalSealData;
-import dev.zeith.thaumadds.content.seal.effects.SealEffectPortal;
+import dev.zeith.thaumadds.content.seal.instances.SealInstPortal;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.client.*;
 import net.minecraft.client.renderer.*;
@@ -37,7 +37,7 @@ import java.util.function.Supplier;
 @Slf4j
 @EventBusSubscriber(Dist.CLIENT)
 public class PortalSealRenderer
-		implements IClientSealRenderer<SealEffectPortal>
+		implements IClientSealRenderer<SealInstPortal>
 {
 	public static final ResourceLocation PORTAL_OPAQUE = InfoTA.tx("misc/portal_opaque");
 	public static final ResourceLocation PORTAL_SEETHROUGH = InfoTA.tx("misc/portal_seethrough");
@@ -79,7 +79,7 @@ public class PortalSealRenderer
 	}
 	
 	@Override
-	public void render(SealEffectPortal effect, MultiBufferSource buffers, PoseStack pose, int packedLighting, int packedOverlay, float partialTicks)
+	public void render(SealInstPortal effect, MultiBufferSource buffers, PoseStack pose, int packedLighting, int packedOverlay, float partialTicks)
 	{
 		ISealEntity seal = effect.getSeal();
 		float spin = seal.tickCount() + partialTicks;

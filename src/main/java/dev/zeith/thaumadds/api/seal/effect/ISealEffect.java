@@ -5,12 +5,17 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.*;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.init.RegistriesTA;
+import dev.zeith.thaumadds.util.MoExpression;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.Map;
 
 public interface ISealEffect<I extends SealEffectInstance<?>>
 {
+	MapCodec<Integer> COOLDOWN = Codec.intRange(0, 72000).optionalFieldOf("cooldown", 20);
+	MapCodec<Integer> INTERVAL = Codec.intRange(1, 72000).optionalFieldOf("interval", 20);
+	MapCodec<MoExpression> ON_WORK = MoExpression.CODEC.optionalFieldOf("on_work", MoExpression.ZERO);
+	
 	Codec<ISealEffect<?>> CODEC = Codec.lazyInitialized(() -> RegistriesTA.SEAL_EFFECT_TYPES.byNameCodec().dispatch("type", ISealEffect::type, SealEffectType::codec));
 	Codec<Map<SealEffectType<?, ?>, ISealEffect<?>>> EFFECT_MAP_CODEC = Codec
 			.of(ISealEffect::encodeEffects, ISealEffect::decodeEffects)

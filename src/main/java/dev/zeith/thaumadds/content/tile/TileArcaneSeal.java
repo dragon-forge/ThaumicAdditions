@@ -5,7 +5,7 @@ import dev.zeith.thaumadds.api.seal.*;
 import dev.zeith.thaumadds.api.tile.ITintedTile;
 import dev.zeith.thaumadds.api.utils.FixedSizeList;
 import dev.zeith.thaumadds.content.block.BlockArcaneSeal;
-import dev.zeith.thaumadds.util.AspectUtil;
+import dev.zeith.thaumadds.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.nbt.*;
@@ -18,7 +18,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jetbrains.annotations.*;
+import org.zeith.hammeranims.api.animation.interp.*;
 import org.zeith.hammeranims.core.utils.InstanceHelpers;
+import org.zeith.hammerlib.api.io.NBTSerializable;
 import org.zeith.hammerlib.net.properties.*;
 import org.zeith.hammerlib.tiles.TileSyncableTickable;
 
@@ -38,6 +40,9 @@ public class TileArcaneSeal
 	protected final PropertyBool isWorking = new PropertyBool();
 	protected final PropertyUUID owner = new PropertyUUID();
 	
+	@NBTSerializable("Query")
+	protected final QuerySerializable query = new QuerySerializable();
+	
 	public TileArcaneSeal(BlockEntityType<?> type, BlockPos pos, BlockState state)
 	{
 		super(type, pos, state);
@@ -50,6 +55,12 @@ public class TileArcaneSeal
 	{
 		if(atTickRate(100))
 			refreshRuntime(registryAccess());
+		if(!query.isLoaded())
+		{
+			QueryWorld.registerWorldVariables(query, level, query::setVariable);
+			query.register(level, this::getSealPos);
+			query.setLoaded(true);
+		}
 	}
 	
 	@Override
@@ -186,6 +197,12 @@ public class TileArcaneSeal
 	{
 		setChanged();
 		if(syncToClients) sync();
+	}
+	
+	@Override
+	public @NotNull Query getSealQuery()
+	{
+		return query;
 	}
 	
 	@Override

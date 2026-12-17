@@ -1,6 +1,9 @@
 package dev.zeith.thaumadds.api.seal.effect;
 
+import dev.zeith.lzvm.jvm.*;
+import dev.zeith.thaumadds.ThaumicAdditions;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
+import dev.zeith.thaumadds.util.MoExpression;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
@@ -10,6 +13,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.*;
+import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.api.io.IAutoNBTSerializable;
 
 public abstract class SealEffectInstance<T extends ISealEffect<?>>
@@ -22,6 +27,25 @@ public abstract class SealEffectInstance<T extends ISealEffect<?>>
 	{
 		this.seal = seal;
 		this.config = config;
+		initExpressions(seal.getSealQuery(), config);
+	}
+	
+	protected void initExpressions(@NotNull Query query, T config)
+	{
+	}
+	
+	protected final @NotNull LzExpression createExpression(@NotNull Query query, @Nullable MoExpression expression, double fallback)
+	{
+		if(expression == null)
+			return new ConstantExpression(fallback);
+		try
+		{
+			return expression.instantiate(query);
+		} catch(Exception e)
+		{
+			ThaumicAdditions.log.error("Failed to evaluate seal expression: {}", expression.expression(), e);
+			return new ConstantExpression(fallback);
+		}
 	}
 	
 	public final SealEffectType<?, ?> type()

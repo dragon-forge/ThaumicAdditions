@@ -1,0 +1,12 @@
+{
+  "symbols": [
+    "thaumaturge:vacuos",
+    "thaumaturge:vacuos",
+    "thaumaturge:vacuos"
+  ],
+  "effects": {
+    "thaumadds:pickup_items": {
+      "radius": 4
+    }
+  }
+}

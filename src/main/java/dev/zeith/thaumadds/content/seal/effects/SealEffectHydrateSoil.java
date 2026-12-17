@@ -4,78 +4,27 @@ import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.*;
+import dev.zeith.thaumadds.content.seal.instances.SealInstHydrateSoil;
 import dev.zeith.thaumadds.init.SealEffectsTA;
-import dev.zeith.thaumadds.util.world.PosCursor;
-import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.common.FarmlandWaterManager;
-import net.neoforged.neoforge.common.ticket.AABBTicket;
 
-public class SealEffectHydrateSoil
-		extends SealEffectInstance<SealEffectHydrateSoil.SealEffectHydrateSoilConfigured>
+public record SealEffectHydrateSoil(int radius)
+		implements ISealEffect<SealInstHydrateSoil>
 {
-	public final PosCursor cursor = new PosCursor();
+	public static final MapCodec<SealEffectHydrateSoil> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
+			.group(
+					Codec.intRange(1, 32).fieldOf("radius").forGetter(SealEffectHydrateSoil::radius)
+			).apply(inst, SealEffectHydrateSoil::new)
+	);
 	
-	protected AABBTicket ticket;
-	
-	public SealEffectHydrateSoil(ISealEntity seal, SealEffectHydrateSoilConfigured config)
+	@Override
+	public SealEffectType<?, SealInstHydrateSoil> type()
 	{
-		super(seal, config);
-		this.cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
+		return SealEffectsTA.HYDRATE_SOIL;
 	}
 	
 	@Override
-	public void updateServer(ServerLevel level)
+	public SealInstHydrateSoil createInstance(ISealEntity seal)
 	{
-		if(seal.tickCount() % 20 != 0 && ticket != null && cursor.volume > 0) return;
-		defineWorkingArea();
-		if(ticket == null || !ticket.axisAlignedBB.equals(cursor.boundary()))
-			setTicket(FarmlandWaterManager.addAABBTicket(level, cursor.boundary()));
-	}
-	
-	public void setTicket(AABBTicket ticket)
-	{
-		if(this.ticket != null) this.ticket.invalidate();
-		this.ticket = ticket;
-	}
-	
-	@Override
-	public void onUnload()
-	{
-		setTicket(null);
-	}
-	
-	@Override
-	public void dispose()
-	{
-		setTicket(null);
-	}
-	
-	protected void defineWorkingArea()
-	{
-		int radius = config.radius();
-		SealEffectInstance.fromSealAndRange(cursor, seal, radius, -2, 1);
-	}
-	
-	public record SealEffectHydrateSoilConfigured(int radius)
-			implements ISealEffect<SealEffectHydrateSoil>
-	{
-		public static final MapCodec<SealEffectHydrateSoilConfigured> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
-				.group(
-						Codec.intRange(1, 32).fieldOf("radius").forGetter(SealEffectHydrateSoilConfigured::radius)
-				).apply(inst, SealEffectHydrateSoilConfigured::new)
-		);
-		
-		@Override
-		public SealEffectType<?, SealEffectHydrateSoil> type()
-		{
-			return SealEffectsTA.HYDRATE_SOIL;
-		}
-		
-		@Override
-		public SealEffectHydrateSoil createInstance(ISealEntity seal)
-		{
-			return new SealEffectHydrateSoil(seal, this);
-		}
+		return new SealInstHydrateSoil(seal, this);
 	}
 }

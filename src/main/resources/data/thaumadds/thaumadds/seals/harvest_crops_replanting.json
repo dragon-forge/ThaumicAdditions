@@ -1,0 +1,19 @@
+{
+  "symbols": [
+    "thaumaturge:instrumentum",
+    "thaumaturge:herba",
+    "thaumaturge:ordo"
+  ],
+  "effects": {
+    "thaumadds:harvest_crops": {
+      "radius": 4,
+      "replant": true,
+      "interval": 10,
+      "on_work": "v.pollute += math.random_integer(1, 15) == 1"
+    },
+    "thaumadds:modify_aura": {
+      "flux": "t.cached_pollution = v.pollute; v.pollute = 0; t.cached_pollution * 0.15",
+      "visible": true
+    }
+  }
+}

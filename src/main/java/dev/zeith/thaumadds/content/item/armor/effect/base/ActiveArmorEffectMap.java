@@ -51,7 +51,7 @@ public record ActiveArmorEffectMap(
 	public String toString()
 	{
 		return "ActiveArmorEffectMap{" +
-				"effects=" + effects +
+				"instances=" + effects +
 				'}';
 	}
 	

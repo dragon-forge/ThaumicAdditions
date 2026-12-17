@@ -33,8 +33,13 @@ public interface IAspectTypedItem
 	
 	default ItemStack forAspect(Holder<IAspect> holder)
 	{
+		return forAspect(holder, 1);
+	}
+	
+	default ItemStack forAspect(Holder<IAspect> holder, int count)
+	{
 		var it = new ItemStack((Item) this);
-		it.set(TTDataComponents.CRYSTAL_ASPECT, new AspectInstance(holder, 1));
+		it.set(TTDataComponents.CRYSTAL_ASPECT, new AspectInstance(holder, count));
 		return it;
 	}
 	

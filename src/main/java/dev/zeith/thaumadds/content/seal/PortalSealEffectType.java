@@ -4,19 +4,20 @@ import com.mojang.serialization.MapCodec;
 import dev.zeith.thaumadds.api.seal.effect.SealEffectType;
 import dev.zeith.thaumadds.api.seal.effect.client.IClientSealRenderer;
 import dev.zeith.thaumadds.client.render.seal.PortalSealRenderer;
-import dev.zeith.thaumadds.content.seal.effects.SealEffectPortal;
+import dev.zeith.thaumadds.content.seal.effects.SealEffectPortalConfigured;
+import dev.zeith.thaumadds.content.seal.instances.SealInstPortal;
 
 public class PortalSealEffectType
-		extends SealEffectType<SealEffectPortal.SealEffectPortalConfigured, SealEffectPortal>
+		extends SealEffectType<SealEffectPortalConfigured, SealInstPortal>
 {
 	@Override
-	public MapCodec<SealEffectPortal.SealEffectPortalConfigured> codec()
+	public MapCodec<SealEffectPortalConfigured> codec()
 	{
-		return SealEffectPortal.SealEffectPortalConfigured.CODEC;
+		return SealEffectPortalConfigured.CODEC;
 	}
 	
 	@Override
-	protected IClientSealRenderer<SealEffectPortal> createRenderer()
+	protected IClientSealRenderer<SealInstPortal> createRenderer()
 	{
 		return new PortalSealRenderer();
 	}

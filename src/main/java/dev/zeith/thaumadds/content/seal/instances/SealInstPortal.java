@@ -1,13 +1,12 @@
-package dev.zeith.thaumadds.content.seal.effects;
+package dev.zeith.thaumadds.content.seal.instances;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
-import dev.zeith.thaumadds.api.seal.effect.*;
+import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
 import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
 import dev.zeith.thaumadds.content.data.world.PortalSealData;
-import dev.zeith.thaumadds.content.seal.PortalSealEffectType;
+import dev.zeith.thaumadds.content.seal.effects.SealEffectPortalConfigured;
 import dev.zeith.thaumadds.init.*;
 import dev.zeith.thaumadds.net.*;
 import dev.zeith.thaumadds.util.AspectUtil;
@@ -26,14 +25,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.NotNull;
+import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.api.io.*;
 import org.zeith.hammerlib.net.Network;
 import org.zeith.hammerlib.util.world.WorldSnapshot;
 
 import java.util.*;
 
-public class SealEffectPortal
-		extends SealEffectInstance<SealEffectPortal.SealEffectPortalConfigured>
+public class SealInstPortal
+		extends SealEffectInstance<SealEffectPortalConfigured>
 {
 	public final PosCursor cursor = new PosCursor();
 	
@@ -44,16 +44,21 @@ public class SealEffectPortal
 	public int cooldown;
 	
 	protected Optional<Holder<IAspect>> prevChannel;
-	
 	protected List<OrientedGlobalPos> allPositions = List.of();
-	
 	public final WorldSnapshot remoteViewArea = new WorldSnapshot();
-	
 	public int prevHoleSize, holeSize, targetHoleSize;
 	
-	public SealEffectPortal(ISealEntity seal, SealEffectPortalConfigured config)
+	protected LzExpression onWork;
+	
+	public SealInstPortal(ISealEntity seal, SealEffectPortalConfigured config)
 	{
 		super(seal, config);
+	}
+	
+	@Override
+	protected void initExpressions(@NotNull Query query, SealEffectPortalConfigured config)
+	{
+		onWork = createExpression(query, config.onWork(), 1.0);
 	}
 	
 	public static float[] transformViewAngles(Direction in, Direction out, float xRot, float yRot)
@@ -111,7 +116,7 @@ public class SealEffectPortal
 			return;
 		}
 		var sr = remoteSeal.getRuntime();
-		SealEffectPortal remotePortal = sr != null ? sr.getInstance(SealEffectsTA.PORTAL, SealEffectPortal.class) : null;
+		SealInstPortal remotePortal = sr != null ? sr.getInstance(SealEffectsTA.PORTAL, SealInstPortal.class) : null;
 		if(remotePortal == null)
 		{
 			PortalSealData.get(server).invalidatePosition(rem.globalPos());
@@ -132,7 +137,7 @@ public class SealEffectPortal
 			level.playSound(pl, seal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
 			level.playSound(pl, remoteSeal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
 			Network.sendTo(pl, new S2CPacketUISound(SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F));
-			remotePortal.cooldown = 30;
+			remotePortal.cooldown = remotePortal.config.cooldown();
 			remoteSeal.sealChanged(false);
 		} else
 		{
@@ -305,7 +310,7 @@ public class SealEffectPortal
 			return;
 		}
 		var sr = seal.getRuntime();
-		SealEffectPortal remotePortal = sr != null ? sr.getInstance(SealEffectsTA.PORTAL, SealEffectPortal.class) : null;
+		SealInstPortal remotePortal = sr != null ? sr.getInstance(SealEffectsTA.PORTAL, SealInstPortal.class) : null;
 		if(remotePortal == null)
 		{
 			PortalSealData.get(server).invalidatePosition(rem.globalPos());
@@ -372,29 +377,6 @@ public class SealEffectPortal
 	{
 		int radius = config.viewDistance();
 		SealEffectInstance.fromSealAndRange(cursor, seal, radius, -radius, radius);
-	}
-	
-	public record SealEffectPortalConfigured(int channelIndex, int viewDistance)
-			implements ISealEffect<SealEffectPortal>
-	{
-		public static final MapCodec<SealEffectPortalConfigured> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
-				.group(
-						Codec.intRange(-1, 32).fieldOf("channel_index").forGetter(SealEffectPortalConfigured::channelIndex),
-						Codec.intRange(0, 48).fieldOf("view_distance").forGetter(SealEffectPortalConfigured::viewDistance)
-				).apply(inst, SealEffectPortalConfigured::new)
-		);
-		
-		@Override
-		public PortalSealEffectType type()
-		{
-			return SealEffectsTA.PORTAL;
-		}
-		
-		@Override
-		public SealEffectPortal createInstance(ISealEntity seal)
-		{
-			return new SealEffectPortal(seal, this);
-		}
 	}
 	
 	@Override

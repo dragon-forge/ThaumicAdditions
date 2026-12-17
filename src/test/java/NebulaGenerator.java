@@ -10,18 +10,23 @@ public class NebulaGenerator
 {
 	public static void main(String[] args) throws Exception
 	{
-		int width = args.length > 0 ? Integer.parseInt(args[0]) : 1024;
+		int width = args.length > 0 ? Integer.parseInt(args[0]) : 64;
 		int height = args.length > 1 ? Integer.parseInt(args[1]) : width;
-		File output = new File(args.length > 2 ? args[2] : "nebula.png");
-		long seed = args.length > 3 ? Long.parseLong(args[3]) : System.nanoTime();
-		
-		seed = 3168502175400L;
-		
-		BufferedImage image = generate(width, height, seed);
-		
-		ImageIO.write(image, "png", output);
-		System.out.println("Generated: " + output.getAbsolutePath());
-		System.out.println("Seed: " + seed);
+		File outputDir = new File("runs/texproc/nebula");
+		outputDir.mkdirs();
+		for(int i = 0; i < 32; i++)
+		{
+			File output = new File(outputDir, "nebula_" + i + ".png");
+			long seed = args.length > 3 ? Long.parseLong(args[3]) : System.nanoTime();
+
+//		seed = 3168502175400L;
+			
+			BufferedImage image = generate(width, height, seed);
+			
+			ImageIO.write(image, "png", output);
+			System.out.println("Generated: " + output.getAbsolutePath());
+			System.out.println("Seed: " + seed);
+		}
 	}
 	
 	public static BufferedImage generate(int width, int height, long seed)

@@ -108,8 +108,8 @@ public class RecipesTA
 			     .gated(sealSymbolsResearch)
 			     .catalyst(crystal(aspectKey))
 			     .aspect(aspectKey, 10)
-			     .addAll(Tags.Items.NUGGETS_GOLD, Tags.Items.NUGGETS_GOLD, Tags.Items.NUGGETS_GOLD, Tags.Items.NUGGETS_GOLD)
-			     .result(SEAL_SYMBOL.forAspect(asp))
+			     .addAll(Tags.Items.NUGGETS_GOLD, Tags.Items.NUGGETS_GOLD, Tags.Items.NUGGETS_GOLD, Tags.Items.NUGGETS_GOLD, TTItemTags.NITORS)
+			     .result(SEAL_SYMBOL.forAspect(asp, 2))
 			     .register();
 			
 			// Add missing vis crystal recipe since they are not dynamic:
