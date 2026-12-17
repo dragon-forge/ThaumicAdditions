@@ -25,6 +25,7 @@ import org.jetbrains.annotations.Nullable;
 import org.zeith.hammerlib.api.blocks.ICustomBlockItem;
 import org.zeith.hammerlib.api.items.ITabItem;
 import org.zeith.hammerlib.core.adapter.BlockHarvestAdapter;
+import org.zeith.hammerlib.util.mcf.shapes.ShapeUtils;
 
 import java.util.*;
 
@@ -32,11 +33,27 @@ public class BlockCrystalBlock
 		extends WaterloggableBlock
 		implements ICustomBlockItem, AltarStabiliser, EntityBlock, ITabItem
 {
+	public static final VoxelShape[] SHAPES = ShapeUtils.createShapesFromUp(Shapes.or(
+			box(2, 0, 2, 14, 2, 14),
+			box(0, 2, 4, 6, 12, 10),
+			box(5, 2, 10, 10, 11, 16),
+			box(4, 2, 0, 8, 8.75, 4),
+			box(6, 2, 0, 11, 15, 10),
+			box(11, 2, 5, 16, 11.5, 10),
+			box(11, 2, 9, 16, 6, 15)
+	));
+	
 	public BlockCrystalBlock(Properties props)
 	{
 		super(props);
 		BlockHarvestAdapter.bindTool(BlockHarvestAdapter.MineableType.PICKAXE, Tiers.STONE, this);
 		registerDefaultState(defaultBlockState().setValue(BlockStateProperties.FACING, Direction.NORTH));
+	}
+	
+	@Override
+	protected VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext)
+	{
+		return SHAPES[pState.getValue(BlockStateProperties.FACING).ordinal()];
 	}
 	
 	@Override

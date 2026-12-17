@@ -1,16 +1,15 @@
 {
 	"variants": {
 		"facing=up": [
-          { "model": "thaumadds:block/crystal_block" },
-          { "model": "thaumadds:block/crystal_block", "y": 90 },
-          { "model": "thaumadds:block/crystal_block", "y": 180 },
-          { "model": "thaumadds:block/crystal_block", "y": 270 }
+          {
+            "model": "thaumadds:block/crystal_block"
+          }
 		],
 		"facing=down": [
-          { "model": "thaumadds:block/crystal_block", "x": 180 },
-          { "model": "thaumadds:block/crystal_block", "x": 180, "y": 90 },
-          { "model": "thaumadds:block/crystal_block", "x": 180, "y": 180 },
-          { "model": "thaumadds:block/crystal_block", "x": 180, "y": 270 }
+          {
+            "model": "thaumadds:block/crystal_block",
+            "x": 180
+          }
 		],
 		"facing=north": [
           { "model": "thaumadds:block/crystal_block", "x": 90 }
