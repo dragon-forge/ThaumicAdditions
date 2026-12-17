@@ -1,7 +1,10 @@
 {
   "values": [
+    "#thaumadds:smelters",
     "thaumaturge:infusion_matrix",
     "thaumaturge:recharge_pedestal",
-    "thaumaturge:arcane_bore"
+    "thaumaturge:arcane_bore",
+    "thaumaturge:deconstruction_table",
+    "thaumadds:growth_chamber"
   ]
 }

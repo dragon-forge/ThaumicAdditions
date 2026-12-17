@@ -7,8 +7,9 @@ import net.minecraft.core.*;
 import net.minecraft.sounds.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.*;
+import org.joml.Matrix4d;
 import org.zeith.hammerlib.HammerLib;
 import org.zeith.hammerlib.util.mcf.LogicalSidePredictor;
 
@@ -33,6 +34,17 @@ public interface ISealEntity
 	Level getSealLevel();
 	
 	BlockPos getSealPos();
+	
+	boolean isWorking();
+	
+	default AABB getSealBB()
+	{
+		var lvl = getSealLevel();
+		var pos = getSealPos();
+		var sh = lvl.getBlockState(pos).getShape(lvl, pos);
+		if(!sh.isEmpty()) return sh.bounds().move(pos);
+		return new AABB(pos);
+	}
 	
 	Direction getSealDirection();
 	
@@ -82,6 +94,15 @@ public interface ISealEntity
 	default Vec3 getSealNormald()
 	{
 		return Vec3.atLowerCornerOf(getSealDirection().getNormal());
+	}
+	
+	default Matrix4d getLocalTransform()
+	{
+		var boundary = getSealBB();
+		var center = boundary.getCenter();
+		return new Matrix4d()
+				.translate(center.x, center.y, center.z)
+				.rotate(getSealDirection().getRotation());
 	}
 	
 	void sealChanged(boolean syncToClients);

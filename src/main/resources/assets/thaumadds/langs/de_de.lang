@@ -215,6 +215,23 @@ seal_combination.thaumadds.undefined=This seal does something mysterious...
 seal_combination.thaumadds.pickup_items=This seal sucks nearby items towards itself and places them inside a container located within 2 blocks.
 seal_combination.thaumadds.portal=This seal creates a portal through which you can travel.
 seal_combination.thaumadds.portal_attuned=This seal creates a portal through which you can travel. Currently linked to the %s Rune network.
+seal_combination.thaumadds.boost=This seal boosts the speed of any thaumic devices operating nearby.
+seal_combination.thaumadds.boost.lesser=This seal charges the local aura at a slow rate, boosting any thaumic devices operating nearby.
+seal_combination.thaumadds.boost.greater=This seal greatly boosts any thaumic devices operating nearby.
+seal_combination.thaumadds.sensor.animals=This seal powers the block it is placed upon if it detects animals within a moderate range.
+seal_combination.thaumadds.sensor.anything_short=This seal powers the block it is placed upon if it detects items, creatures or players within a short range.
+seal_combination.thaumadds.sensor.anything_long=This seal powers the block it is placed upon if it detects items, creatures or players within a long range.
+seal_combination.thaumadds.sensor.hostiles=This seal powers the block it is placed upon if it detects hostile creatures within a moderate range.
+seal_combination.thaumadds.sensor.items=This seal powers the block it is placed upon if it detects items within a moderate range.
+seal_combination.thaumadds.sensor.players=This seal powers the block it is placed upon if it detects players within a moderate range.
+seal_combination.thaumadds.farming.till_soil=This seal tills the earth within a moderate radius.
+seal_combination.thaumadds.farming.till_soil.lesser=This seal tills the earth within a short radius.
+seal_combination.thaumadds.farming.till_soil.greater=This seal tills the earth within a large radius.
+seal_combination.thaumadds.farming.till_soil.fast=This seal rapidly tills the earth within a moderate radius.
+seal_combination.thaumadds.farming.fertilize_crops=This seal
+seal_combination.thaumadds.farming.harvest_crops=This seal
+seal_combination.thaumadds.farming.harvest_crops.replant=This seal
+seal_combination.thaumadds.farming.hydrate_soil=This seal
 
 ##########
 

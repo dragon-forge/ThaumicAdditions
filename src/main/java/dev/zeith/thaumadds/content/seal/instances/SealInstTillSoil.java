@@ -4,7 +4,7 @@ import com.leclowndu93150.thaumaturge.content.particle.VisSparkleParticleOptions
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
-import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
+import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectTillSoil;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
@@ -27,6 +27,7 @@ import org.zeith.hammerlib.util.mcf.LogicalSidePredictor;
 
 public class SealInstTillSoil
 		extends SealEffectInstance<SealEffectTillSoil>
+		implements IServerTickingSealInstance
 {
 	@NBTSerializable
 	public final PosCursor cursor = new PosCursor();
@@ -91,6 +92,7 @@ public class SealInstTillSoil
 			).delay(20 + (int) Mth.sqrt((float) pos.distSqr(sealPos))).enqueue(level);
 			
 			onWork.get();
+			stayWorking();
 			
 			break;
 		}

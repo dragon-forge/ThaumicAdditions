@@ -11,7 +11,11 @@ public class MoLangTester
 	static IClassDefiner CLASS_LOADER = new LzJVM.LzClassLoader();
 	static final LzJvmCompiler JVM_COMPILER = new LzJvmCompiler();
 	static final MoLangCompiler MOLANG_COMPILER = new MoLangCompiler();
-	static QuerySerializable q = new QuerySerializable();
+	static QuerySerializable q = new QuerySerializable(null, () ->
+	{
+		System.out.println("Store has changed!");
+	}
+	);
 	
 	public static void main(String[] args)
 	{

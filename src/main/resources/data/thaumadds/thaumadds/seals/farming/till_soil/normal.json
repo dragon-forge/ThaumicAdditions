@@ -1,10 +1,12 @@
 {
+  "description": "seal_combination.thaumadds.farming.till_soil",
   "symbols": [
+    "thaumaturge:terra",
     "thaumaturge:terra"
   ],
   "effects": {
     "thaumadds:till_soil": {
-      "radius": 1,
+      "radius": 2,
       "on_work": "v.pollute += math.random_integer(1, 20) == 1"
     },
     "thaumadds:modify_aura": {

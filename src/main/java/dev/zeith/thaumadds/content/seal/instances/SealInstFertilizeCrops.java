@@ -2,7 +2,7 @@ package dev.zeith.thaumadds.content.seal.instances;
 
 import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
-import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
+import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectFertilizeCrops;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.Direction;
@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.BonemealableBlock;
 
 public class SealInstFertilizeCrops
 		extends SealEffectInstance<SealEffectFertilizeCrops>
+		implements IServerTickingSealInstance
 {
 	public final PosCursor cursor = new PosCursor();
 	
@@ -42,6 +43,7 @@ public class SealInstFertilizeCrops
 			grow.performBonemeal(level, random, pos, state);
 			
 			onWork.get();
+			stayWorking();
 			
 			break;
 		}

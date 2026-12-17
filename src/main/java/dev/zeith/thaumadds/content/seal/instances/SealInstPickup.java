@@ -2,7 +2,7 @@ package dev.zeith.thaumadds.content.seal.instances;
 
 import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
-import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
+import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectPickup;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.Direction;
@@ -17,6 +17,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 public class SealInstPickup
 		extends SealEffectInstance<SealEffectPickup>
+		implements IServerTickingSealInstance, IClientTickingSealInstance
 {
 	public final PosCursor cursor = new PosCursor();
 	
@@ -48,19 +49,20 @@ public class SealInstPickup
 				
 				ie.setNoGravity(true);
 				ie.setDeltaMovement(dir);
+				stayWorking();
 			}
 	}
 	
 	@Override
-	public void updateClient()
+	public void updateClient(Level level)
 	{
-		tick(seal.getSealLevel());
+		tick(level);
 	}
 	
 	@Override
 	public void updateServer(ServerLevel level)
 	{
-		tick(seal.getSealLevel());
+		tick(level);
 	}
 	
 	@Override

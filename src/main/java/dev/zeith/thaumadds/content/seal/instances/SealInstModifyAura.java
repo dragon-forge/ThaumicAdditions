@@ -3,12 +3,13 @@ package dev.zeith.thaumadds.content.seal.instances;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import dev.zeith.lzvm.jvm.*;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
-import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
+import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectModifyAura;
 import net.minecraft.server.level.ServerLevel;
 
 public class SealInstModifyAura
 		extends SealEffectInstance<SealEffectModifyAura>
+		implements IServerTickingSealInstance
 {
 	public final LzExpression visDelta, fluxDelta;
 	

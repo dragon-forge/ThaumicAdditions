@@ -260,8 +260,8 @@ public class BlockArcaneSeal
 	{
 		if(!pIsMoving && !pState.is(pNewState.getBlock()))
 		{
-			this.updateNeighbours(pState, pLevel, pPos);
 			super.onRemove(pState, pLevel, pPos, pNewState, pIsMoving);
+			this.updateNeighbours(pState, pLevel, pPos);
 		}
 	}
 	

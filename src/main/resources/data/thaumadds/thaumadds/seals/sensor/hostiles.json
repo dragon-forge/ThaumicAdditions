@@ -1,0 +1,20 @@
+{
+  "description": "seal_combination.thaumadds.sensor.hostiles",
+  "symbols": [
+    "thaumaturge:praecantatio",
+    "thaumaturge:sensus",
+    "thaumaturge:aversio"
+  ],
+  "effects": {
+    "thaumadds:sensor": {
+      "radius": 6,
+      "output": "v.sensor",
+      "filter": {
+        "monsters": true
+      }
+    },
+    "thaumadds:redstone": {
+      "value": "v.sensor"
+    }
+  }
+}

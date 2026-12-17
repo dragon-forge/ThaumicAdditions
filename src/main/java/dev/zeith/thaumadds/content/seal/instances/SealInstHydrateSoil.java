@@ -1,7 +1,7 @@
 package dev.zeith.thaumadds.content.seal.instances;
 
 import dev.zeith.thaumadds.api.seal.ISealEntity;
-import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
+import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectHydrateSoil;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.Direction;
@@ -11,6 +11,7 @@ import net.neoforged.neoforge.common.ticket.AABBTicket;
 
 public class SealInstHydrateSoil
 		extends SealEffectInstance<SealEffectHydrateSoil>
+		implements IServerTickingSealInstance
 {
 	public final PosCursor cursor = new PosCursor();
 	
@@ -27,6 +28,7 @@ public class SealInstHydrateSoil
 	{
 		if(seal.tickCount() % 20 != 0 && ticket != null && cursor.volume > 0) return;
 		defineWorkingArea();
+		stayWorking();
 		if(ticket == null || !ticket.axisAlignedBB.equals(cursor.boundary()))
 			setTicket(FarmlandWaterManager.addAABBTicket(level, cursor.boundary()));
 	}

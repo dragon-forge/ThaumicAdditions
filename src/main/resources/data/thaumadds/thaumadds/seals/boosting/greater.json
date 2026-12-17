@@ -1,0 +1,36 @@
+{
+  "description": "seal_combination.thaumadds.boost.greater",
+  "symbols": [
+    "thaumaturge:praecantatio",
+    "thaumaturge:praecantatio",
+    "thaumaturge:praecantatio"
+  ],
+  "effects": {
+    "thaumadds:molang": {
+      "interval": 100,
+      "variables": {
+        "v.vis": "v.vis + (q.aura.vis < q.aura.base * 0.75) * math.random(0.1, 1)"
+      }
+    },
+    "thaumadds:modify_aura": {
+      "vis": "t.cached_vis = v.vis; v.vis = 0; t.cached_vis"
+    },
+    "thaumadds:tick_boost": {
+      "selector": "#thaumadds:magical_devices",
+      "max_boosts": 6,
+      "radius": 8,
+      "search_interval": 10,
+      "interval": 15,
+      "boosted_ticks": 3
+    },
+    "thaumadds:wisp": {
+      "color": "AF60FF",
+      "interval": 3,
+      "condition": "true",
+      "count": "q.is_working ? 2 : (math.random_integer(0, 10) == 0 ? 1 : 0)",
+      "x": "math.random(-1, 1)",
+      "y": "math.random(0.25, 1.25)",
+      "z": "math.random(-1, 1)"
+    }
+  }
+}

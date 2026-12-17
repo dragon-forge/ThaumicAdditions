@@ -2,7 +2,7 @@ package dev.zeith.thaumadds.content.seal.instances;
 
 import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
-import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
+import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectHarvestCrops;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
@@ -17,6 +17,7 @@ import net.neoforged.neoforge.common.Tags;
 
 public class SealInstHarvestCrops
 		extends SealEffectInstance<SealEffectHarvestCrops>
+		implements IServerTickingSealInstance
 {
 	public final PosCursor cursor = new PosCursor();
 	
@@ -47,6 +48,7 @@ public class SealInstHarvestCrops
 			harvest(level, pos);
 			
 			onWork.get();
+			stayWorking();
 			
 			break;
 		}

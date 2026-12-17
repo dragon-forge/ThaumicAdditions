@@ -2,12 +2,13 @@ package dev.zeith.thaumadds.content.seal.instances;
 
 import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
-import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
+import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectRedstone;
 import net.minecraft.server.level.ServerLevel;
 
 public class SealInstRedstoneSignal
 		extends SealEffectInstance<SealEffectRedstone>
+		implements IServerTickingSealInstance
 {
 	public final LzExpression value;
 	

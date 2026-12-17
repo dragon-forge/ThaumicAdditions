@@ -1,0 +1,21 @@
+{
+  "description": "seal_combination.thaumadds.sensor.animals",
+  "symbols": [
+    "thaumaturge:praecantatio",
+    "thaumaturge:sensus",
+    "thaumaturge:terra"
+  ],
+  "effects": {
+    "thaumadds:sensor": {
+      "radius": 6,
+      "interval": 5,
+      "output": "v.sensor",
+      "filter": {
+        "animals": true
+      }
+    },
+    "thaumadds:redstone": {
+      "value": "v.sensor"
+    }
+  }
+}

@@ -21,12 +21,13 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jetbrains.annotations.*;
 import org.zeith.hammeranims.api.animation.interp.QueryWorld;
 import org.zeith.hammeranims.core.utils.InstanceHelpers;
-import org.zeith.hammerlib.api.io.NBTSerializable;
 import org.zeith.hammerlib.net.properties.*;
 import org.zeith.hammerlib.tiles.TileSyncableTickable;
 import org.zeith.hammerlib.util.mcf.Resources;
 
 import java.util.*;
+
+import static net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
 
 public class TileArcaneSeal
 		extends TileSyncableTickable
@@ -35,6 +36,7 @@ public class TileArcaneSeal
 	protected final List<Holder<IAspect>> symbols = new FixedSizeList<>(maxSymbols());
 	protected OptionalInt dye = OptionalInt.empty();
 	protected boolean isUnloading = false;
+	protected boolean isBeingRemoved = false;
 	
 	protected SealRuntime runtime;
 	protected CompoundTag pendingRuntimeTag, pendingSyncTag;
@@ -43,8 +45,7 @@ public class TileArcaneSeal
 	protected final PropertyBool isWorking = new PropertyBool();
 	public final PropertyUUID owner = new PropertyUUID();
 	
-	@NBTSerializable("Query")
-	protected final QuerySerializable query = new QuerySerializable();
+	protected final QuerySerializable query = new QuerySerializable(this, this::setChanged);
 	
 	public TileArcaneSeal(BlockEntityType<?> type, BlockPos pos, BlockState state)
 	{
@@ -53,17 +54,25 @@ public class TileArcaneSeal
 		dispatcher.registerProperty("owner", owner);
 	}
 	
-	@Override
-	public void update()
+	protected boolean setupQuery()
 	{
-		if(atTickRate(100))
-			refreshRuntime(registryAccess(), false);
-		if(!query.isLoaded())
+		if(query.isLoaded()) return true;
+		if(level != null)
 		{
 			QueryWorld.registerWorldVariables(query, level, query::setVariable);
 			query.register(level, this::getSealPos);
 			query.setLoaded(true);
+			return true;
 		}
+		return false;
+	}
+	
+	@Override
+	public void update()
+	{
+		setupQuery();
+		if(atTickRate(100))
+			refreshRuntime(registryAccess(), false);
 	}
 	
 	@Override
@@ -72,7 +81,7 @@ public class TileArcaneSeal
 		update();
 		
 		if(runtime != null)
-			runtime.updateClient();
+			runtime.updateClient(level);
 	}
 	
 	@Override
@@ -102,6 +111,7 @@ public class TileArcaneSeal
 	public void setRemoved()
 	{
 		super.setRemoved();
+		isBeingRemoved = true;
 		if(!isUnloading) setRuntime(null);
 	}
 	
@@ -129,20 +139,20 @@ public class TileArcaneSeal
 		
 		boolean changed = false;
 		
-		if(runtime == null || !runtime.combination().equals(combo))
+		if(setupQuery() && (runtime == null || !runtime.combination().equals(combo)))
 		{
 			setRuntime(SealRuntime.create(this, combo));
 			changed = true;
 		}
 		
-		if(pendingRuntimeTag != null)
+		if(pendingRuntimeTag != null && runtime != null)
 		{
 			runtime.deserializeNBT(regs, pendingRuntimeTag);
 			pendingRuntimeTag = null;
 			changed = true;
 		}
 		
-		if(pendingSyncTag != null)
+		if(pendingSyncTag != null && runtime != null)
 		{
 			runtime.deserializeUpdate(regs, pendingSyncTag);
 			pendingSyncTag = null;
@@ -154,7 +164,11 @@ public class TileArcaneSeal
 	
 	protected void setRuntime(SealRuntime runtime)
 	{
-		if(this.runtime != null && this.runtime != runtime) this.runtime.dispose();
+		if(this.runtime != null && this.runtime != runtime)
+		{
+			this.runtime.dispose();
+			setEmittedRedstoneSignal(0);
+		}
 		this.runtime = runtime;
 		this.lastCombination = runtime != null ? runtime.combination() : null;
 	}
@@ -195,6 +209,12 @@ public class TileArcaneSeal
 	}
 	
 	@Override
+	public boolean isWorking()
+	{
+		return isWorking.getBoolean();
+	}
+	
+	@Override
 	public Direction getSealDirection()
 	{
 		return getBlockState().getValue(BlockStateProperties.FACING);
@@ -209,7 +229,11 @@ public class TileArcaneSeal
 	@Override
 	public void setEmittedRedstoneSignal(@Range(from = 0, to = 15) int strength)
 	{
-		level.setBlockAndUpdate(worldPosition, getBlockState().setValue(BlockStateProperties.POWER, Mth.clamp(strength, 0, 15)));
+		if(isUnloading || isBeingRemoved) return;
+		var st = getBlockState();
+		level.setBlockAndUpdate(worldPosition, st.setValue(BlockStateProperties.POWER, Mth.clamp(strength, 0, 15)));
+		level.updateNeighborsAt(worldPosition, st.getBlock());
+		level.updateNeighborsAt(worldPosition.relative(st.getValue(FACING).getOpposite()), st.getBlock());
 	}
 	
 	@Override
@@ -297,6 +321,8 @@ public class TileArcaneSeal
 	public CompoundTag writeNBT(CompoundTag nbt, HolderLookup.Provider provider)
 	{
 		nbt = super.writeNBT(nbt, provider);
+		var qd = query.serializeNBT(provider);
+		if(!qd.isEmpty()) nbt.put("Query", qd);
 		for(int i = 0; i < symbols.size(); i++) AspectUtil.writeAspect(nbt, "Sym_" + i, symbols.get(i));
 		if(dye.isPresent()) nbt.putInt("Dye", dye.getAsInt());
 		if(runtime != null)
@@ -315,6 +341,8 @@ public class TileArcaneSeal
 			symbols.set(i, AspectUtil.readAspect(nbt, "Sym_" + i, provider));
 		this.dye = nbt.contains("Dye", Tag.TAG_INT) ? OptionalInt.of(nbt.getInt("Dye")) : OptionalInt.empty();
 		setRuntime(null);
+		
+		query.deserializeNBT(provider, nbt.getCompound("Query"));
 		
 		if(nbt.contains("Combination", Tag.TAG_STRING))
 		{

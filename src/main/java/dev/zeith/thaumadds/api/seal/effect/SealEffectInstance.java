@@ -7,7 +7,6 @@ import dev.zeith.thaumadds.util.molang.MoExpression;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.Entity;
@@ -19,15 +18,22 @@ import org.jetbrains.annotations.*;
 import org.zeith.hammerlib.api.io.IAutoNBTSerializable;
 
 public abstract class SealEffectInstance<EFFECT>
-		implements IAutoNBTSerializable
+		implements IAutoNBTSerializable, ISealEffectInstanceBase
 {
 	protected final ISealEntity seal;
 	protected final EFFECT config;
+	protected int lastWorkingTick;
+	protected int workTimeout = 20;
 	
 	public SealEffectInstance(ISealEntity seal, EFFECT config)
 	{
 		this.seal = seal;
 		this.config = config;
+	}
+	
+	protected void stayWorking()
+	{
+		this.lastWorkingTick = seal.tickCount();
 	}
 	
 	public void populateDescription(SealRuntime runtime, SealDescriptionBuilder builder)
@@ -60,10 +66,6 @@ public abstract class SealEffectInstance<EFFECT>
 	
 	public void animateTick(Level level, BlockPos pos, RandomSource random) {}
 	
-	public void updateClient() {}
-	
-	public void updateServer(ServerLevel level) {}
-	
 	public void dispose() {}
 	
 	public ItemInteractionResult useItemOn(ItemStack pStack, Player pPlayer, InteractionHand pHand, BlockHitResult pHitResult)
@@ -85,9 +87,10 @@ public abstract class SealEffectInstance<EFFECT>
 	
 	public void onUnload() {}
 	
+	@Override
 	public boolean isDoingWork()
 	{
-		return false;
+		return seal.tickCount() - lastWorkingTick < workTimeout;
 	}
 	
 	public CompoundTag writeSyncData(HolderLookup.Provider provider)

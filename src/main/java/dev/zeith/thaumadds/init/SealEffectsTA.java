@@ -35,4 +35,13 @@ public interface SealEffectsTA
 	
 	@RegistryName("redstone")
 	SealEffectType<SealEffectRedstone> REDSTONE = SealEffectType.simple(SealEffectRedstone.CODEC, SealInstRedstoneSignal::new);
+	
+	@RegistryName("tick_boost")
+	SealEffectType<SealEffectTickBoost> TICK_BOOST = SealEffectType.simple(SealEffectTickBoost.CODEC, SealInstTickBoost::new);
+	
+	@RegistryName("sensor")
+	SealEffectType<SealEffectSensor> SENSOR = SealEffectType.simple(SealEffectSensor.CODEC, SealInstSensor::new);
+	
+	@RegistryName("wisp")
+	SealEffectType<SealEffectWisp> WISP = SealEffectType.simple(SealEffectWisp.CODEC, SealInstWisp::new);
 }

@@ -10,6 +10,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.*;
 import org.zeith.hammeranims.core.utils.InstanceHelpers;
 import org.zeith.hammerlib.api.io.ICompoundSerializable;
@@ -22,7 +23,9 @@ public record SealRuntime(
 		Holder<SealCombination> combination,
 		@Unmodifiable Map<ResourceLocation, SealEffectInstance<?>> instances,
 		@Unmodifiable List<SealEffectInstance<?>> instanceList,
-		@Unmodifiable List<SealRenderer<?>> renders
+		@Unmodifiable List<SealRenderer<?>> renders,
+		@Unmodifiable List<IServerTickingSealInstance> serverTickers,
+		@Unmodifiable List<IClientTickingSealInstance> clientTickers
 )
 		implements ICompoundSerializable, Iterable<SealEffectInstance<?>>
 {
@@ -57,16 +60,16 @@ public record SealRuntime(
 			i.entityInside(entity);
 	}
 	
-	public void updateClient()
+	public void updateClient(Level level)
 	{
-		for(var i : instanceList)
-			i.updateClient();
+		for(var i : clientTickers)
+			i.updateClient(level);
 	}
 	
 	public boolean updateServer(ServerLevel level)
 	{
 		boolean working = false;
-		for(SealEffectInstance inst : instanceList)
+		for(var inst : serverTickers)
 		{
 			inst.updateServer(level);
 			if(inst.isDoingWork())
@@ -85,24 +88,20 @@ public record SealRuntime(
 	public CompoundTag serializeNBT(HolderLookup.Provider provider)
 	{
 		var nbt = InstanceHelpers.newNBTCompound();
-		var effects = InstanceHelpers.newNBTCompound();
 		for(var e : instances().entrySet())
 		{
 			var tag = e.getValue().serializeNBT(provider);
-			if(!tag.isEmpty()) effects.put(e.getKey().toString(), tag);
+			if(!tag.isEmpty()) nbt.put(e.getKey().toString(), tag);
 		}
-		if(!effects.isEmpty())
-			nbt.put("Effects", effects);
 		return nbt;
 	}
 	
 	@Override
 	public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt)
 	{
-		var effects = nbt.getCompound("Effects");
 		for(var e : instances.entrySet())
 		{
-			var data = effects.getCompound(e.getKey().toString());
+			var data = nbt.getCompound(e.getKey().toString());
 			e.getValue().deserializeNBT(provider, data);
 		}
 	}
@@ -135,6 +134,10 @@ public record SealRuntime(
 		ImmutableMap.Builder<ResourceLocation, SealEffectInstance<?>> instances = ImmutableMap.builder();
 		ImmutableList.Builder<SealEffectInstance<?>> instanceList = ImmutableList.builder();
 		ImmutableList.Builder<SealRenderer<?>> renderList = ImmutableList.builder();
+		
+		ImmutableList.Builder<IClientTickingSealInstance> clientTickers = ImmutableList.builder();
+		ImmutableList.Builder<IServerTickingSealInstance> serverTickers = ImmutableList.builder();
+		
 		for(var e : combo.effects().entrySet())
 		{
 			SealEffectHolder<?> holder = e.getValue();
@@ -145,9 +148,12 @@ public record SealRuntime(
 			{
 				IClientSealRenderer renderer = holder.type().getRenderer();
 				if(renderer != null) renderList.add(new SealRenderer(instance, renderer));
-			}
+				if(instance instanceof IClientTickingSealInstance c)
+					clientTickers.add(c);
+			} else if(instance instanceof IServerTickingSealInstance s)
+				serverTickers.add(s);
 		}
 		
-		return new SealRuntime(entity, combination, instances.build(), instanceList.build(), renderList.build());
+		return new SealRuntime(entity, combination, instances.build(), instanceList.build(), renderList.build(), serverTickers.build(), clientTickers.build());
 	}
 }

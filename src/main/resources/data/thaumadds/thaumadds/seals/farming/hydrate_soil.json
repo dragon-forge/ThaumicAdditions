@@ -1,10 +1,20 @@
 {
+  "description": "seal_combination.thaumadds.farming.hydrate_soil",
   "symbols": [
     "thaumaturge:aqua"
   ],
   "effects": {
     "thaumadds:hydrate_soil": {
       "radius": 4
+    },
+    "thaumadds:wisp": {
+      "color": "35639A",
+      "interval": 1,
+      "condition": "math.random_integer(0, 5) == 0",
+      "count": "math.random_integer(1, 2)",
+      "x": "math.random(-1, 1)",
+      "y": "math.random(0.25, 1.25)",
+      "z": "math.random(-1, 1)"
     }
   }
 }

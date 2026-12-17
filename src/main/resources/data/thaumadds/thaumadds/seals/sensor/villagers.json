@@ -1,0 +1,22 @@
+{
+  "description": "seal_combination.thaumadds.sensor.villagers",
+  "symbols": [
+    "thaumaturge:praecantatio",
+    "thaumaturge:sensus",
+    "thaumaturge:humanus"
+  ],
+  "effects": {
+    "thaumadds:sensor": {
+      "radius": 6,
+      "interval": 10,
+      "output": "v.sensor",
+      "filter": {
+        "selector": "minecraft:villager"
+      }
+    },
+    "thaumadds:redstone": {
+      "interval": 10,
+      "value": "v.sensor"
+    }
+  }
+}

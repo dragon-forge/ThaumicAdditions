@@ -1,0 +1,22 @@
+{
+  "description": "seal_combination.thaumadds.sensor.players",
+  "symbols": [
+    "thaumaturge:praecantatio",
+    "thaumaturge:sensus",
+    "thaumaturge:cognitio"
+  ],
+  "effects": {
+    "thaumadds:sensor": {
+      "radius": 6,
+      "interval": 10,
+      "output": "v.sensor",
+      "filter": {
+        "selector": "minecraft:player"
+      }
+    },
+    "thaumadds:redstone": {
+      "interval": 10,
+      "value": "v.sensor"
+    }
+  }
+}

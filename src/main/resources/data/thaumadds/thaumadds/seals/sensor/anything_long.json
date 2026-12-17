@@ -1,0 +1,21 @@
+{
+  "description": "seal_combination.thaumadds.sensor.anything_long",
+  "symbols": [
+    "thaumaturge:praecantatio",
+    "thaumaturge:sensus",
+    "thaumaturge:aer"
+  ],
+  "effects": {
+    "thaumadds:sensor": {
+      "radius": 9,
+      "output": "v.sensor",
+      "filter": {
+        "items": true,
+        "living": true
+      }
+    },
+    "thaumadds:redstone": {
+      "value": "v.sensor"
+    }
+  }
+}

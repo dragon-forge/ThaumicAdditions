@@ -49,7 +49,8 @@ public interface TagsTA
 		TagKey<Block> STORAGE_BLOCKS_MITHRILLIUM = commonTag("storage_blocks/mithrillium");
 		TagKey<Block> STORAGE_BLOCKS_MITHMINITE = commonTag("storage_blocks/mithminite");
 		
-		TagKey<Block> MAGICAL_DEVICES = commonTag("magical_devices");
+		TagKey<Block> SMELTERS = tag("smeters");
+		TagKey<Block> MAGICAL_DEVICES = tag("magical_devices");
 		
 		private static TagKey<Block> tag(String name)
 		{

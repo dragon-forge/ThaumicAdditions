@@ -4,7 +4,7 @@ import com.google.common.collect.ImmutableMap;
 import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.lzvm.op.LzVarOp;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
-import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
+import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectMoLang;
 import net.minecraft.server.level.ServerLevel;
 import org.jetbrains.annotations.Unmodifiable;
@@ -13,6 +13,7 @@ import java.util.Map;
 
 public class SealInstMoLang
 		extends SealEffectInstance<SealEffectMoLang>
+		implements IServerTickingSealInstance
 {
 	public final LzExpression onWork;
 	public final @Unmodifiable Map<LzVarOp, LzExpression> variables;

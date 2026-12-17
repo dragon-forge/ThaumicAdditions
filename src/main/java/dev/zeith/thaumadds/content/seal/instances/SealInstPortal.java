@@ -3,7 +3,7 @@ package dev.zeith.thaumadds.content.seal.instances;
 import com.leclowndu93150.thaumaturge.api.aspect.*;
 import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.*;
-import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
+import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
 import dev.zeith.thaumadds.content.data.world.PortalSealData;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectPortalConfigured;
@@ -22,6 +22,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.*;
@@ -33,6 +34,7 @@ import java.util.*;
 
 public class SealInstPortal
 		extends SealEffectInstance<SealEffectPortalConfigured>
+		implements IClientTickingSealInstance, IServerTickingSealInstance
 {
 	public final PosCursor cursor = new PosCursor();
 	
@@ -162,7 +164,7 @@ public class SealInstPortal
 	}
 	
 	@Override
-	public void updateClient()
+	public void updateClient(Level level)
 	{
 		prevHoleSize = holeSize;
 		if(holeSize != targetHoleSize)
