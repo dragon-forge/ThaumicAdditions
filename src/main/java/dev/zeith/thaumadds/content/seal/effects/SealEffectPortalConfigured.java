@@ -3,8 +3,9 @@ package dev.zeith.thaumadds.content.seal.effects;
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.zeith.thaumadds.util.*;
+import org.jetbrains.annotations.Range;
 
-public record SealEffectPortalConfigured(int channelIndex, int viewDistance, int cooldown, MoExpression onWork)
+public record SealEffectPortalConfigured(@Range(from = -1, to = 32) int channelIndex, int viewDistance, int cooldown, MoExpression onWork)
 {
 	public static final MapCodec<SealEffectPortalConfigured> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
 			.group(

@@ -24,7 +24,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
-import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.*;
 import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.api.io.*;
 import org.zeith.hammerlib.net.Network;
@@ -59,6 +59,13 @@ public class SealInstPortal
 	protected void initExpressions(@NotNull Query query, SealEffectPortalConfigured config)
 	{
 		onWork = createExpression(query, config.onWork(), 1.0);
+	}
+	
+	public @Nullable IAspect getChannelAspect()
+	{
+		int idx = config.channelIndex();
+		if(idx < 0 || idx >= seal.maxSymbols()) return null;
+		return seal.getSymbol(idx).filter(Holder::isBound).map(Holder::value).orElse(null);
 	}
 	
 	public static float[] transformViewAngles(Direction in, Direction out, float xRot, float yRot)

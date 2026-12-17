@@ -39,8 +39,8 @@ import java.util.function.Supplier;
 public class PortalSealRenderer
 		implements IClientSealRenderer<SealInstPortal>
 {
-	public static final ResourceLocation PORTAL_OPAQUE = InfoTA.tx("misc/portal_opaque");
 	public static final ResourceLocation PORTAL_SEETHROUGH = InfoTA.tx("misc/portal_seethrough");
+	public static final ResourceLocation PORTAL_COLORLESS = InfoTA.tx("misc/portal_colorless");
 	public static final ResourceLocation PORTAL_WORLD_VIEW_TEXTURE = InfoTA.tx("dynamic/world_view");
 	
 	private static final List<VirtualWorldGeometry> GEOMETRIES = new LinkedList<>();
@@ -91,8 +91,7 @@ public class PortalSealRenderer
 			VertexConsumer output;
 			float scale = 0.75F;
 			float viewSpin = 0;
-
-//			output = buffers.getBuffer(RenderTypesTA.entityTranslucentBlur(PORTAL_OPAQUE));
+			
 			output = buffers.getBuffer(EldritchPortalSurface.SURFACE);
 			TESRArcaneSeal.renderSealPlaneMirrored(
 					viewSpin, pose, output, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
@@ -130,17 +129,29 @@ public class PortalSealRenderer
 			}
 		}
 		
+		var aspectTint = effect.getChannelAspect();
 		for(int i = 0; i < 5; i++)
 		{
 			int mul = (i % 2) * 2 - 1;
+			ResourceLocation portalTexture = PORTAL_SEETHROUGH;
+			int color = 0xFFFFFFFF;
+			boolean additive = i == 3;
+			
+			if(aspectTint != null)
+			{
+				portalTexture = PORTAL_COLORLESS;
+				color = FastColor.ARGB32.opaque(aspectTint.color());
+			}
+			
 			VertexConsumer output = buffers.getBuffer(
-					i == 3
-					? RenderTypesTA.entityTranslucentAdditiveBlur(PORTAL_SEETHROUGH)
-					: RenderType.entityTranslucent(PORTAL_SEETHROUGH)
+					additive
+					? RenderTypesTA.entityTranslucentAdditiveBlur(portalTexture)
+					: RenderType.entityTranslucent(portalTexture)
 			);
+			
 			TESRArcaneSeal.renderSealPlane(
 					mul * spin, pose, output, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
-					radius * (1.5F + i / 5.0F * 0.25F), 0xFFFFFFFF, i * 0.001F - 0.43F
+					radius * (1.5F + i / 5.0F * 0.25F), color, i * 0.001F - 0.43F
 			);
 		}
 	}
