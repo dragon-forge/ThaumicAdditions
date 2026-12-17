@@ -44,7 +44,10 @@ public class SealInstPickup
 		defineWorkingArea();
 		
 		var pos = seal.getSealPos();
-		var center = level.getBlockState(pos).getShape(level, pos).bounds().getCenter().add(Vec3.atLowerCornerOf(pos));
+		var shape = level.getBlockState(pos).getShape(level, pos);
+		if(shape.isEmpty()) return;
+		
+		var center = shape.bounds().getCenter().add(Vec3.atLowerCornerOf(pos));
 		AABB box = cursor.boundary();
 		
 		for(var ie : level.getEntitiesOfClass(ItemEntity.class, box))

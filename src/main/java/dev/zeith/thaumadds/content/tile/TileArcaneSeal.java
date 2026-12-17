@@ -10,7 +10,7 @@ import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.nbt.*;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.*;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.Level;
@@ -38,7 +38,7 @@ public class TileArcaneSeal
 	protected CompoundTag pendingRuntimeTag, pendingSyncTag;
 	
 	protected final PropertyBool isWorking = new PropertyBool();
-	protected final PropertyUUID owner = new PropertyUUID();
+	public final PropertyUUID owner = new PropertyUUID();
 	
 	@NBTSerializable("Query")
 	protected final QuerySerializable query = new QuerySerializable();
@@ -69,11 +69,7 @@ public class TileArcaneSeal
 		update();
 		
 		if(runtime != null)
-		{
 			runtime.updateClient();
-			var ds = runtime.display();
-			if(ds != null) ds.clientTick(this);
-		}
 	}
 	
 	@Override
@@ -190,6 +186,18 @@ public class TileArcaneSeal
 	public Direction getSealDirection()
 	{
 		return getBlockState().getValue(BlockStateProperties.FACING);
+	}
+	
+	@Override
+	public @Range(from = 0, to = 15) int getEmittedRedstoneSignal()
+	{
+		return getBlockState().getValue(BlockStateProperties.POWER);
+	}
+	
+	@Override
+	public void setEmittedRedstoneSignal(@Range(from = 0, to = 15) int strength)
+	{
+		level.setBlockAndUpdate(worldPosition, getBlockState().setValue(BlockStateProperties.POWER, Mth.clamp(strength, 0, 15)));
 	}
 	
 	@Override

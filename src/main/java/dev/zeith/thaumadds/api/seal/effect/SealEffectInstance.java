@@ -8,29 +8,31 @@ import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.*;
 import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.api.io.IAutoNBTSerializable;
 
-public abstract class SealEffectInstance<T extends ISealEffect<?>>
+public abstract class SealEffectInstance<EFFECT>
 		implements IAutoNBTSerializable
 {
 	protected final ISealEntity seal;
-	protected final T config;
+	protected final EFFECT config;
 	
-	public SealEffectInstance(ISealEntity seal, T config)
+	public SealEffectInstance(ISealEntity seal, EFFECT config)
 	{
 		this.seal = seal;
 		this.config = config;
 		initExpressions(seal.getSealQuery(), config);
 	}
 	
-	protected void initExpressions(@NotNull Query query, T config)
+	protected void initExpressions(@NotNull Query query, EFFECT config)
 	{
 	}
 	
@@ -48,15 +50,12 @@ public abstract class SealEffectInstance<T extends ISealEffect<?>>
 		}
 	}
 	
-	public final SealEffectType<?, ?> type()
-	{
-		return config.type();
-	}
-	
 	public final ISealEntity getSeal()
 	{
 		return this.seal;
 	}
+	
+	public void animateTick(Level level, BlockPos pos, RandomSource random) {}
 	
 	public void updateClient() {}
 	

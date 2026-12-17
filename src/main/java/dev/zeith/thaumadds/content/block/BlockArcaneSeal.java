@@ -3,9 +3,11 @@ package dev.zeith.thaumadds.content.block;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.registry.*;
 import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
+import dev.zeith.thaumadds.content.block.base.WaterloggableBlock;
 import dev.zeith.thaumadds.content.tile.TileArcaneSeal;
 import dev.zeith.thaumadds.init.*;
 import net.minecraft.core.*;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
@@ -19,22 +21,26 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.*;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 import org.zeith.hammerlib.api.blocks.*;
 import org.zeith.hammerlib.api.forge.BlockAPI;
 import org.zeith.hammerlib.core.adapter.TagAdapter;
+import org.zeith.hammerlib.util.AABBUtils;
+import org.zeith.hammerlib.util.colors.ColorHelper;
 import org.zeith.hammerlib.util.mcf.shapes.ShapeUtils;
 
 import java.util.List;
 
+import static net.minecraft.world.level.block.state.properties.BlockStateProperties.*;
+
 public class BlockArcaneSeal
-		extends Block
-		implements EntityBlock, ICustomBlockItem, IBlockItemRegisterListener
+		extends WaterloggableBlock
+		implements EntityBlock, ICustomBlockItem, IBlockItemRegisterListener, SimpleWaterloggedBlock
 {
 	public static final int DEFAULT_DYE_COLOR = 0xFF_FF1E1E;
 	
@@ -43,6 +49,18 @@ public class BlockArcaneSeal
 	public BlockArcaneSeal(Properties props)
 	{
 		super(withOffsetFunction(props.destroyTime(0.1F).dynamicShape().noOcclusion().noCollission()).sound(SoundType.LANTERN));
+		registerDefaultState(defaultBlockState()
+				.setValue(POWER, 0)
+				.setValue(FACING, Direction.UP)
+		);
+	}
+	
+	@Override
+	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder)
+	{
+		super.createBlockStateDefinition(pBuilder);
+		pBuilder.add(FACING);
+		pBuilder.add(POWER);
 	}
 	
 	public static Properties withOffsetFunction(Properties props)
@@ -53,7 +71,7 @@ public class BlockArcaneSeal
 	
 	public static Vec3 evalOffset(BlockState pState, BlockGetter pLevel, BlockPos pPos)
 	{
-		Direction facing = pState.getValue(BlockStateProperties.FACING).getOpposite();
+		Direction facing = pState.getValue(FACING).getOpposite();
 		return Vec3.atLowerCornerOf(facing.getNormal()).scale(0.5 - (0.5 / 16.0) * 0.5);
 	}
 	
@@ -138,19 +156,20 @@ public class BlockArcaneSeal
 	public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, @Nullable LivingEntity pPlacer, ItemStack pStack)
 	{
 		super.setPlacedBy(pLevel, pPos, pState, pPlacer, pStack);
+		if(pPlacer != null && pLevel.getBlockEntity(pPos) instanceof TileArcaneSeal seal)
+			seal.owner.set(pPlacer.getUUID());
 	}
 	
 	@Override
 	protected boolean canSurvive(BlockState pState, LevelReader pLevel, BlockPos pPos)
 	{
-		var face = pState.getValue(BlockStateProperties.FACING);
-		return canSupportCenter(pLevel, pPos.relative(face.getOpposite()), face);
+		return !pLevel.isEmptyBlock(pPos.relative(pState.getValue(FACING).getOpposite()));
 	}
 	
 	@Override
 	protected VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext)
 	{
-		return SHAPES[pState.getValue(BlockStateProperties.FACING).ordinal()];
+		return SHAPES[pState.getValue(FACING).ordinal()];
 	}
 	
 	@Override
@@ -178,16 +197,9 @@ public class BlockArcaneSeal
 	}
 	
 	@Override
-	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder)
-	{
-		super.createBlockStateDefinition(pBuilder);
-		pBuilder.add(BlockStateProperties.FACING);
-	}
-	
-	@Override
 	public @Nullable BlockState getStateForPlacement(BlockPlaceContext pContext)
 	{
-		return defaultBlockState().setValue(BlockStateProperties.FACING, pContext.getClickedFace());
+		return super.getStateForPlacement(pContext).setValue(FACING, pContext.getClickedFace());
 	}
 	
 	@Override
@@ -211,12 +223,15 @@ public class BlockArcaneSeal
 	@Override
 	public void animateTick(BlockState pState, Level pLevel, BlockPos pPos, RandomSource pRandom)
 	{
+		if(pState.getValue(POWER) > 0 && pRandom.nextFloat() < 0.25F)
+			makeParticle(pState, pLevel, pPos, pState.getValue(POWER), pRandom);
+		
 		if(pLevel.getBlockEntity(pPos) instanceof TileArcaneSeal seal)
 		{
 			seal.withRuntime(r ->
 			{
-				if(r.display() != null)
-					r.display().animateTick(seal, pRandom);
+				for(SealEffectInstance<?> f : r)
+					f.animateTick(pLevel, pPos, pRandom);
 			});
 		}
 	}
@@ -226,5 +241,50 @@ public class BlockArcaneSeal
 	{
 		if(pLevel.getBlockEntity(pPos) instanceof TileArcaneSeal seal)
 			seal.withRuntime(r -> r.entityInside(pEntity));
+	}
+	
+	@Override
+	protected int getSignal(BlockState pBlockState, BlockGetter pBlockAccess, BlockPos pPos, Direction pSide)
+	{
+		return pBlockState.getValue(POWER);
+	}
+	
+	@Override
+	protected int getDirectSignal(BlockState pBlockState, BlockGetter pBlockAccess, BlockPos pPos, Direction pSide)
+	{
+		return pBlockState.getValue(FACING) == pSide ? pBlockState.getValue(POWER) : 0;
+	}
+	
+	@Override
+	protected void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pIsMoving)
+	{
+		if(!pIsMoving && !pState.is(pNewState.getBlock()))
+		{
+			this.updateNeighbours(pState, pLevel, pPos);
+			super.onRemove(pState, pLevel, pPos, pNewState, pIsMoving);
+		}
+	}
+	
+	private void updateNeighbours(BlockState pState, Level pLevel, BlockPos pPos)
+	{
+		pLevel.updateNeighborsAt(pPos, this);
+		pLevel.updateNeighborsAt(pPos.relative(pState.getValue(FACING).getOpposite()), this);
+	}
+	
+	private static void makeParticle(BlockState pState, LevelAccessor pLevel, BlockPos pPos, int power, RandomSource rng)
+	{
+		var shape = pState.getShape(pLevel, pPos).bounds();
+		var point = AABBUtils.randomPosWithin(shape, rng);
+		double x = pPos.getX() + point.x;
+		double y = pPos.getY() + point.y;
+		double z = pPos.getZ() + point.z;
+		int colorForPower = RedStoneWireBlock.getColorForPower(power);
+		pLevel.addParticle(new DustParticleOptions(new Vector3f(
+						ColorHelper.getRed(colorForPower),
+						ColorHelper.getGreen(colorForPower),
+						ColorHelper.getBlue(colorForPower)
+				), 0.5F
+				), x, y, z, 0.0, 0.0, 0.0
+		);
 	}
 }

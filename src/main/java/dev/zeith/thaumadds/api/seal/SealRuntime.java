@@ -1,7 +1,6 @@
 package dev.zeith.thaumadds.api.seal;
 
 import com.google.common.collect.*;
-import dev.zeith.thaumadds.api.seal.display.ISealDisplay;
 import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.api.seal.effect.client.*;
 import dev.zeith.thaumadds.init.RegistriesTA;
@@ -22,7 +21,6 @@ public record SealRuntime(
 		Holder<SealCombination> combination,
 		@Unmodifiable Map<ResourceLocation, SealEffectInstance<?>> instances,
 		@Unmodifiable List<SealEffectInstance<?>> instanceList,
-		@Nullable ISealDisplay display,
 		@Unmodifiable List<SealRenderer<?>> renders
 )
 		implements ICompoundSerializable, Iterable<SealEffectInstance<?>>
@@ -131,16 +129,17 @@ public record SealRuntime(
 		ImmutableList.Builder<SealRenderer<?>> renderList = ImmutableList.builder();
 		for(var e : combo.effects().entrySet())
 		{
-			var instance = e.getValue().createInstance(entity);
+			SealEffectHolder<?, ?> holder = e.getValue();
+			var instance = holder.createInstance(entity);
 			instances.put(Objects.requireNonNull(RegistriesTA.SEAL_EFFECT_TYPES.getKey(e.getKey()), () -> "Unregistered seal effect type: " + e.getKey()), instance);
 			instanceList.add(instance);
 			if(client)
 			{
-				IClientSealRenderer renderer = instance.type().getRenderer();
+				IClientSealRenderer renderer = holder.type().getRenderer();
 				if(renderer != null) renderList.add(new SealRenderer(instance, renderer));
 			}
 		}
 		
-		return new SealRuntime(entity, combination, instances.build(), instanceList.build(), combo.display().orElse(null), renderList.build());
+		return new SealRuntime(entity, combination, instances.build(), instanceList.build(), renderList.build());
 	}
 }

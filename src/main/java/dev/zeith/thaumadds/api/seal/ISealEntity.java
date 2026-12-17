@@ -36,6 +36,11 @@ public interface ISealEntity
 	
 	Direction getSealDirection();
 	
+	@Range(from = 0, to = 15)
+	int getEmittedRedstoneSignal();
+	
+	void setEmittedRedstoneSignal(@Range(from = 0, to = 15) int strength);
+	
 	default GlobalPos getGlobalPos()
 	{
 		return GlobalPos.of(getSealLevel().dimension(), getSealPos());

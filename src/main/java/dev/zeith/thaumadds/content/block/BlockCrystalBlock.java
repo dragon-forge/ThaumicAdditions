@@ -3,6 +3,7 @@ package dev.zeith.thaumadds.content.block;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectComponents;
 import com.leclowndu93150.thaumaturge.api.infusion.AltarStabiliser;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import dev.zeith.thaumadds.content.block.base.WaterloggableBlock;
 import dev.zeith.thaumadds.content.item.base.IAspectTypedItem;
 import dev.zeith.thaumadds.content.tile.TileVisHolder;
 import dev.zeith.thaumadds.init.TilesTA;
@@ -16,7 +17,6 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.*;
 import net.minecraft.world.phys.HitResult;
@@ -29,18 +29,14 @@ import org.zeith.hammerlib.core.adapter.BlockHarvestAdapter;
 import java.util.*;
 
 public class BlockCrystalBlock
-		extends Block
-		implements ICustomBlockItem, AltarStabiliser, EntityBlock, SimpleWaterloggedBlock, ITabItem
+		extends WaterloggableBlock
+		implements ICustomBlockItem, AltarStabiliser, EntityBlock, ITabItem
 {
 	public BlockCrystalBlock(Properties props)
 	{
 		super(props);
 		BlockHarvestAdapter.bindTool(BlockHarvestAdapter.MineableType.PICKAXE, Tiers.STONE, this);
-		registerDefaultState(
-				defaultBlockState()
-						.setValue(BlockStateProperties.WATERLOGGED, false)
-						.setValue(BlockStateProperties.FACING, Direction.NORTH)
-		);
+		registerDefaultState(defaultBlockState().setValue(BlockStateProperties.FACING, Direction.NORTH));
 	}
 	
 	@Override
@@ -96,28 +92,14 @@ public class BlockCrystalBlock
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder)
 	{
-		pBuilder.add(BlockStateProperties.FACING, BlockStateProperties.WATERLOGGED);
+		super.createBlockStateDefinition(pBuilder);
+		pBuilder.add(BlockStateProperties.FACING);
 	}
 	
 	@Override
 	public @Nullable BlockState getStateForPlacement(BlockPlaceContext pContext)
 	{
-		LevelAccessor world = pContext.getLevel();
-		BlockPos pos = pContext.getClickedPos();
-		return this.defaultBlockState()
-		           .setValue(BlockStateProperties.WATERLOGGED, world.getFluidState(pos).getType() == Fluids.WATER)
-		           .setValue(BlockStateProperties.FACING, pContext.getClickedFace());
-	}
-	
-	@Override
-	protected BlockState updateShape(BlockState pState, Direction pFacing, BlockState pFacingState, LevelAccessor pLevel, BlockPos pCurrentPos, BlockPos pFacingPos)
-	{
-		if(pState.getValue(BlockStateProperties.WATERLOGGED))
-		{
-			pLevel.scheduleTick(pCurrentPos, Fluids.WATER, Fluids.WATER.getTickDelay(pLevel));
-		}
-		
-		return super.updateShape(pState, pFacing, pFacingState, pLevel, pCurrentPos, pFacingPos);
+		return super.getStateForPlacement(pContext).setValue(BlockStateProperties.FACING, pContext.getClickedFace());
 	}
 	
 	@Override

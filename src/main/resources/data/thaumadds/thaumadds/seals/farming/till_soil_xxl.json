@@ -1,0 +1,17 @@
+{
+  "symbols": [
+    "thaumaturge:terra",
+    "thaumaturge:terra",
+    "thaumaturge:terra"
+  ],
+  "effects": {
+    "thaumadds:till_soil": {
+      "radius": 4,
+      "on_work": "v.pollute += math.random_integer(1, 20) == 1"
+    },
+    "thaumadds:modify_aura": {
+      "flux": "t.cached_pollution = v.pollute; v.pollute = 0; t.cached_pollution * 0.1",
+      "visible": true
+    }
+  }
+}
