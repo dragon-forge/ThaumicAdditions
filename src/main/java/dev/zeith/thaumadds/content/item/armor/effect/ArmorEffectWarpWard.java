@@ -22,7 +22,7 @@ public class ArmorEffectWarpWard
 		{
 			if(entity.getRandom().nextBoolean() && !entity.hasInfiniteMaterials())
 				ItemFragnantPendant.ODOUR_POWDER.consume(player.getInventory());
-			ThaumicHelper.applyWarpWard(player);
+			ThaumicHelper.applyWarpWard(player, false);
 		}
 	}
 }

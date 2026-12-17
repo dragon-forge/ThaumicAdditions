@@ -1,3 +1,6 @@
 {
-  "parent": "thaumadds:block/chiseled_greatwood"
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "thaumadds:block/chiseled_greatwood_fx"
+  }
 }

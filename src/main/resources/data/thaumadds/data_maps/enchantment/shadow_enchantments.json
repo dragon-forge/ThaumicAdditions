@@ -16,6 +16,14 @@
         "thaumaturge:bestia": "10 * q.level"
       }
     },
+    "minecraft:binding_curse": {
+      "icon": "thaumadds:binding_curse",
+      "cost": {
+        "thaumadds:imperium": "50",
+        "thaumadds:alienis": "25",
+        "thaumaturge:permutatio": "25"
+      }
+    },
     "minecraft:blast_protection": {
       "icon": "thaumadds:blast_protection",
       "cost": {
@@ -40,7 +48,8 @@
         "thaumaturge:aer": "25 * q.level",
         "thaumaturge:motus": "30 * q.level",
         "thaumaturge:potentia": "50 + 30 * q.level",
-        "thaumaturge:lux": "50 + 20 * q.level"
+        "thaumaturge:lux": "50 + 20 * q.level",
+        "thaumadds:fluctus": "20 + 20 * q.level"
       }
     },
     "minecraft:density": {
@@ -51,6 +60,14 @@
         "thaumaturge:potentia": "150 + 50 * q.level",
         "thaumaturge:volatus": "50 + 25 * q.level",
         "thaumadds:exitium": "10 * q.level"
+      }
+    },
+    "minecraft:depth_strider": {
+      "icon": "thaumadds:depth_strider",
+      "cost": {
+        "thaumaturge:aqua": "100 + 50 * q.level",
+        "thaumaturge:motus": "50 + 25 * q.level",
+        "thaumaturge:volatus": "50 + 25 * q.level"
       }
     },
     "minecraft:efficiency": {
@@ -102,7 +119,15 @@
     "minecraft:frost_walker": {
       "icon": "thaumadds:frost_walker",
       "cost": {
-        "thaumaturge:gelum": "20 * q.level"
+        "thaumaturge:gelum": "15 + 50 * q.level",
+        "thaumaturge:motus": "25 * q.level"
+      }
+    },
+    "minecraft:impaling": {
+      "icon": "thaumadds:impaling",
+      "cost": {
+        "thaumaturge:aqua": "50 + 10 * q.level",
+        "thaumaturge:aversio": "25 * q.level"
       }
     },
     "minecraft:infinity": {
@@ -132,6 +157,14 @@
         "thaumaturge:permutatio": "15 * q.level"
       }
     },
+    "minecraft:loyalty": {
+      "icon": "thaumadds:loyalty",
+      "cost": {
+        "thaumaturge:aqua": "150 * q.level",
+        "thaumaturge:desiderium": "100 * q.level",
+        "thaumaturge:permutatio": "250 * q.level"
+      }
+    },
     "minecraft:lure": {
       "icon": "thaumadds:lure",
       "cost": {
@@ -141,9 +174,9 @@
     "minecraft:mending": {
       "icon": "thaumadds:mending",
       "cost": {
-        "thaumaturge:desiderium": "200",
+        "thaumaturge:permutatio": "500",
         "thaumadds:imperium": "300",
-        "thaumaturge:permutatio": "500"
+        "thaumaturge:desiderium": "200"
       }
     },
     "minecraft:multishot": {
@@ -151,6 +184,15 @@
       "cost": {
         "thaumaturge:aversio": "50 * q.level",
         "thaumaturge:permutatio": "100 * q.level"
+      }
+    },
+    "minecraft:piercing": {
+      "icon": "thaumadds:piercing",
+      "cost": {
+        "thaumaturge:mortuus": "20 + 10 * q.level",
+        "thaumaturge:motus": "50 + 25 * q.level",
+        "thaumaturge:aversio": "50 + 25 * q.level",
+        "thaumaturge:vacous": "25 * q.level"
       }
     },
     "minecraft:power": {
@@ -233,6 +275,7 @@
       "icon": "thaumadds:silk_touch",
       "cost": {
         "thaumaturge:ordo": "100",
+        "thaumaturge:instrumentum": "50",
         "thaumaturge:desiderium": "10",
         "thaumadds:fluctus": "10"
       }
@@ -245,11 +288,21 @@
         "thaumadds:fluctus": "50 * q.level"
       }
     },
+    "minecraft:swift_sneak": {
+      "icon": "thaumadds:swift_sneak",
+      "cost": {
+        "thaumaturge:alienis": "300 + 150 * q.level",
+        "thaumaturge:motus": "100 * q.level",
+        "thaumaturge:volatus": "100 + 25 * q.level",
+        "thaumadds:visum": "25 + 25 * q.level"
+      }
+    },
     "minecraft:thorns": {
       "icon": "thaumadds:thorns",
       "cost": {
-        "thaumaturge:permutatio": "20 * q.level",
-        "thaumaturge:praemunio": "6 * q.level"
+        "thaumaturge:permutatio": "15 + 20 * q.level",
+        "thaumaturge:aversio": "15 * q.level",
+        "thaumaturge:praemunio": "5 * q.level"
       }
     },
     "minecraft:unbreaking": {
@@ -257,6 +310,24 @@
       "cost": {
         "thaumaturge:instrumentum": "50 + 25 * q.level",
         "thaumaturge:praemunio": "5 * q.level"
+      }
+    },
+    "minecraft:vanishing_curse": {
+      "icon": "thaumadds:vanishing_curse",
+      "cost": {
+        "thaumaturge:mortuus": "50",
+        "thaumadds:gula": "10",
+        "thaumaturge:vacous": "100",
+        "thaumadds:exitium": "50"
+      }
+    },
+    "minecraft:wind_burst": {
+      "icon": "thaumadds:wind_burst",
+      "cost": {
+        "thaumaturge:aer": "250 + 100 * q.level",
+        "thaumaturge:motus": "150 + 200 * q.level",
+        "thaumaturge:volatus": "100 + 25 * q.level",
+        "thaumadds:fluctus": "150 + 50 * q.level"
       }
     }
   }

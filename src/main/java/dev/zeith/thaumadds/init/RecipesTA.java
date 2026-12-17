@@ -161,6 +161,11 @@ public class RecipesTA
 		 .map('l', TTItems.JAR_BRACE).map('v', TTBlocks.TUBE_VALVE).map('i', TTItemTags.PLATES_IRON).map('g', TTBlocks.TABLE_WOOD).map('t', TTBlocks.TUBE).map('s', TTBlocks.SLAB_GREATWOOD)
 		 .register();
 		
+		e.shapeless().result(VOID_STONE, 4)
+		 .add(TTItems.VOID_SEED).add(Tags.Items.STONES).add(Tags.Items.STONES).add(Tags.Items.STONES).add(Tags.Items.STONES)
+		 .register();
+		
+		
 		for(SpecialCraftingRecipe value : SpecialCraftingRecipe.values())
 			e.add(new RecipeHolder<>(InfoTA.id("dynamic/" + value.defaultId), value.createRecipe(CraftingBookCategory.MISC)));
 		
@@ -519,6 +524,14 @@ public class RecipesTA
 		 .result(ENTITY_SUMMONER)
 		 .gated(InfoTA.id("entity_summoner"))
 		 .register();
+		
+		e.infusion().instability(6)
+		 .catalyst(ELDRITCH_MECHANISM)
+		 .addAll(TTItems.VOID_SEED, TTItemTags.INGOTS_VOID_METAL, VOID_STONE, VOID_STONE, VOID_STONE, TTItemTags.INGOTS_VOID_METAL)
+		 .aspect(ALIENIS, 100).aspect(HERBA, 50).aspect(VACUOS, 100)
+		 .result(DARKNESS_GENERATOR)
+		 .gated(InfoTA.id("darkness_generator"))
+		 .register();
 	}
 	
 	private void arcaneCrafting(ThaumaturgeRBExt e)
@@ -810,6 +823,16 @@ public class RecipesTA
 		 .map('i', MITHRILLIUM_RESONATOR)
 		 .map('m', TTItems.MORPHIC_RESONATOR)
 		 .map('p', TTItemTags.PLATES_THAUMIUM)
+		 .register();
+		
+		e.shapedArcane()
+		 .gated(InfoTA.id("base_eldritch"))
+		 .result(ELDRITCH_MECHANISM)
+		 .vis(25)
+		 .primals(2)
+		 .shape(" v ", "vmv", " v ")
+		 .map('v', TTItemTags.PLATES_VOID_METAL)
+		 .map('m', TTItems.MECHANISM_COMPLEX)
 		 .register();
 	}
 	

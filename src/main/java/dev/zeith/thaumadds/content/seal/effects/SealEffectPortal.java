@@ -273,6 +273,13 @@ public class SealEffectPortal
 		this.remoteViewArea.clear();
 		var rem = currentlyLinkedRemote;
 		if(rem == null) return;
+		if(!rem.valid())
+		{
+			currentlyLinkedRemote = null;
+			refreshAvailablePositions(server);
+			cyclePortal(server);
+			return;
+		}
 		var level = server.getLevel(rem.dimension());
 		if(level == null) return;
 		if(!(level.getBlockEntity(rem.pos()) instanceof ISealEntity seal))

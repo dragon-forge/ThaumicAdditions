@@ -19,7 +19,7 @@ The what:
 ✓ breach
 ✓ channeling
 ✓ density
-depth_strider
+✓ depth_strider
 ✓ efficiency
 ✓ feather_falling
 ✓ fire_aspect
@@ -27,16 +27,16 @@ depth_strider
 ✓ flame
 ✓ fortune
 ✓ frost_walker
-impaling
+✓ impaling
 ✓ infinity
 ✓ knockback
 ✓ looting
-loyalty
+✓ loyalty
 ✓ luck_of_the_sea
 ✓ lure
 ✓ mending
 ✓ multishot
-piercing
+✓ piercing
 ✓ power
 ✓ projectile_protection
 ✓ protection
@@ -49,8 +49,8 @@ piercing
 ✓ smite
 ✓ soul_speed
 ✓ sweeping_edge
-swift_sneak
+✓ swift_sneak
 ✓ thorns
 ✓ unbreaking
-? vanishing_curse
-wind_burst
+✓ vanishing_curse
+✓ wind_burst

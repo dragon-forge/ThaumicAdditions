@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "thaumadds:block/darkness_generator"
+    }
+  }
+}

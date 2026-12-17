@@ -41,6 +41,6 @@ public class ItemFragnantPendant
 		if(!ODOUR_POWDER.consume(player.getInventory()))
 			return;
 		
-		ThaumicHelper.applyWarpWard(player);
+		ThaumicHelper.applyWarpWard(player, true);
 	}
 }

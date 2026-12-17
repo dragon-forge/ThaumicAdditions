@@ -5,7 +5,6 @@ import com.leclowndu93150.thaumaturge.registry.*;
 import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
 import dev.zeith.thaumadds.content.tile.TileArcaneSeal;
 import dev.zeith.thaumadds.init.*;
-import dev.zeith.thaumadds.util.VoxelShapeUtils;
 import net.minecraft.core.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
@@ -29,6 +28,7 @@ import org.jetbrains.annotations.Nullable;
 import org.zeith.hammerlib.api.blocks.*;
 import org.zeith.hammerlib.api.forge.BlockAPI;
 import org.zeith.hammerlib.core.adapter.TagAdapter;
+import org.zeith.hammerlib.util.mcf.shapes.ShapeUtils;
 
 import java.util.List;
 
@@ -38,7 +38,7 @@ public class BlockArcaneSeal
 {
 	public static final int DEFAULT_DYE_COLOR = 0xFF_FF1E1E;
 	
-	public static final VoxelShape[] SHAPES = VoxelShapeUtils.createShapesFromUp(box(4.0, 0.0, 4.0, 12.0, 0.5, 12.0));
+	public static final VoxelShape[] SHAPES = ShapeUtils.createShapesFromUp(box(4.0, 0.0, 4.0, 12.0, 0.5, 12.0));
 	
 	public BlockArcaneSeal(Properties props)
 	{

@@ -2,7 +2,6 @@ package dev.zeith.thaumadds.content.block;
 
 import com.mojang.serialization.MapCodec;
 import dev.zeith.thaumadds.init.TilesTA;
-import dev.zeith.thaumadds.util.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -15,13 +14,14 @@ import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
 import org.zeith.hammerlib.api.forge.BlockAPI;
 import org.zeith.hammerlib.core.adapter.BlockHarvestAdapter;
+import org.zeith.hammerlib.util.mcf.shapes.ShapeUtils;
 
 public class BlockCrystalBore
 		extends BaseEntityBlock
 {
 	private static final MapCodec<BlockCrystalBore> CODEC = simpleCodec(BlockCrystalBore::new);
 	
-	protected static final VoxelShape[] ALL_SHAPES = VoxelShapeUtils.createShapesFromUp(Shapes.or(
+	protected static final VoxelShape[] ALL_SHAPES = ShapeUtils.createShapesFromUp(Shapes.or(
 			// Stone Base
 			box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0),
 			box(2.0, 3.0, 2.0, 14.0, 7.0, 14.0),

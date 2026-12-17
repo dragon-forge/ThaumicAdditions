@@ -62,6 +62,9 @@ public interface TilesTA
 	@TileRenderer(TESREntitySummoner.class)
 	BlockEntityType<TileEntitySummoner> ENTITY_SUMMONER = BlockAPI.createBlockEntityType(TileEntitySummoner::new, BlocksTA.ENTITY_SUMMONER);
 	
+	@RegistryName("darkness_generator")
+	BlockEntityType<TileDarknessGenerator> DARKNESS_GENERATOR = BlockAPI.createBlockEntityType(TileDarknessGenerator::new, BlocksTA.DARKNESS_GENERATOR);
+	
 	static void bindExtras(BlockEntityTypeAddBlocksEvent e)
 	{
 		BlockEntityAdapter.addBlocksToEntityType(TTBlockEntities.JAR_VOID.value(), BlocksTA.MITHMINITE_JAR);

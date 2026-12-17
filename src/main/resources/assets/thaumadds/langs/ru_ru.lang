@@ -69,6 +69,7 @@ block.thaumadds.chiseled_amber_block=Резной янтарный блок
 block.thaumadds.chiseled_greatwood=Выточенное великое дерево
 block.thaumadds.crystal_lamp=Кристальная лампа
 block.thaumadds.void_crop=Void Crop
+block.thaumadds.void_stone=Void Stone
 block.thaumadds.darkness_generator=Darkness Generator
 
 ##########
@@ -151,6 +152,7 @@ item.thaumadds.void_elemental_sword=Void Sword of the Zephyr
 item.thaumadds.striding_belt=Пояс странника
 item.thaumadds.meteor_belt=Пояс метеора
 item.thaumadds.crystal_water_bucket=Crystal Water Bucket
+item.thaumadds.eldritch_mechanism=Eldritch Mechanism
 
 #########
 

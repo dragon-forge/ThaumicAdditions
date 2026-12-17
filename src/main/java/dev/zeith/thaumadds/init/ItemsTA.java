@@ -51,6 +51,9 @@ public interface ItemsTA
 	@RegistryName("mithminite_plate")
 	ItemMaterial MITHMINITE_PLATE = mat(TagsTA.Items.PLATES_MITHMINITE);
 	
+	@RegistryName("eldritch_mechanism")
+	ItemMaterial ELDRITCH_MECHANISM = mat();
+	
 	@RegistryName("adaminite_fabric")
 	ItemMaterial ADAMINITE_FABRIC = mat();
 	

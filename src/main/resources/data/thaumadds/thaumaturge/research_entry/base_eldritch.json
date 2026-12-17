@@ -23,7 +23,9 @@
       "recipes": [
         "thaumaturge:crucible/void_ingot",
         "thaumaturge:plate_void",
-        "thaumaturge:metal_void"
+        "thaumaturge:metal_void",
+        "thaumadds:void_stone",
+        "thaumadds:eldritch_mechanism"
       ]
     }
   ],

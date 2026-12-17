@@ -7,9 +7,11 @@ import dev.zeith.thaumadds.init.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
+import net.minecraft.client.renderer.texture.*;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.enchantment.*;
 import org.jetbrains.annotations.Nullable;
 import org.zeith.hammeranims.api.animation.interp.Query;
@@ -20,6 +22,8 @@ import java.util.*;
 public class GuiShadowEnchantmentObject
 		extends GuiListObject16x<GuiShadowEnchantmentObject, EnchantmentInstance>
 {
+	private static final Material UNKNOWN_ICON = new Material(SheetsTA.SHADOW_ENCHANTMENT_ATLAS, ShadowEnchantmentInfo.UNKNOWN_ICON);
+	
 	public GuiShadowEnchantmentObject(String name)
 	{
 		super(name);
@@ -59,10 +63,10 @@ public class GuiShadowEnchantmentObject
 		var info = ench.getData(DataMapsTA.SHADOW_ENCHANTMENTS);
 		if(info == null) return;
 		
-		Material icon = new Material(SheetsTA.SHADOW_ENCHANTMENT_ATLAS, info.icon());
+		var sprite = getSpriteFor(info.icon());
 		
 		RenderSystem.enableBlend();
-		graphics.blit(x, y, 0, 16, 16, icon.sprite());
+		graphics.blit(x, y, 0, 16, 16, sprite);
 		
 		if(level > 0)
 		{
@@ -81,5 +85,13 @@ public class GuiShadowEnchantmentObject
 			graphics.drawString(font, com, 0, 0, 0xFFFFFFFF, false);
 			p.popPose();
 		}
+	}
+	
+	public static TextureAtlasSprite getSpriteFor(ResourceLocation iconLocation)
+	{
+		Material icon = iconLocation == null ? UNKNOWN_ICON : new Material(SheetsTA.SHADOW_ENCHANTMENT_ATLAS, iconLocation);
+		var sprite = icon.sprite();
+		if(Objects.equals(sprite.contents().name(), MissingTextureAtlasSprite.getLocation())) sprite = UNKNOWN_ICON.sprite();
+		return sprite;
 	}
 }

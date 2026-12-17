@@ -25,10 +25,6 @@ import static java.util.function.UnaryOperator.identity;
 public interface BlocksTA
 		extends HiddenBlocksTA
 {
-	BlockBehaviour.Properties PLANKS = BlockBehaviour.Properties
-			.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD);
-	BlockBehaviour.Properties METAL_BLOCK = BlockBehaviour.Properties
-			.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL);
 	BlockBehaviour.Properties JAR = BlockBehaviour.Properties
 			.of().mapColor(MapColor.NONE).strength(0.3F).sound(TTSoundTypes.JAR).noOcclusion();
 	BlockBehaviour.Properties TOTEM = BlockBehaviour.Properties
@@ -45,6 +41,9 @@ public interface BlocksTA
 	
 	@RegistryName("chiseled_greatwood")
 	Block CHISELED_GREATWOOD = plank(identity());
+	
+	@RegistryName("void_stone")
+	Block VOID_STONE = rocky(identity());
 	
 	@RegistryName("mithrillium_block")
 	BlockMaterial MITHRILLIUM_BLOCK = metalBlock(TagsTA.Blocks.STORAGE_BLOCKS_MITHRILLIUM, TagsTA.Items.STORAGE_BLOCKS_MITHRILLIUM);
@@ -151,6 +150,9 @@ public interface BlocksTA
 	@RegistryName("entity_summoner")
 	BlockEntitySummoner ENTITY_SUMMONER = new BlockEntitySummoner(device());
 	
+	@RegistryName("darkness_generator")
+	BlockDarknessGenerator DARKNESS_GENERATOR = new BlockDarknessGenerator(device().noOcclusion().dynamicShape());
+	
 	@Setup
 	static void bindTags()
 	{
@@ -160,14 +162,24 @@ public interface BlocksTA
 	
 	static Block plank(UnaryOperator<BlockMaterial.BlockMaterialBuilder> builder)
 	{
-		var b = builder.apply(BlockMaterial.builder(PLANKS)).build();
+		var b = builder.apply(BlockMaterial.builder(BlockBehaviour.Properties
+				.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD))).build();
 		BlockHarvestAdapter.bindToolType(BlockHarvestAdapter.MineableType.AXE, b);
+		return b;
+	}
+	
+	static Block rocky(UnaryOperator<BlockMaterial.BlockMaterialBuilder> builder)
+	{
+		var b = builder.apply(BlockMaterial.builder(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE))).build();
+		BlockHarvestAdapter.bindToolType(BlockHarvestAdapter.MineableType.PICKAXE, b);
 		return b;
 	}
 	
 	static BlockMaterial metalBlock(TagKey<Block> blockTag, TagKey<Item> itemTag)
 	{
-		var b = BlockMaterial.builder(METAL_BLOCK).itemTag(itemTag).blockTag(blockTag).build();
+		var b = BlockMaterial.builder(BlockBehaviour.Properties
+									 .of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL)).itemTag(itemTag)
+		                     .blockTag(blockTag).build();
 		BlockHarvestAdapter.bindTool(BlockHarvestAdapter.MineableType.PICKAXE, Tiers.IRON, b);
 		return b;
 	}

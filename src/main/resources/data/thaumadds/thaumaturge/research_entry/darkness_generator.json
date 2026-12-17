@@ -55,7 +55,10 @@
       ]
     },
     {
-      "text": "research_stage.thaumadds:darkness_generator.2"
+      "text": "research_stage.thaumadds:darkness_generator.2",
+      "recipes": [
+        "thaumadds:darkness_generator"
+      ]
     }
   ],
   "note_aspects": [
@@ -65,6 +68,10 @@
     },
     {
       "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:herba",
       "amount": 2
     },
     {

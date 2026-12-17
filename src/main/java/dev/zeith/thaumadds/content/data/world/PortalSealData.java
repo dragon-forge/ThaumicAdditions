@@ -40,6 +40,7 @@ public class PortalSealData
 		
 		AtomicInteger positions = new AtomicInteger();
 		
+		final var directions = Direction.values();
 		var players = tag.getList("Players", Tag.TAG_COMPOUND);
 		for(int i = 0, len = players.size(); i < len; i++)
 		{
@@ -63,7 +64,7 @@ public class PortalSealData
 							ResourceKey.create(Registries.DIMENSION, dimId),
 							BlockPos.of(posTag.getLong("XYZ"))
 					);
-					var dir = Direction.values()[posTag.getByte("Dir")];
+					var dir = directions[posTag.getByte("Dir")];
 					map.put(gpos, dir);
 				}
 				
@@ -122,15 +123,16 @@ public class PortalSealData
 		return false;
 	}
 	
-	public boolean unregisterPortal(UUID playerId, @Nullable Holder<IAspect> aspect, OrientedGlobalPos OrientedGlobalPos)
+	public boolean unregisterPortal(UUID playerId, @Nullable Holder<IAspect> aspect, OrientedGlobalPos pos)
 	{
 		final var mm = forPlayer(playerId);
 		final var key = fromAspect(aspect);
-		if(mm.remove(key, OrientedGlobalPos))
+		var reg = mm.get(key);
+		if(reg != null && reg.remove(pos.globalPos(), pos.dir()))
 		{
 			setDirty();
 			if(LOGGING)
-				log.info("Unregistered portal seal @ {} on channel {}", OrientedGlobalPos, key);
+				log.info("Unregistered portal seal @ {} on channel {}", pos, key);
 			return true;
 		}
 		return false;

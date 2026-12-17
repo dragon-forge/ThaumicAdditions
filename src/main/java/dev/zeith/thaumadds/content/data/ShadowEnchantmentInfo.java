@@ -21,11 +21,12 @@ public record ShadowEnchantmentInfo(
 		Optional<ResourceLocation> requiredKnowledge
 )
 {
+	public static final ResourceLocation UNKNOWN_ICON = InfoTA.id("unknown");
 	public static Codec<ShadowEnchantmentInfo> CODEC = RecordCodecBuilder.create(inst -> inst
 			.group(
 					ScalableAspectList.CODEC.fieldOf("cost").forGetter(ShadowEnchantmentInfo::cost),
 					MoExpression.CODEC.optionalFieldOf("condition", MoExpression.ONE).forGetter(ShadowEnchantmentInfo::condition),
-					ResourceLocation.CODEC.optionalFieldOf("icon", InfoTA.id("unknown")).forGetter(ShadowEnchantmentInfo::icon),
+					ResourceLocation.CODEC.optionalFieldOf("icon", UNKNOWN_ICON).forGetter(ShadowEnchantmentInfo::icon),
 					ResourceLocation.CODEC.optionalFieldOf("required_knowledge").forGetter(ShadowEnchantmentInfo::requiredKnowledge)
 			).apply(inst, ShadowEnchantmentInfo::new)
 	);

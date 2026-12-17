@@ -1,3 +1,6 @@
 {
-  "parent": "thaumadds:block/brass_plated_silverwood"
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "thaumadds:block/brass_plated_silverwood_fx"
+  }
 }

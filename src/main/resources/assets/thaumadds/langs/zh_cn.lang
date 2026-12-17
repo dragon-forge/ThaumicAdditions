@@ -69,6 +69,7 @@ block.thaumadds.chiseled_amber_block=錾制琥珀块
 block.thaumadds.chiseled_greatwood=錾制宏伟之木
 block.thaumadds.crystal_lamp=Crystal Lamp
 block.thaumadds.void_crop=Void Crop
+block.thaumadds.void_stone=Void Stone
 block.thaumadds.darkness_generator=Darkness Generator
 
 ##########
@@ -151,6 +152,7 @@ item.thaumadds.void_elemental_sword=Void Sword of the Zephyr
 item.thaumadds.striding_belt=腾跃腰带
 item.thaumadds.meteor_belt=陨星腰带
 item.thaumadds.crystal_water_bucket=Crystal Water Bucket
+item.thaumadds.eldritch_mechanism=Eldritch Mechanism
 
 #########
 

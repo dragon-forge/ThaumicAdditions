@@ -14,7 +14,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class ThaumicHelper
 {
-	public static boolean applyWarpWard(Player player)
+	public static boolean applyWarpWard(Player player, boolean visible)
 	{
 		if(player.level().isClientSide() || player.hasEffect(TTMobEffects.WARP_WARD))
 			return false;
@@ -22,7 +22,7 @@ public class ThaumicHelper
 		int warp = WarpHelper.getWarp(player).get(WarpType.PERMANENT);
 		int div = Math.max(1, (int) Math.sqrt(warp));
 		
-		player.addEffect(new MobEffectInstance(TTMobEffects.WARP_WARD, Math.min(32000, 200000 / div), 0, true, true));
+		player.addEffect(new MobEffectInstance(TTMobEffects.WARP_WARD, Math.min(32000, 200000 / div), 0, true, visible));
 		
 		return true;
 	}
