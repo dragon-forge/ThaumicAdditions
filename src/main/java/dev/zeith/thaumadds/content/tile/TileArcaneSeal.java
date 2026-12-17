@@ -9,6 +9,7 @@ import dev.zeith.thaumadds.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.nbt.*;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.*;
 import net.minecraft.world.entity.Entity;
@@ -23,6 +24,7 @@ import org.zeith.hammeranims.core.utils.InstanceHelpers;
 import org.zeith.hammerlib.api.io.NBTSerializable;
 import org.zeith.hammerlib.net.properties.*;
 import org.zeith.hammerlib.tiles.TileSyncableTickable;
+import org.zeith.hammerlib.util.mcf.Resources;
 
 import java.util.*;
 
@@ -36,6 +38,7 @@ public class TileArcaneSeal
 	
 	protected SealRuntime runtime;
 	protected CompoundTag pendingRuntimeTag, pendingSyncTag;
+	protected Holder<SealCombination> lastCombination;
 	
 	protected final PropertyBool isWorking = new PropertyBool();
 	public final PropertyUUID owner = new PropertyUUID();
@@ -54,7 +57,7 @@ public class TileArcaneSeal
 	public void update()
 	{
 		if(atTickRate(100))
-			refreshRuntime(registryAccess());
+			refreshRuntime(registryAccess(), false);
 		if(!query.isLoaded())
 		{
 			QueryWorld.registerWorldVariables(query, level, query::setVariable);
@@ -102,12 +105,20 @@ public class TileArcaneSeal
 		if(!isUnloading) setRuntime(null);
 	}
 	
-	public void refreshRuntime(@NotNull RegistryAccess regs)
+	public void refreshRuntime(@NotNull RegistryAccess regs, boolean isLoading)
 	{
 		Holder<SealCombination> combo;
 		if(symbols.getFirst() == null) combo = null;
-		else if(runtime != null && runtime.combination().value().matches(symbols)) combo = runtime.combination();
-		else combo = SealCombination.find(symbols, regs).orElse(null);
+		else
+		{
+			var smb = SealCombination.boundOnly(symbols);
+			if(lastCombination != null && lastCombination.isBound() && lastCombination.value().matches(smb))
+				combo = lastCombination;
+			else if(runtime != null && runtime.combination().value().matches(smb))
+				combo = runtime.combination();
+			else
+				combo = SealCombination.find(symbols, regs).orElse(null);
+		}
 		
 		if(combo == null || !combo.isBound())
 		{
@@ -138,13 +149,14 @@ public class TileArcaneSeal
 			changed = true;
 		}
 		
-		if(changed) setChanged();
+		if(changed && !isLoading) setChanged();
 	}
 	
 	protected void setRuntime(SealRuntime runtime)
 	{
 		if(this.runtime != null && this.runtime != runtime) this.runtime.dispose();
 		this.runtime = runtime;
+		this.lastCombination = runtime != null ? runtime.combination() : null;
 	}
 	
 	@Override
@@ -251,7 +263,7 @@ public class TileArcaneSeal
 		var prev = getSymbol(index);
 		if(Objects.equals(prev.orElse(null), symbol)) return prev;
 		symbols.set(index, symbol);
-		refreshRuntime(registryAccess());
+		refreshRuntime(registryAccess(), false);
 		setChanged();
 		sync();
 		return prev;
@@ -277,8 +289,8 @@ public class TileArcaneSeal
 		if(nbt.contains("Runtime", Tag.TAG_COMPOUND))
 			pendingSyncTag = nbt.getCompound("Runtime");
 		
-		if(provider instanceof RegistryAccess regs) refreshRuntime(regs);
-		else if(level != null) refreshRuntime(level.registryAccess());
+		if(provider instanceof RegistryAccess regs) refreshRuntime(regs, true);
+		else if(level != null) refreshRuntime(level.registryAccess(), true);
 	}
 	
 	@Override
@@ -287,7 +299,11 @@ public class TileArcaneSeal
 		nbt = super.writeNBT(nbt, provider);
 		for(int i = 0; i < symbols.size(); i++) AspectUtil.writeAspect(nbt, "Sym_" + i, symbols.get(i));
 		if(dye.isPresent()) nbt.putInt("Dye", dye.getAsInt());
-		if(runtime != null) nbt.put("Runtime", runtime.serializeNBT(provider));
+		if(runtime != null)
+		{
+			nbt.put("Runtime", runtime.serializeNBT(provider));
+			nbt.putString("Combination", runtime.combination().getKey().location().toString());
+		}
 		if(owner.get() != null) nbt.putUUID("Owner", owner.get());
 		return nbt;
 	}
@@ -300,11 +316,18 @@ public class TileArcaneSeal
 		this.dye = nbt.contains("Dye", Tag.TAG_INT) ? OptionalInt.of(nbt.getInt("Dye")) : OptionalInt.empty();
 		setRuntime(null);
 		
+		if(nbt.contains("Combination", Tag.TAG_STRING))
+		{
+			var loc = Resources.locationOrNull(nbt.getString("Combination"));
+			if(loc != null)
+				this.lastCombination = provider.holder(ResourceKey.create(SealCombination.REGISTRY_KEY, loc)).orElse(null);
+		}
+		
 		if(nbt.contains("Runtime", Tag.TAG_COMPOUND))
 		{
 			pendingRuntimeTag = nbt.getCompound("Runtime");
-			if(provider instanceof RegistryAccess regs) refreshRuntime(regs);
-			else if(level != null) refreshRuntime(level.registryAccess());
+			if(provider instanceof RegistryAccess regs) refreshRuntime(regs, true);
+			else if(level != null) refreshRuntime(level.registryAccess(), true);
 		}
 		
 		if(nbt.hasUUID("Owner"))

@@ -35,17 +35,21 @@ public record SealCombination(List<TagOrEntryOrWildcard<IAspect>> symbols, Map<S
 	
 	public static Optional<Holder<SealCombination>> find(List<Holder<IAspect>> symbols, RegistryAccess registries)
 	{
+		symbols = boundOnly(symbols);
+		for(Holder<SealCombination> combo : registries.registryOrThrow(REGISTRY_KEY).asHolderIdMap())
+			if(combo.value().matches(symbols))
+				return Optional.of(combo);
+		return Optional.empty();
+	}
+	
+	public static List<Holder<IAspect>> boundOnly(List<Holder<IAspect>> symbols)
+	{
 		int maxFound = 0;
 		for(int i = 0, l = symbols.size(); i < l; i++)
 		{
 			if(symbols.get(i) != null) maxFound = i;
 			else break;
 		}
-		symbols = symbols.subList(0, maxFound + 1);
-		
-		for(Holder<SealCombination> combo : registries.registryOrThrow(REGISTRY_KEY).asHolderIdMap())
-			if(combo.value().matches(symbols))
-				return Optional.of(combo);
-		return Optional.empty();
+		return symbols.subList(0, maxFound + 1);
 	}
 }
