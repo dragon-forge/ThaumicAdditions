@@ -208,6 +208,18 @@ armor_effect.thaumadds.mithminite_boots_jump_boost=Jump Boost
 
 
 
+##SEAL COMBINATIONS##
+
+seal_combination.thaumadds.none=This seal has no effect.
+seal_combination.thaumadds.undefined=This seal does something mysterious...
+seal_combination.thaumadds.pickup_items=This seal sucks nearby items towards itself and places them inside a container located within 2 blocks.
+seal_combination.thaumadds.portal=This seal creates a portal through which you can travel.
+seal_combination.thaumadds.portal_attuned=This seal creates a portal through which you can travel. Currently linked to the %s Rune network.
+
+##########
+
+
+
 ##MISC MESSAGES##
 
 chat.thaumadds.chester.stay=Der Chester wird hier bleiben.

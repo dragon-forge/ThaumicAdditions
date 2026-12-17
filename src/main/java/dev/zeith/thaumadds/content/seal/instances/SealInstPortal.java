@@ -1,8 +1,8 @@
 package dev.zeith.thaumadds.content.seal.instances;
 
-import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.aspect.*;
 import dev.zeith.lzvm.jvm.LzExpression;
-import dev.zeith.thaumadds.api.seal.ISealEntity;
+import dev.zeith.thaumadds.api.seal.*;
 import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
 import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
 import dev.zeith.thaumadds.content.data.world.PortalSealData;
@@ -55,11 +55,25 @@ public class SealInstPortal
 		onWork = createExpression(config.onWork());
 	}
 	
+	@Override
+	public void populateDescription(SealRuntime runtime, SealDescriptionBuilder builder)
+	{
+		var h = getChannelAspectHolder();
+		if(h != null) builder.addArg(AspectComponents.name(h));
+	}
+	
 	public @Nullable IAspect getChannelAspect()
 	{
 		int idx = config.channelIndex();
 		if(idx < 0 || idx >= seal.maxSymbols()) return null;
 		return seal.getSymbol(idx).filter(Holder::isBound).map(Holder::value).orElse(null);
+	}
+	
+	public @Nullable Holder<IAspect> getChannelAspectHolder()
+	{
+		int idx = config.channelIndex();
+		if(idx < 0 || idx >= seal.maxSymbols()) return null;
+		return seal.getSymbol(idx).filter(Holder::isBound).orElse(null);
 	}
 	
 	public static float[] transformViewAngles(Direction in, Direction out, float xRot, float yRot)

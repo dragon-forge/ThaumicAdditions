@@ -6,6 +6,7 @@ import dev.zeith.thaumadds.api.seal.effect.client.*;
 import dev.zeith.thaumadds.init.RegistriesTA;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -29,6 +30,13 @@ public record SealRuntime(
 	public <I extends SealEffectInstance<?>> I getInstance(SealEffectType<?> type, Class<I> expectedType)
 	{
 		return Cast.cast(instances.get(RegistriesTA.SEAL_EFFECT_TYPES.getKey(type)), expectedType);
+	}
+	
+	public MutableComponent getSealDescription()
+	{
+		SealDescriptionBuilder b = new SealDescriptionBuilder(combination.value().description(), new ArrayList<>());
+		for(var i : this) i.populateDescription(this, b);
+		return b.build();
 	}
 	
 	public void dispose()

@@ -11,14 +11,19 @@ import net.minecraft.resources.ResourceKey;
 
 import java.util.*;
 
-public record SealCombination(List<TagOrEntryOrWildcard<IAspect>> symbols, Map<SealEffectType<?>, SealEffectHolder<?>> effects)
+public record SealCombination(
+		List<TagOrEntryOrWildcard<IAspect>> symbols,
+		Map<SealEffectType<?>, SealEffectHolder<?>> effects,
+		String description
+)
 {
 	public static final ResourceKey<Registry<SealCombination>> REGISTRY_KEY = ResourceKey.createRegistryKey(InfoTA.id("seals"));
 	
 	public static final Codec<SealCombination> CODEC = RecordCodecBuilder.create(inst -> inst
 			.group(
 					TagOrEntryOrWildcard.codec(IAspect.REGISTRY_KEY).listOf().fieldOf("symbols").forGetter(SealCombination::symbols),
-					SealEffectHolder.EFFECT_MAP_CODEC.fieldOf("effects").forGetter(SealCombination::effects)
+					SealEffectHolder.EFFECT_MAP_CODEC.fieldOf("effects").forGetter(SealCombination::effects),
+					Codec.STRING.optionalFieldOf("description", InfoTA.id("undefined").toLanguageKey("seal_combination")).forGetter(SealCombination::description)
 			).apply(inst, SealCombination::new)
 	);
 	

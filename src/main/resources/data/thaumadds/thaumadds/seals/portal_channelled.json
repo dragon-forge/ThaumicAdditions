@@ -1,8 +1,9 @@
 {
+  "description": "seal_combination.thaumadds.portal_attuned",
   "symbols": [
     "thaumaturge:praecantatio",
     "thaumaturge:aer",
-    "?"
+    "*"
   ],
   "effects": {
     "thaumadds:portal": {
