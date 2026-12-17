@@ -8,26 +8,19 @@ import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.BonemealableBlock;
-import org.jetbrains.annotations.NotNull;
-import org.zeith.hammeranims.api.animation.interp.Query;
 
 public class SealInstFertilizeCrops
 		extends SealEffectInstance<SealEffectFertilizeCrops>
 {
 	public final PosCursor cursor = new PosCursor();
 	
-	protected LzExpression onWork;
+	public final LzExpression onWork;
 	
 	public SealInstFertilizeCrops(ISealEntity seal, SealEffectFertilizeCrops config)
 	{
 		super(seal, config);
-		this.cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
-	}
-	
-	@Override
-	protected void initExpressions(@NotNull Query query, SealEffectFertilizeCrops config)
-	{
-		onWork = createExpression(query, config.onWork(), 1.0);
+		cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
+		onWork = createExpression(config.onWork());
 	}
 	
 	@Override

@@ -1,14 +1,39 @@
 package dev.zeith.thaumadds.content.seal.instances;
 
+import com.google.common.collect.ImmutableMap;
+import dev.zeith.lzvm.jvm.LzExpression;
+import dev.zeith.lzvm.op.LzVarOp;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectMoLang;
+import net.minecraft.server.level.ServerLevel;
+import org.jetbrains.annotations.Unmodifiable;
+
+import java.util.Map;
 
 public class SealInstMoLang
 		extends SealEffectInstance<SealEffectMoLang>
 {
+	public final LzExpression onWork;
+	public final @Unmodifiable Map<LzVarOp, LzExpression> variables;
+	
 	public SealInstMoLang(ISealEntity seal, SealEffectMoLang config)
 	{
 		super(seal, config);
+		onWork = createExpression(config.onWork());
+		ImmutableMap.Builder<LzVarOp, LzExpression> variables = ImmutableMap.builder();
+		var q = seal.getSealQuery();
+		for(var e : config.variables().entrySet())
+			variables.put(q.findVar(e.getKey().variable()), createExpression(e.getValue()));
+		this.variables = variables.build();
+	}
+	
+	@Override
+	public void updateServer(ServerLevel level)
+	{
+		if(seal.tickCount() % config.interval() != 0) return;
+		onWork.get();
+		for(var e : variables.entrySet())
+			e.getKey().set(e.getValue().get());
 	}
 }

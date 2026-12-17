@@ -16,7 +16,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.*;
-import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.api.io.IAutoNBTSerializable;
 
 public abstract class SealEffectInstance<EFFECT>
@@ -29,20 +28,20 @@ public abstract class SealEffectInstance<EFFECT>
 	{
 		this.seal = seal;
 		this.config = config;
-		initExpressions(seal.getSealQuery(), config);
 	}
 	
-	protected void initExpressions(@NotNull Query query, EFFECT config)
+	protected final @NotNull LzExpression createExpression(@Nullable MoExpression expression)
 	{
+		return createExpression(expression, 0.0);
 	}
 	
-	protected final @NotNull LzExpression createExpression(@NotNull Query query, @Nullable MoExpression expression, double fallback)
+	protected final @NotNull LzExpression createExpression(@Nullable MoExpression expression, double fallback)
 	{
 		if(expression == null)
 			return new ConstantExpression(fallback);
 		try
 		{
-			return expression.instantiate(query);
+			return expression.instantiate(seal.getSealQuery());
 		} catch(Exception e)
 		{
 			ThaumicAdditions.log.error("Failed to evaluate seal expression: {}", expression.expression(), e);

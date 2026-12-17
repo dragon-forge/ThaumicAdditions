@@ -25,7 +25,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.*;
-import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.api.io.*;
 import org.zeith.hammerlib.net.Network;
 import org.zeith.hammerlib.util.world.WorldSnapshot;
@@ -48,17 +47,12 @@ public class SealInstPortal
 	public final WorldSnapshot remoteViewArea = new WorldSnapshot();
 	public int prevHoleSize, holeSize, targetHoleSize;
 	
-	protected LzExpression onWork;
+	public final LzExpression onWork;
 	
 	public SealInstPortal(ISealEntity seal, SealEffectPortalConfigured config)
 	{
 		super(seal, config);
-	}
-	
-	@Override
-	protected void initExpressions(@NotNull Query query, SealEffectPortalConfigured config)
-	{
-		onWork = createExpression(query, config.onWork(), 1.0);
+		onWork = createExpression(config.onWork());
 	}
 	
 	public @Nullable IAspect getChannelAspect()

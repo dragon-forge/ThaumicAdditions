@@ -2,13 +2,13 @@ package dev.zeith.thaumadds.api.seal;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
+import dev.zeith.thaumadds.util.QuerySerializable;
 import net.minecraft.core.*;
 import net.minecraft.sounds.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.*;
-import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.HammerLib;
 import org.zeith.hammerlib.util.mcf.LogicalSidePredictor;
 
@@ -18,7 +18,7 @@ import java.util.function.*;
 public interface ISealEntity
 {
 	@NotNull
-	Query getSealQuery();
+	QuerySerializable getSealQuery();
 	
 	int tickCount();
 	

@@ -19,8 +19,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.ItemAbilities;
-import org.jetbrains.annotations.NotNull;
-import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.abstractions.actions.impl.MethodHandleLevelAction;
 import org.zeith.hammerlib.annotations.ExposedToLevelAction;
 import org.zeith.hammerlib.api.io.NBTSerializable;
@@ -33,18 +31,13 @@ public class SealInstTillSoil
 	@NBTSerializable
 	public final PosCursor cursor = new PosCursor();
 	
-	protected LzExpression onWork;
+	public final LzExpression onWork;
 	
 	public SealInstTillSoil(ISealEntity seal, SealEffectTillSoil config)
 	{
 		super(seal, config);
-		this.cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
-	}
-	
-	@Override
-	protected void initExpressions(@NotNull Query query, SealEffectTillSoil config)
-	{
-		onWork = createExpression(query, config.onWork(), 1.0);
+		cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
+		onWork = createExpression(config.onWork());
 	}
 	
 	@ExposedToLevelAction
@@ -71,7 +64,7 @@ public class SealInstTillSoil
 	@Override
 	public void updateServer(ServerLevel level)
 	{
-		if(seal.tickCount() % 10 != 0) return;
+		if(seal.tickCount() % config.interval() != 0) return;
 		defineWorkingArea();
 		
 		var sealPos = seal.getSealPos();

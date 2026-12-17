@@ -30,6 +30,9 @@ public interface SealEffectsTA
 	@RegistryName("modify_aura")
 	SealEffectType<SealEffectModifyAura> MODIFY_AURA = SealEffectType.simple(SealEffectModifyAura.CODEC, SealInstModifyAura::new);
 	
-	@RegistryName("expression")
+	@RegistryName("molang")
 	SealEffectType<SealEffectMoLang> MOLANG = SealEffectType.simple(SealEffectMoLang.CODEC, SealInstMoLang::new);
+	
+	@RegistryName("redstone")
+	SealEffectType<SealEffectRedstone> REDSTONE = SealEffectType.simple(SealEffectRedstone.CODEC, SealInstRedstoneSignal::new);
 }

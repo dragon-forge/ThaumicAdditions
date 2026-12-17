@@ -10,6 +10,7 @@
     "LivingEntityMixin",
     "LootContextParamSetsAccessor",
     "MobEffectInstanceAccessor",
+    "MolangExpressionParserAccessor",
     "thaumaturge.AspectIndexBuilderMixin",
     "thaumaturge.AspectRecursiveIndexBuilderMixin",
     "thaumaturge.ResearchProgressionEventsMixin",

@@ -14,26 +14,19 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
-import org.jetbrains.annotations.NotNull;
-import org.zeith.hammeranims.api.animation.interp.Query;
 
 public class SealInstHarvestCrops
 		extends SealEffectInstance<SealEffectHarvestCrops>
 {
 	public final PosCursor cursor = new PosCursor();
 	
-	protected LzExpression onWork;
+	public final LzExpression onWork;
 	
 	public SealInstHarvestCrops(ISealEntity seal, SealEffectHarvestCrops config)
 	{
 		super(seal, config);
-		this.cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
-	}
-	
-	@Override
-	protected void initExpressions(@NotNull Query query, SealEffectHarvestCrops config)
-	{
-		onWork = createExpression(query, config.onWork(), 1.0);
+		cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
+		onWork = createExpression(config.onWork());
 	}
 	
 	@Override

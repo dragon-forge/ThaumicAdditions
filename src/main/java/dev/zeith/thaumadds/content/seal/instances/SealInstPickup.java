@@ -14,28 +14,19 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
-import org.jetbrains.annotations.NotNull;
-import org.zeith.hammeranims.api.animation.interp.Query;
 
 public class SealInstPickup
 		extends SealEffectInstance<SealEffectPickup>
 {
-	public static final double MIN_PULL = 0.025D;
-	
 	public final PosCursor cursor = new PosCursor();
 	
-	protected LzExpression onWork;
+	public final LzExpression onWork;
 	
 	public SealInstPickup(ISealEntity seal, SealEffectPickup config)
 	{
 		super(seal, config);
-		this.cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
-	}
-	
-	@Override
-	protected void initExpressions(@NotNull Query query, SealEffectPickup config)
-	{
-		onWork = createExpression(query, config.onWork(), 1.0);
+		cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
+		onWork = createExpression(config.onWork());
 	}
 	
 	protected void tick(Level level)

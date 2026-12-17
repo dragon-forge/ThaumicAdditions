@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jetbrains.annotations.*;
-import org.zeith.hammeranims.api.animation.interp.*;
+import org.zeith.hammeranims.api.animation.interp.QueryWorld;
 import org.zeith.hammeranims.core.utils.InstanceHelpers;
 import org.zeith.hammerlib.api.io.NBTSerializable;
 import org.zeith.hammerlib.net.properties.*;
@@ -220,7 +220,7 @@ public class TileArcaneSeal
 	}
 	
 	@Override
-	public @NotNull Query getSealQuery()
+	public @NotNull QuerySerializable getSealQuery()
 	{
 		return query;
 	}

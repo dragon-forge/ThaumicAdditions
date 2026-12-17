@@ -6,24 +6,17 @@ import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectModifyAura;
 import net.minecraft.server.level.ServerLevel;
-import org.jetbrains.annotations.NotNull;
-import org.zeith.hammeranims.api.animation.interp.Query;
 
 public class SealInstModifyAura
 		extends SealEffectInstance<SealEffectModifyAura>
 {
-	protected LzExpression visDelta, fluxDelta;
+	public final LzExpression visDelta, fluxDelta;
 	
 	public SealInstModifyAura(ISealEntity seal, SealEffectModifyAura config)
 	{
 		super(seal, config);
-	}
-	
-	@Override
-	protected void initExpressions(@NotNull Query query, SealEffectModifyAura config)
-	{
-		visDelta = createExpression(query, config.visDelta(), 0);
-		fluxDelta = createExpression(query, config.fluxDelta(), 0);
+		visDelta = createExpression(config.visDelta());
+		fluxDelta = createExpression(config.fluxDelta());
 	}
 	
 	@Override
