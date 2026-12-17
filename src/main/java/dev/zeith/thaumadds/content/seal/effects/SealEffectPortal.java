@@ -10,6 +10,7 @@ import dev.zeith.thaumadds.content.data.world.PortalSealData;
 import dev.zeith.thaumadds.content.seal.PortalSealEffectType;
 import dev.zeith.thaumadds.init.*;
 import dev.zeith.thaumadds.net.*;
+import dev.zeith.thaumadds.util.AspectUtil;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
 import net.minecraft.core.Direction.Axis;
@@ -341,6 +342,30 @@ public class SealEffectPortal
 			PortalSealData
 					.get(sl)
 					.invalidatePosition(seal.getGlobalPos());
+	}
+	
+	@Override
+	public CompoundTag serializeNBT(HolderLookup.Provider provider)
+	{
+		var nbt = super.serializeNBT(provider);
+		if(prevChannel != null)
+		{
+			if(prevChannel.isPresent())
+				AspectUtil.writeAspect(nbt, "PrevChannel", prevChannel.orElse(null));
+			else
+				nbt.putBoolean("NoPrevChannel", true);
+		}
+		return nbt;
+	}
+	
+	@Override
+	public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt)
+	{
+		super.deserializeNBT(provider, nbt);
+		if(nbt.contains("PrevChannel"))
+			prevChannel = Optional.ofNullable(AspectUtil.readAspect(nbt, "PrevChannel", provider));
+		else
+			prevChannel = nbt.getBoolean("NoPrevChannel") ? Optional.empty() : null;
 	}
 	
 	protected void defineWorkingArea()
