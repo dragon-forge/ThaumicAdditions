@@ -9,7 +9,7 @@ import dev.zeith.thaumadds.content.seal.effects.SealEffectPortalConfigured;
 import dev.zeith.thaumadds.content.seal.instances.SealInstPortal;
 
 public class PortalSealEffectType
-		extends SealEffectType<SealEffectPortalConfigured, SealInstPortal>
+		extends SealEffectType<SealEffectPortalConfigured>
 {
 	@Override
 	public MapCodec<SealEffectPortalConfigured> codec()

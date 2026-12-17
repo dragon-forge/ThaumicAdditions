@@ -14,7 +14,7 @@ import org.zeith.api.registry.MappedRegistryBuilder;
 public class RegistriesTA
 {
 	public static final Registry<AspectEffectType> ASPECT_EFFECT_TYPES = new MappedRegistryBuilder<>(AspectEffectType.class, AspectEffectType.REGISTRY_KEY).sync(false).create();
-	public static final Registry<SealEffectType<?, ?>> SEAL_EFFECT_TYPES = new MappedRegistryBuilder<>(SealEffectType.class, SealEffectType.REGISTRY_KEY).sync(true).create();
+	public static final Registry<SealEffectType<?>> SEAL_EFFECT_TYPES = new MappedRegistryBuilder<>(SealEffectType.class, SealEffectType.REGISTRY_KEY).sync(true).create();
 	public static final Registry<ArmorEffect> ARMOR_EFFECTS = ArmorEffectManager.ARMOR_EFFECT_REGISTRY;
 	
 	@SubscribeEvent

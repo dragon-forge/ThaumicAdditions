@@ -8,12 +8,12 @@ import dev.zeith.thaumadds.init.RegistriesTA;
 import java.util.*;
 import java.util.stream.Stream;
 
-public record SealEffectHolder<EFFECT, I extends SealEffectInstance<EFFECT>>(SealEffectType<EFFECT, I> type, EFFECT effect)
+public record SealEffectHolder<EFFECT>(SealEffectType<EFFECT> type, EFFECT effect)
 {
-	public static final Codec<SealEffectType<?, ?>> EFFECT_TYPE_CODEC = Codec.lazyInitialized(RegistriesTA.SEAL_EFFECT_TYPES::byNameCodec);
+	public static final Codec<SealEffectType<?>> EFFECT_TYPE_CODEC = Codec.lazyInitialized(RegistriesTA.SEAL_EFFECT_TYPES::byNameCodec);
 	
-	@SuppressWarnings({"rawtypes", "unchecked"})
-	public static final MapCodec<Map<SealEffectType<?, ?>, SealEffectHolder<?, ?>>> EFFECT_MAP_CODEC = new MapCodec<>()
+	@SuppressWarnings("unchecked")
+	public static final MapCodec<Map<SealEffectType<?>, SealEffectHolder<?>>> EFFECT_MAP_CODEC = new MapCodec<>()
 	{
 		@Override
 		public <T> Stream<T> keys(DynamicOps<T> ops)
@@ -22,21 +22,19 @@ public record SealEffectHolder<EFFECT, I extends SealEffectInstance<EFFECT>>(Sea
 		}
 		
 		@Override
-		public <T> DataResult<Map<SealEffectType<?, ?>, SealEffectHolder<?, ?>>> decode(DynamicOps<T> ops, MapLike<T> input)
+		public <T> DataResult<Map<SealEffectType<?>, SealEffectHolder<?>>> decode(DynamicOps<T> ops, MapLike<T> input)
 		{
-			Map<SealEffectType<?, ?>, SealEffectHolder<?, ?>> result = new LinkedHashMap<>();
+			Map<SealEffectType<?>, SealEffectHolder<?>> result = new LinkedHashMap<>();
 			List<String> errors = new ArrayList<>();
 			
 			for(var entry : input.entries().toList())
 			{
-				DataResult<?> res = EFFECT_TYPE_CODEC
+				DataResult<SealEffectHolder<?>> res = EFFECT_TYPE_CODEC
 						.decode(ops, entry.getFirst()).map(Pair::getFirst)
-						.flatMap(type -> (DataResult) type.codec()
-						                                  .compressedDecode(ops, entry.getSecond())
-						                                  .map(eff -> new SealEffectHolder(type, eff)));
+						.flatMap(type -> type.decodeEntry(ops, entry.getSecond()));
 				if(res.result().isPresent())
 				{
-					var holder = (SealEffectHolder<?, ?>) res.getOrThrow();
+					var holder = res.getOrThrow();
 					result.put(holder.type(), holder);
 				} else
 					errors.add("Failed to decode seal effect " + entry.getFirst() + ": " + res.error());
@@ -46,7 +44,7 @@ public record SealEffectHolder<EFFECT, I extends SealEffectInstance<EFFECT>>(Sea
 		}
 		
 		@Override
-		public <T> RecordBuilder<T> encode(Map<SealEffectType<?, ?>, SealEffectHolder<?, ?>> input, DynamicOps<T> ops, RecordBuilder<T> prefix)
+		public <T> RecordBuilder<T> encode(Map<SealEffectType<?>, SealEffectHolder<?>> input, DynamicOps<T> ops, RecordBuilder<T> prefix)
 		{
 			for(var entry : input.entrySet())
 				prefix.add(

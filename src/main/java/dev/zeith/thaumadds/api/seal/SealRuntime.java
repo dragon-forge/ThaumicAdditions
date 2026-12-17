@@ -26,7 +26,7 @@ public record SealRuntime(
 		implements ICompoundSerializable, Iterable<SealEffectInstance<?>>
 {
 	@Nullable
-	public <I extends SealEffectInstance<?>> I getInstance(SealEffectType<?, I> type, Class<I> expectedType)
+	public <I extends SealEffectInstance<?>> I getInstance(SealEffectType<?> type, Class<I> expectedType)
 	{
 		return Cast.cast(instances.get(RegistriesTA.SEAL_EFFECT_TYPES.getKey(type)), expectedType);
 	}
@@ -129,7 +129,7 @@ public record SealRuntime(
 		ImmutableList.Builder<SealRenderer<?>> renderList = ImmutableList.builder();
 		for(var e : combo.effects().entrySet())
 		{
-			SealEffectHolder<?, ?> holder = e.getValue();
+			SealEffectHolder<?> holder = e.getValue();
 			var instance = holder.createInstance(entity);
 			instances.put(Objects.requireNonNull(RegistriesTA.SEAL_EFFECT_TYPES.getKey(e.getKey()), () -> "Unregistered seal effect type: " + e.getKey()), instance);
 			instanceList.add(instance);

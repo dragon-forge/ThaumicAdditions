@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceKey;
 
 import java.util.*;
 
-public record SealCombination(List<TagOrEntryOrWildcard<IAspect>> symbols, Map<SealEffectType<?, ?>, SealEffectHolder<?, ?>> effects)
+public record SealCombination(List<TagOrEntryOrWildcard<IAspect>> symbols, Map<SealEffectType<?>, SealEffectHolder<?>> effects)
 {
 	public static final ResourceKey<Registry<SealCombination>> REGISTRY_KEY = ResourceKey.createRegistryKey(InfoTA.id("seals"));
 	

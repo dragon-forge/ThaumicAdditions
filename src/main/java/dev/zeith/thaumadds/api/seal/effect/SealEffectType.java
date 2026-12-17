@@ -1,6 +1,6 @@
 package dev.zeith.thaumadds.api.seal.effect;
 
-import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.*;
 import dev.zeith.thaumadds.InfoTA;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.client.IClientSealRenderer;
@@ -11,29 +11,34 @@ import org.zeith.hammerlib.api.proxy.IProxy;
 import java.util.Optional;
 import java.util.function.BiFunction;
 
-public abstract class SealEffectType<EFFECT, I extends SealEffectInstance<EFFECT>>
+public abstract class SealEffectType<EFFECT>
 {
-	public static final ResourceKey<Registry<SealEffectType<?, ?>>> REGISTRY_KEY = ResourceKey.createRegistryKey(InfoTA.id("seal_effect_types"));
+	public static final ResourceKey<Registry<SealEffectType<?>>> REGISTRY_KEY = ResourceKey.createRegistryKey(InfoTA.id("seal_effect_types"));
 	
-	private Optional<IClientSealRenderer<I>> renderer;
+	private Optional<IClientSealRenderer<?>> renderer;
 	
 	public abstract MapCodec<EFFECT> codec();
 	
-	public abstract I createInstance(ISealEntity seal, EFFECT effect);
+	public abstract SealEffectInstance<EFFECT> createInstance(ISealEntity seal, EFFECT effect);
 	
-	protected IClientSealRenderer<I> createRenderer()
+	protected IClientSealRenderer<?> createRenderer()
 	{
 		return null;
 	}
 	
-	public final IClientSealRenderer<I> getRenderer()
+	public final IClientSealRenderer<?> getRenderer()
 	{
 		if(this.renderer == null)
 			this.renderer = Optional.ofNullable(IProxy.createSided(() -> this::createRenderer, () -> () -> null));
 		return renderer.orElse(null);
 	}
 	
-	public static <EFFECT, I extends SealEffectInstance<EFFECT>> SealEffectType<EFFECT, I> simple(MapCodec<EFFECT> codec, BiFunction<ISealEntity, EFFECT, I> factory)
+	public <T> DataResult<SealEffectHolder<?>> decodeEntry(DynamicOps<T> ops, T value)
+	{
+		return codec().compressedDecode(ops, value).map(effect -> new SealEffectHolder<>(this, effect));
+	}
+	
+	public static <EFFECT> SealEffectType<EFFECT> simple(MapCodec<EFFECT> codec, BiFunction<ISealEntity, EFFECT, ? extends SealEffectInstance<EFFECT>> factory)
 	{
 		return new SealEffectType<>()
 		{
@@ -44,7 +49,7 @@ public abstract class SealEffectType<EFFECT, I extends SealEffectInstance<EFFECT
 			}
 			
 			@Override
-			public I createInstance(ISealEntity seal, EFFECT effect)
+			public SealEffectInstance<EFFECT> createInstance(ISealEntity seal, EFFECT effect)
 			{
 				return factory.apply(seal, effect);
 			}
