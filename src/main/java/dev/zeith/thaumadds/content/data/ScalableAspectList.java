@@ -3,7 +3,7 @@ package dev.zeith.thaumadds.content.data;
 import com.leclowndu93150.thaumaturge.api.aspect.*;
 import com.mojang.serialization.Codec;
 import dev.zeith.lzvm.op.LzVarOp;
-import dev.zeith.thaumadds.util.MoExpression;
+import dev.zeith.thaumadds.util.molang.MoExpression;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.util.ExtraCodecs;

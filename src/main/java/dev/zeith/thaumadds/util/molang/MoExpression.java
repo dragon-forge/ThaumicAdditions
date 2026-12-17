@@ -1,4 +1,4 @@
-package dev.zeith.thaumadds.util;
+package dev.zeith.thaumadds.util.molang;
 
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.*;

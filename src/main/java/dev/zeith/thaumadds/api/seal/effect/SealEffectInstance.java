@@ -3,7 +3,7 @@ package dev.zeith.thaumadds.api.seal.effect;
 import dev.zeith.lzvm.jvm.*;
 import dev.zeith.thaumadds.ThaumicAdditions;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
-import dev.zeith.thaumadds.util.MoExpression;
+import dev.zeith.thaumadds.util.molang.MoExpression;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;

@@ -2,7 +2,7 @@ package dev.zeith.thaumadds.api.aspect.effect;
 
 import dev.zeith.lzvm.op.LzVarOp;
 import dev.zeith.thaumadds.ThaumicAdditions;
-import dev.zeith.thaumadds.util.MoExpression;
+import dev.zeith.thaumadds.util.molang.MoExpression;
 import lombok.*;
 import net.minecraft.world.entity.*;
 import org.jetbrains.annotations.Nullable;

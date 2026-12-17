@@ -1,4 +1,4 @@
-package dev.zeith.thaumadds.util;
+package dev.zeith.thaumadds.util.molang;
 
 import com.mojang.serialization.*;
 import dev.zeith.lzvm.molang.expression.*;
@@ -6,11 +6,17 @@ import dev.zeith.thaumadds.mixins.MolangExpressionParserAccessor;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.ArrayList;
+import java.util.function.Function;
 
 @Slf4j
 public record MoVariable(String variable)
 {
 	public static final Codec<MoVariable> CODEC = Codec.STRING.flatXmap(MoVariable::createAliased, MoVariable::encode);
+	
+	public static final Function<MoVariable, DataResult<MoVariable>> VARS_ONLY = mv ->
+			mv.variable().startsWith("variable.")
+			? DataResult.success(mv)
+			: DataResult.error(() -> "Field '" + mv.variable() + "' has been declined: receptor only accepts 'variable.' namespace prefix", mv);
 	
 	public DataResult<String> encode()
 	{

@@ -2,7 +2,7 @@ package dev.zeith.thaumadds.content.seal.effects;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.zeith.thaumadds.util.MoExpression;
+import dev.zeith.thaumadds.util.molang.MoExpression;
 
 public record SealEffectModifyAura(
 		MoExpression visDelta,

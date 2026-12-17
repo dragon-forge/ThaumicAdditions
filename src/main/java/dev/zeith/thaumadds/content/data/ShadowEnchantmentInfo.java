@@ -6,7 +6,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.zeith.lzvm.jvm.LzMath;
 import dev.zeith.thaumadds.InfoTA;
-import dev.zeith.thaumadds.util.MoExpression;
+import dev.zeith.thaumadds.util.molang.MoExpression;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.*;

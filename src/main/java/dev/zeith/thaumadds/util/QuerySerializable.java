@@ -1,5 +1,6 @@
 package dev.zeith.thaumadds.util;
 
+import com.google.common.collect.*;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import dev.zeith.lzvm.op.*;
 import dev.zeith.lzvm.program.*;
@@ -24,6 +25,7 @@ public class QuerySerializable
 	
 	protected final Map<String, ReadWriteVariable> savedVariables = new HashMap<>();
 	protected final Map<String, LzCallOp> functions = new HashMap<>();
+	protected final SetMultimap<String, String> functionsPerModule = MultimapBuilder.hashKeys().hashSetValues().build();
 	
 	@Override
 	public LzVarOp findVar(String name)
@@ -50,10 +52,17 @@ public class QuerySerializable
 		setVariable("query.aura.remaining_capacity", LzVarOp.readOnly(() -> AuraHelper.capacityRemaining(level, position.get())));
 	}
 	
-	public void registerFunction(String name, ArgType returnType, LzCallOp op, ArgType... argTypes)
+	public void purgeModules()
+	{
+		functions.keySet().removeAll(functionsPerModule.values());
+	}
+	
+	public void registerFunction(String module, String name, ArgType returnType, LzCallOp op, ArgType... argTypes)
 	{
 		var insn = new LzCallInsn(name, returnType, argTypes);
-		functions.put(insn.name + insn.descriptor, op);
+		final String descriptor = insn.name + insn.descriptor;
+		if(module != null) functionsPerModule.put(module, descriptor);
+		functions.put(descriptor, op);
 	}
 	
 	@Override
