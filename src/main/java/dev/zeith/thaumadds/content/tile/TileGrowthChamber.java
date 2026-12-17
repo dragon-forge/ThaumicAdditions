@@ -33,7 +33,7 @@ public class TileGrowthChamber
 	public int capacity = 6;
 	
 	@NBTSerializable("Items")
-	public final SimpleInventory growthInventory = new SimpleInventory(2);
+	public final SimpleInventory inventory = new SimpleInventory(2);
 	
 	@NBTSerializable("Buffer")
 	public int buffer;
@@ -50,7 +50,7 @@ public class TileGrowthChamber
 	public TileGrowthChamber(BlockEntityType<?> type, BlockPos pos, BlockState state)
 	{
 		super(type, pos, state);
-		growthInventory.isStackValid = (i, it) -> it.is(BlocksTA.CRYSTAL_BLOCK.asItem());
+		inventory.isStackValid = (i, it) -> i == 0 && it.is(BlocksTA.CRYSTAL_BLOCK.asItem());
 		dispatcher.registerProperty("progress", bufferProp);
 		dispatcher.registerProperty("drainedVis", drainedVisProp);
 	}
@@ -64,7 +64,7 @@ public class TileGrowthChamber
 	@Override
 	public void update()
 	{
-		var input = growthInventory.getItem(0);
+		var input = inventory.getItem(0);
 		AspectInstance inst;
 		if(!input.isEmpty() && input.is(BlocksTA.CRYSTAL_BLOCK.asItem()) && (inst = input.get(TTDataComponents.CRYSTAL_ASPECT)) != null)
 		{
@@ -85,7 +85,7 @@ public class TileGrowthChamber
 	{
 		update();
 		
-		var output = growthInventory.getItem(1);
+		var output = inventory.getItem(1);
 		if(!output.isEmpty() && output.getCount() >= output.getMaxStackSize())
 			return;
 		
@@ -156,22 +156,22 @@ public class TileGrowthChamber
 	
 	public boolean canCraft()
 	{
-		var output = growthInventory.getItem(1);
+		var output = inventory.getItem(1);
 		if(!output.isEmpty() && output.getCount() >= output.getMaxStackSize())
 			return false;
 		
-		var input = growthInventory.getItem(0);
+		var input = inventory.getItem(0);
 		return !input.isEmpty() && input.is(BlocksTA.CRYSTAL_BLOCK.asItem()) && slotAspect != null && buffer > 0;
 	}
 	
 	public void craft()
 	{
-		var output = growthInventory.getItem(1);
+		var output = inventory.getItem(1);
 		if(output.isEmpty())
 		{
 			var is = new ItemStack(TTItems.ESSENTIA_CRYSTAL.get());
 			is.set(TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(slotAspect, 1));
-			growthInventory.setItem(1, is);
+			inventory.setItem(1, is);
 		} else if(output.is(TTItems.ESSENTIA_CRYSTAL) && output.getCount() < output.getMaxStackSize())
 		{
 			output.grow(1);
@@ -180,12 +180,12 @@ public class TileGrowthChamber
 	
 	public void dropContents(Level lvl)
 	{
-		for(int i = 0, len = growthInventory.getContainerSize(); i < len; ++i)
+		for(int i = 0, len = inventory.getContainerSize(); i < len; ++i)
 		{
-			var stack = growthInventory.getItem(i);
+			var stack = inventory.getItem(i);
 			if(!stack.isEmpty())
 				Block.popResource(lvl, worldPosition, stack.copy());
-			growthInventory.setItem(i, ItemStack.EMPTY);
+			inventory.setItem(i, ItemStack.EMPTY);
 		}
 		
 		if(buffer > 0)
@@ -268,11 +268,11 @@ public class TileGrowthChamber
 	
 	public boolean wantsEssentia()
 	{
-		var output = growthInventory.getItem(1);
+		var output = inventory.getItem(1);
 		if(!output.isEmpty() && output.getCount() >= output.getMaxStackSize())
 			return false;
 		
-		var input = growthInventory.getItem(0);
+		var input = inventory.getItem(0);
 		return !input.isEmpty() && input.is(BlocksTA.CRYSTAL_BLOCK.asItem()) && buffer < capacity;
 	}
 	

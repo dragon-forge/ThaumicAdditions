@@ -24,12 +24,7 @@ public class ContainerChester
 		this.chester = entity instanceof EntityChester ec ? ec : null;
 		var inventory = this.chester != null ? this.chester.inventory : new SimpleContainer(EntityChester.INVENTORY_SIZE);
 		
-		for(int k = 0; k < 3; ++k)
-			for(int j = 0; j < 9; ++j)
-				addSlot(new Slot(playerInv, j + k * 9 + 9, 8 + j * 18, 110 + k * 18));
-		
-		for(int i = 0; i < 9; ++i)
-			addSlot(new Slot(playerInv, i, 8 + i * 18, 168));
+		ContainerHelper.addPlayerInventory(playerInv, 8, 110, this::addSlot);
 		
 		int rows = inventory.getContainerSize() / 9;
 		for(int r = 0; r < rows; ++r)

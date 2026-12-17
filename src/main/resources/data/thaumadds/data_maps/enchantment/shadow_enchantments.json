@@ -20,7 +20,7 @@
       "icon": "thaumadds:binding_curse",
       "cost": {
         "thaumadds:imperium": "50",
-        "thaumadds:alienis": "25",
+        "thaumaturge:alienis": "25",
         "thaumaturge:permutatio": "25"
       }
     },
@@ -192,7 +192,7 @@
         "thaumaturge:mortuus": "20 + 10 * q.level",
         "thaumaturge:motus": "50 + 25 * q.level",
         "thaumaturge:aversio": "50 + 25 * q.level",
-        "thaumaturge:vacous": "25 * q.level"
+        "thaumaturge:vacuos": "25 * q.level"
       }
     },
     "minecraft:power": {
@@ -267,7 +267,7 @@
       "icon": "thaumadds:soul_speed",
       "cost": {
         "thaumaturge:spiritus": "300 + 150 * q.level",
-        "thaumaturge:exanimis": "300 + 150 * q.level",
+        "thaumaturge:sensus": "300 + 150 * q.level",
         "thaumaturge:motus": "200 + 100 * q.level"
       }
     },
@@ -317,7 +317,7 @@
       "cost": {
         "thaumaturge:mortuus": "50",
         "thaumadds:gula": "10",
-        "thaumaturge:vacous": "100",
+        "thaumaturge:vacuos": "100",
         "thaumadds:exitium": "50"
       }
     },

@@ -39,6 +39,9 @@ public class SealEffectPortal
 	@NBTSerializable
 	public OrientedGlobalPos currentlyLinkedRemote;
 	
+	@NBTSerializable
+	public int cooldown;
+	
 	protected Optional<Holder<IAspect>> prevChannel;
 	
 	protected List<OrientedGlobalPos> allPositions = List.of();
@@ -81,6 +84,8 @@ public class SealEffectPortal
 	@Override
 	public void entityInside(Entity entity)
 	{
+		if(cooldown > 0)
+			return;
 		if(entity.getType().is(TagsTA.EntityTypes.PORTAL_SEAL_BLOCKLIST))
 			return;
 		var world = seal.getSealLevel();
@@ -126,6 +131,8 @@ public class SealEffectPortal
 			level.playSound(pl, seal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
 			level.playSound(pl, remoteSeal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
 			Network.sendTo(pl, new S2CPacketUISound(SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F));
+			remotePortal.cooldown = 30;
+			remoteSeal.sealChanged(false);
 		} else
 		{
 			seal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
@@ -153,6 +160,11 @@ public class SealEffectPortal
 	@Override
 	public void updateServer(ServerLevel level)
 	{
+		if(cooldown > 0)
+		{
+			--cooldown;
+			seal.sealChanged(false);
+		}
 		int ticks = seal.tickCount();
 		if(ticks % 2 == 0)
 		{
@@ -219,6 +231,8 @@ public class SealEffectPortal
 	
 	public boolean shouldBeOpen()
 	{
+		if(cooldown > 0)
+			return false;
 		var face = seal.getSealDirection();
 		float spreadNegX = face.getAxis() != Axis.X ? 1 : face == Direction.WEST ? 1F : 0;
 		float spreadNegY = face.getAxis() != Axis.Y ? 1 : face == Direction.DOWN ? 1F : 0;
@@ -228,7 +242,7 @@ public class SealEffectPortal
 		float spreadPosZ = face.getAxis() != Axis.Z ? 1 : face == Direction.SOUTH ? 1F : 0;
 		var pos = seal.getSealPos();
 		var viewArea = new AABB(pos.getX() - spreadNegX, pos.getY() - spreadNegY, pos.getZ() - spreadNegZ, pos.getX() + spreadPosX + 1, pos.getY() + spreadPosY + 1, pos.getZ() + spreadPosZ + 1);
-		return !seal.getSealLevel().getEntitiesOfClass(Entity.class, viewArea, e -> !e.getType().is(TagsTA.EntityTypes.PORTAL_SEAL_BLOCKLIST)).isEmpty();
+		return !seal.getSealLevel().getEntitiesOfClass(Entity.class, viewArea, e -> !e.getType().is(TagsTA.EntityTypes.PORTAL_SEAL_BLOCKLIST) && !e.isSpectator()).isEmpty();
 	}
 	
 	@Override

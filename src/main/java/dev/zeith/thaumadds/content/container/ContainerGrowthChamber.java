@@ -7,7 +7,6 @@ import lombok.Getter;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.*;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.*;
 import org.jetbrains.annotations.NotNull;
@@ -38,23 +37,12 @@ public class ContainerGrowthChamber
 		);
 		
 		this.tile = tile;
-		this.inventory = tile.growthInventory;
+		this.inventory = tile.inventory;
 		
 		addSlot(new SlotInputValidating(inventory, 0, 21, 30));
 		addSlot(new SlotOutputOnly(inventory, 1, 131, 26));
 		
-		addPlayerInventory(playerInv);
-	}
-	
-	protected void addPlayerInventory(Inventory playerInv)
-	{
-		int x;
-		for(x = 0; x < 3; ++x)
-			for(int y = 0; y < 9; ++y)
-				this.addSlot(new Slot(playerInv, y + x * 9 + 9, 8 + y * 18, 84 + x * 18));
-		
-		for(x = 0; x < 9; ++x)
-			this.addSlot(new Slot(playerInv, x, 8 + x * 18, 142));
+		ContainerHelper.addPlayerInventory(playerInv, 8, 84, this::addSlot);
 	}
 	
 	@Override

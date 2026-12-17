@@ -41,7 +41,7 @@ public class ContainerCrystalCrusher
 		);
 		addSlot(new SlotOutputOnly(inventory, 1, 62 + 54, 32));
 		
-		addPlayerInventory(playerInv);
+		ContainerHelper.addPlayerInventory(playerInv, 8, 84, this::addSlot);
 	}
 	
 	public int getProgress()
@@ -54,17 +54,6 @@ public class ContainerCrystalCrusher
 	{
 		progress.set(tile.craftTime);
 		super.broadcastChanges();
-	}
-	
-	protected void addPlayerInventory(Inventory playerInv)
-	{
-		int x;
-		for(x = 0; x < 3; ++x)
-			for(int y = 0; y < 9; ++y)
-				this.addSlot(new Slot(playerInv, y + x * 9 + 9, 8 + y * 18, 84 + x * 18));
-		
-		for(x = 0; x < 9; ++x)
-			this.addSlot(new Slot(playerInv, x, 8 + x * 18, 142));
 	}
 	
 	@Override
