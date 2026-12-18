@@ -1,11 +1,15 @@
 package dev.zeith.thaumadds.client;
 
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.client.model.JarItemSpecialRenderer;
+import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
 import dev.zeith.thaumadds.*;
+import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.tile.ITintedTile;
 import dev.zeith.thaumadds.client.color.*;
 import dev.zeith.thaumadds.client.dev.DevResourcePack;
 import dev.zeith.thaumadds.client.render.entity.*;
+import dev.zeith.thaumadds.client.render.hud.*;
 import dev.zeith.thaumadds.client.render.item.*;
 import dev.zeith.thaumadds.client.screen.*;
 import dev.zeith.thaumadds.client.screen.tooltip.ClientTooltipAspectGrid;
@@ -14,16 +18,21 @@ import dev.zeith.thaumadds.content.block.*;
 import dev.zeith.thaumadds.content.item.ItemVisSalt;
 import dev.zeith.thaumadds.content.tooltip.TooltipAspectGrid;
 import dev.zeith.thaumadds.init.*;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.core.Holder;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import org.zeith.hammerlib.api.proxy.IClientProxy;
 import org.zeith.hammerlib.client.adapter.ResourcePackAdapter;
 import org.zeith.hammerlib.util.mcf.ModHelper;
+
+import java.util.*;
 
 public class ClientProxyTA
 		extends CommonProxyTA
@@ -41,6 +50,7 @@ public class ClientProxyTA
 		modBus.addListener(this::registerTooltip);
 		modBus.addListener(this::registerEntityRenderers);
 		modBus.addListener(this::registerAtlases);
+		modBus.addListener(this::registerHuds);
 		NeoForge.EVENT_BUS.addListener(this::reloadTags);
 		
 		if(ModHelper.inDev())
@@ -53,6 +63,20 @@ public class ClientProxyTA
 			} else
 				ThaumicAdditions.log.error("Failed to locate src/main/resources/");
 		}
+	}
+	
+	@Override
+	public void openSealScreen(ISealEntity seal)
+	{
+		List<Holder<IAspect>> shownAspects = new ArrayList<>(seal.maxSymbols());
+		for(int i = 0; i < seal.maxSymbols(); i++)
+			shownAspects.add(seal.getSymbol(i).orElse(null));
+		Minecraft.getInstance().setScreen(new GuiSealGlobe().setup(shownAspects, seal.maxSymbols(), seal.getDescription()));
+	}
+	
+	private void registerHuds(RegisterGuiLayersEvent e)
+	{
+		e.registerAbove(VanillaGuiLayers.FOOD_LEVEL, GuiLayersTA.SEAL_GLOBE, GuiBlend.alphaBlendedLayer(new SealGlobeHudOverlay()));
 	}
 	
 	private void registerAtlases(RegisterMaterialAtlasesEvent e)

@@ -1,11 +1,11 @@
 package dev.zeith.thaumadds.util;
 
-import com.google.common.collect.*;
+import com.google.common.base.Suppliers;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import dev.zeith.lzvm.exception.LzVMOperationNotSupportedException;
 import dev.zeith.lzvm.jvm.LzMath;
 import dev.zeith.lzvm.op.*;
-import dev.zeith.lzvm.program.*;
+import dev.zeith.lzvm.program.LzCallInsn;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
@@ -33,7 +33,6 @@ public class QuerySerializable
 	
 	protected final Map<String, StoredReadWriteVar> savedVariables = new HashMap<>();
 	protected final Map<String, LzCallOp> functions = new HashMap<>();
-	protected final SetMultimap<String, String> functionsPerModule = MultimapBuilder.hashKeys().hashSetValues().build();
 	
 	public QuerySerializable(ISealEntity seal, Runnable onChanged)
 	{
@@ -59,7 +58,17 @@ public class QuerySerializable
 	@Override
 	public LzCallOp findCall(String name, String descriptor)
 	{
-		return functions.get(name + descriptor);
+		final String desc = name + descriptor;
+		return new LzCallOp()
+		{
+			final Supplier<LzCallOp> delegate = Suppliers.memoize(() -> functions.getOrDefault(desc, LzCallOp.NO_OP));
+			
+			@Override
+			public double call(Object[] args)
+			{
+				return delegate.get().call(args);
+			}
+		};
 	}
 	
 	public void register(Level level, Supplier<BlockPos> position)
@@ -72,20 +81,18 @@ public class QuerySerializable
 		setVariable("query.aura.vis", LzVarOp.readOnly(() -> AuraHelper.getVis(level, position.get())));
 		setVariable("query.aura.flux", LzVarOp.readOnly(() -> AuraHelper.getFlux(level, position.get())));
 		setVariable("query.aura.total", LzVarOp.readOnly(() -> AuraHelper.getTotalAura(level, position.get())));
-		setVariable("query.aura.flux)saturation", LzVarOp.readOnly(() -> AuraHelper.getFluxSaturation(level, position.get())));
+		setVariable("query.aura.flux_saturation", LzVarOp.readOnly(() -> AuraHelper.getFluxSaturation(level, position.get())));
 		setVariable("query.aura.remaining_capacity", LzVarOp.readOnly(() -> AuraHelper.capacityRemaining(level, position.get())));
 	}
 	
-	public void purgeModules()
+	public void unregisterFunctions()
 	{
-		functions.keySet().removeAll(functionsPerModule.values());
+		functions.clear();
 	}
 	
-	public void registerFunction(String module, String name, ArgType returnType, LzCallOp op, ArgType... argTypes)
+	public void registerFunction(LzCallInsn insn, LzCallOp op)
 	{
-		var insn = new LzCallInsn(name, returnType, argTypes);
 		final String descriptor = insn.name + insn.descriptor;
-		if(module != null) functionsPerModule.put(module, descriptor);
 		functions.put(descriptor, op);
 	}
 	

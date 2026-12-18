@@ -1,7 +1,9 @@
 package dev.zeith.thaumadds.content.tile;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import dev.zeith.lzvm.program.LzCallInsn;
 import dev.zeith.thaumadds.api.seal.*;
+import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
 import dev.zeith.thaumadds.api.tile.ITintedTile;
 import dev.zeith.thaumadds.api.utils.FixedSizeList;
 import dev.zeith.thaumadds.content.block.BlockArcaneSeal;
@@ -52,6 +54,11 @@ public class TileArcaneSeal
 		super(type, pos, state);
 		dispatcher.registerProperty("working", isWorking);
 		dispatcher.registerProperty("owner", owner);
+	}
+	
+	public @UnmodifiableView List<Holder<IAspect>> getSymbols()
+	{
+		return Collections.unmodifiableList(symbols);
 	}
 	
 	protected boolean setupQuery()
@@ -167,8 +174,22 @@ public class TileArcaneSeal
 		if(this.runtime != null && this.runtime != runtime)
 		{
 			this.runtime.dispose();
+			this.query.unregisterFunctions();
 			setEmittedRedstoneSignal(0);
 		}
+		
+		if(runtime != null)
+		{
+			for(SealEffectInstance<?> i : runtime)
+			{
+				i.registerFunctions((name, function) ->
+				{
+					LzCallInsn call = new LzCallInsn(name, function.getReturnType(), function.getArgs());
+					query.registerFunction(call, function);
+				});
+			}
+		}
+		
 		this.runtime = runtime;
 		this.lastCombination = runtime != null ? runtime.combination() : null;
 	}
@@ -258,6 +279,8 @@ public class TileArcaneSeal
 	@Override
 	public @Nullable SealRuntime getRuntime()
 	{
+		if(pendingRuntimeTag != null && runtime == null && level != null)
+			refreshRuntime(level.registryAccess(), true);
 		return runtime;
 	}
 	

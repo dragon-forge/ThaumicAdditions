@@ -3,6 +3,7 @@ package dev.zeith.thaumadds.api.seal.effect;
 import dev.zeith.lzvm.jvm.*;
 import dev.zeith.thaumadds.ThaumicAdditions;
 import dev.zeith.thaumadds.api.seal.*;
+import dev.zeith.thaumadds.api.seal.effect.funcs.IFunctionRegistry;
 import dev.zeith.thaumadds.util.molang.MoExpression;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
@@ -34,6 +35,10 @@ public abstract class SealEffectInstance<EFFECT>
 	protected void stayWorking()
 	{
 		this.lastWorkingTick = seal.tickCount();
+	}
+	
+	public void registerFunctions(IFunctionRegistry registry)
+	{
 	}
 	
 	public void populateDescription(SealRuntime runtime, SealDescriptionBuilder builder)

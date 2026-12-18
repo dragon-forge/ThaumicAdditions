@@ -7,7 +7,7 @@ import dev.zeith.thaumadds.util.molang.MoExpression;
 public record SealEffectModifyAura(
 		MoExpression visDelta,
 		MoExpression fluxDelta,
-		boolean showPollution,
+		boolean visible,
 		int interval
 )
 {
@@ -15,7 +15,7 @@ public record SealEffectModifyAura(
 			.group(
 					MoExpression.CODEC.optionalFieldOf("vis", MoExpression.ZERO).forGetter(SealEffectModifyAura::visDelta),
 					MoExpression.CODEC.optionalFieldOf("flux", MoExpression.ZERO).forGetter(SealEffectModifyAura::fluxDelta),
-					Codec.BOOL.optionalFieldOf("visible", true).forGetter(SealEffectModifyAura::showPollution),
+					Codec.BOOL.optionalFieldOf("visible", true).forGetter(SealEffectModifyAura::visible),
 					Codec.intRange(1, 72000).optionalFieldOf("interval", 20).forGetter(SealEffectModifyAura::interval)
 			).apply(inst, SealEffectModifyAura::new)
 	);

@@ -2,10 +2,12 @@ package dev.zeith.thaumadds.content.block;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.registry.*;
+import dev.zeith.thaumadds.ThaumicAdditions;
 import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
 import dev.zeith.thaumadds.content.block.base.WaterloggableBlock;
 import dev.zeith.thaumadds.content.tile.TileArcaneSeal;
 import dev.zeith.thaumadds.init.*;
+import dev.zeith.thaumadds.net.S2CUpdateSealGlobe;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.resources.ResourceLocation;
@@ -30,6 +32,7 @@ import org.joml.Vector3f;
 import org.zeith.hammerlib.api.blocks.*;
 import org.zeith.hammerlib.api.forge.BlockAPI;
 import org.zeith.hammerlib.core.adapter.TagAdapter;
+import org.zeith.hammerlib.net.Network;
 import org.zeith.hammerlib.util.AABBUtils;
 import org.zeith.hammerlib.util.colors.ColorHelper;
 import org.zeith.hammerlib.util.mcf.shapes.ShapeUtils;
@@ -136,6 +139,14 @@ public class BlockArcaneSeal
 				}
 				
 			}
+			
+			return ItemInteractionResult.sidedSuccess(clientSide);
+		} else if(pStack.is(ItemsTA.SEAL_GLOBE))
+		{
+			if(!clientSide)
+				Network.sendTo(pPlayer, new S2CUpdateSealGlobe(seal.getSymbols(), seal.maxSymbols(), seal.getDescription()));
+			else
+				ThaumicAdditions.PROXY.openSealScreen(seal);
 			
 			return ItemInteractionResult.sidedSuccess(clientSide);
 		}

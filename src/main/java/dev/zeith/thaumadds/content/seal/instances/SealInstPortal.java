@@ -180,6 +180,11 @@ public class SealInstPortal
 		return Mth.lerp(partialTicks, prevHoleSize, holeSize);
 	}
 	
+	public void syncTerrainToClients(MinecraftServer server)
+	{
+		Network.sendToTracking(seal.getSealChunk(), new S2CPacketSyncPortalTerrain(seal.getSealPos(), remoteViewArea.serializeNBT(server.registryAccess())));
+	}
+	
 	@Override
 	public void updateServer(ServerLevel level)
 	{
@@ -199,7 +204,7 @@ public class SealInstPortal
 				if(targetHoleSize > 0)
 				{
 					gatherRemoteSnapshot(level.getServer());
-					Network.sendToTracking(seal.getSealChunk(), new S2CPacketSyncPortalTerrain(seal.getSealPos(), remoteViewArea.serializeNBT(level.registryAccess())));
+					syncTerrainToClients(level.getServer());
 					remoteViewArea.clear();
 				}
 			}
@@ -265,7 +270,10 @@ public class SealInstPortal
 		float spreadPosZ = face.getAxis() != Axis.Z ? 1 : face == Direction.SOUTH ? 1F : 0;
 		var pos = seal.getSealPos();
 		var viewArea = new AABB(pos.getX() - spreadNegX, pos.getY() - spreadNegY, pos.getZ() - spreadNegZ, pos.getX() + spreadPosX + 1, pos.getY() + spreadPosY + 1, pos.getZ() + spreadPosZ + 1);
-		return !seal.getSealLevel().getEntitiesOfClass(Entity.class, viewArea, e -> !e.getType().is(TagsTA.EntityTypes.PORTAL_SEAL_BLOCKLIST) && !e.isSpectator()).isEmpty();
+		return !seal.getSealLevel().getEntitiesOfClass(Entity.class, viewArea, e -> !e.getType().is(TagsTA.EntityTypes.PORTAL_SEAL_BLOCKLIST)
+				&& !e.isSpectator()
+		).isEmpty()
+				&& currentlyLinkedRemote != null;
 	}
 	
 	@Override
@@ -303,6 +311,7 @@ public class SealInstPortal
 		this.currentlyLinkedRemote = currentlyLinkedRemote;
 		gatherRemoteSnapshot(server);
 		seal.sealChanged(true);
+		syncTerrainToClients(server);
 	}
 	
 	protected void gatherRemoteSnapshot(@NotNull MinecraftServer server)

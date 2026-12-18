@@ -1,0 +1,30 @@
+{
+  "description": "seal_combination.thaumadds.dark.nullify_slow",
+  "symbols": [
+    "thaumaturge:vitium",
+    "thaumaturge:praecantatio"
+  ],
+  "effects": {
+    "thaumadds:molang": {
+      "interval": 150,
+      "variables": {
+        "v.vis": "v.vis - (query.aura.vis > 0 && query.aura.flux > 0)",
+        "v.flux": "v.flux - (query.aura.vis > 0 && query.aura.flux > 0)"
+      },
+      "on_work": "v.vis < 0 && v.flux < 0 ? seal.molang.work(70)"
+    },
+    "thaumadds:modify_aura": {
+      "vis": "t.cached_vis = v.vis; v.vis = 0; t.cached_vis",
+      "flux": "t.cached_flux = v.flux; v.flux = 0; t.cached_flux"
+    },
+    "thaumadds:wisp": {
+      "color": "54307F",
+      "interval": 3,
+      "condition": "q.is_working",
+      "count": "math.random_integer(1, 2)",
+      "x": "math.random(-1, 1)",
+      "y": "math.random(0.25, 1.25)",
+      "z": "math.random(-1, 1)"
+    }
+  }
+}

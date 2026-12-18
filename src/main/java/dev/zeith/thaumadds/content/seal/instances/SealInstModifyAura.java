@@ -35,7 +35,7 @@ public class SealInstModifyAura
 		
 		delta = fluxDelta.get();
 		if(delta > LzMath.EPS)
-			AuraHelper.polluteAura(level, pos, (float) delta, config.showPollution());
+			AuraHelper.polluteAura(level, pos, (float) delta, config.visible());
 		else if(delta < -LzMath.EPS)
 			AuraHelper.drainFlux(level, pos, -(float) delta, false);
 	}

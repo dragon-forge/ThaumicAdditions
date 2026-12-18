@@ -35,7 +35,7 @@ public record SealRuntime(
 		return Cast.cast(instances.get(RegistriesTA.SEAL_EFFECT_TYPES.getKey(type)), expectedType);
 	}
 	
-	public MutableComponent getSealDescription()
+	public @NotNull MutableComponent getSealDescription()
 	{
 		SealDescriptionBuilder b = new SealDescriptionBuilder(combination.value().description(), new ArrayList<>());
 		for(var i : this) i.populateDescription(this, b);

@@ -213,6 +213,8 @@ armor_effect.thaumadds.mithminite_boots_jump_boost=Jump Boost
 seal_combination.thaumadds.none=This seal has no effect.
 seal_combination.thaumadds.undefined=This seal does something mysterious...
 seal_combination.thaumadds.pickup_items=This seal sucks nearby items towards itself and places them inside a container located within 2 blocks.
+seal_combination.thaumadds.dark.nullify_slow=This seal causes the vis and flux within a chunk to slowly cancel each other on a 1-for-1 basis. This process does cause a flux charge however.
+seal_combination.thaumadds.dark.nullify_fast=This seal causes the vis and flux within a chunk to cancel each other on a 1-for-1 basis. This process does cause a flux charge however.
 seal_combination.thaumadds.portal=This seal creates a portal through which you can travel.
 seal_combination.thaumadds.portal_attuned=This seal creates a portal through which you can travel. Currently linked to the %s Rune network.
 seal_combination.thaumadds.boost=This seal boosts the speed of any thaumic devices operating nearby.
@@ -228,10 +230,10 @@ seal_combination.thaumadds.farming.till_soil=This seal tills the earth within a 
 seal_combination.thaumadds.farming.till_soil.lesser=This seal tills the earth within a short radius.
 seal_combination.thaumadds.farming.till_soil.greater=This seal tills the earth within a large radius.
 seal_combination.thaumadds.farming.till_soil.fast=This seal rapidly tills the earth within a moderate radius.
-seal_combination.thaumadds.farming.fertilize_crops=This seal
-seal_combination.thaumadds.farming.harvest_crops=This seal
-seal_combination.thaumadds.farming.harvest_crops.replant=This seal
-seal_combination.thaumadds.farming.hydrate_soil=This seal
+seal_combination.thaumadds.farming.fertilize_crops=This seal helps crops grow faster within a large radius.
+seal_combination.thaumadds.farming.harvest_crops=This seal harvests fully grown crops within a large radius.
+seal_combination.thaumadds.farming.harvest_crops.replant=This seal harvests fully grown crops and replants them right back within a large radius.
+seal_combination.thaumadds.farming.hydrate_soil=This seal keeps the farmland hydrated within a large radius.
 
 ##########
 

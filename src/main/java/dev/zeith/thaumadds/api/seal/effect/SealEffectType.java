@@ -4,6 +4,7 @@ import com.mojang.serialization.*;
 import dev.zeith.thaumadds.InfoTA;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.client.IClientSealRenderer;
+import dev.zeith.thaumadds.init.RegistriesTA;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import org.zeith.hammerlib.api.proxy.IProxy;
@@ -36,6 +37,12 @@ public abstract class SealEffectType<EFFECT>
 	public <T> DataResult<SealEffectHolder<?>> decodeEntry(DynamicOps<T> ops, T value)
 	{
 		return codec().compressedDecode(ops, value).map(effect -> new SealEffectHolder<>(this, effect));
+	}
+	
+	@Override
+	public String toString()
+	{
+		return getClass().getSimpleName() + "{" + RegistriesTA.SEAL_EFFECT_TYPES.getKey(this) + "}";
 	}
 	
 	public static <EFFECT> SealEffectType<EFFECT> simple(MapCodec<EFFECT> codec, BiFunction<ISealEntity, EFFECT, ? extends SealEffectInstance<EFFECT>> factory)

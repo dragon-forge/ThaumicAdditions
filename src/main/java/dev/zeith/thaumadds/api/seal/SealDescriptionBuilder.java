@@ -1,6 +1,7 @@
 package dev.zeith.thaumadds.api.seal;
 
 import net.minecraft.network.chat.*;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -33,7 +34,7 @@ public class SealDescriptionBuilder
 		return this;
 	}
 	
-	public MutableComponent build()
+	public @NotNull MutableComponent build()
 	{
 		return Component.translatable(description, this.args.toArray(new Object[0]));
 	}

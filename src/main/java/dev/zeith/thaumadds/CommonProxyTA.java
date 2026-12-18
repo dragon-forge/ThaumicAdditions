@@ -1,5 +1,6 @@
 package dev.zeith.thaumadds;
 
+import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.init.LootContextParamSetsTA;
 import dev.zeith.thaumadds.mixins.LootContextParamSetsAccessor;
 import net.neoforged.bus.api.IEventBus;
@@ -12,6 +13,10 @@ public class CommonProxyTA
 	public void setup(IEventBus modBus)
 	{
 		modBus.addListener(this::commonSetup);
+	}
+	
+	public void openSealScreen(ISealEntity seal)
+	{
 	}
 	
 	protected void commonSetup(FMLCommonSetupEvent e)

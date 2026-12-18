@@ -1,9 +1,11 @@
 package dev.zeith.thaumadds.api.seal;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import dev.zeith.thaumadds.InfoTA;
 import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
 import dev.zeith.thaumadds.util.QuerySerializable;
 import net.minecraft.core.*;
+import net.minecraft.network.chat.*;
 import net.minecraft.sounds.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -52,6 +54,13 @@ public interface ISealEntity
 	int getEmittedRedstoneSignal();
 	
 	void setEmittedRedstoneSignal(@Range(from = 0, to = 15) int strength);
+	
+	default @NotNull MutableComponent getDescription()
+	{
+		var rt = getRuntime();
+		if(rt != null) return rt.getSealDescription();
+		return Component.translatable(InfoTA.id("none").toLanguageKey("seal_combination"));
+	}
 	
 	default GlobalPos getGlobalPos()
 	{
