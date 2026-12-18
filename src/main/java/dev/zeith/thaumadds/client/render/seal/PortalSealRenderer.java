@@ -9,6 +9,7 @@ import dev.zeith.thaumadds.InfoTA;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.client.IClientSealRenderer;
 import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
+import dev.zeith.thaumadds.client.ShadersTA;
 import dev.zeith.thaumadds.client.render.RenderTypesTA;
 import dev.zeith.thaumadds.client.render.tile.TESRArcaneSeal;
 import dev.zeith.thaumadds.content.data.world.PortalSealData;
@@ -43,15 +44,17 @@ public class PortalSealRenderer
 	public static final ResourceLocation PORTAL_COLORLESS = InfoTA.tx("misc/portal_colorless");
 	public static final ResourceLocation PORTAL_WORLD_VIEW_TEXTURE = InfoTA.tx("dynamic/world_view");
 	
+	private static final float VIEW_FOG_START = 6.0F;
+	private static final float VIEW_FOG_END = 14.0F;
+	
 	private static final List<VirtualWorldGeometry> GEOMETRIES = new LinkedList<>();
 	
 	protected VirtualWorld currentWorld;
-	public static final Supplier<TextureTarget> PORTAL_VIEW_TARGET = Suppliers.memoize(() ->
-	{
-		var tx = new TextureTarget(1024, 1024, true, Minecraft.ON_OSX);
-		tx.enableStencil();
-		return tx;
-	});
+	
+	public static final Supplier<TextureTarget> PORTAL_VIEW_TARGET = Suppliers.memoize(() -> new TextureTarget(1024, 1024, true, Minecraft.ON_OSX));
+	public static final Supplier<TextureTarget> PORTAL_POST_TARGET = Suppliers.memoize(() -> new TextureTarget(1024, 1024, false, Minecraft.ON_OSX));
+	
+	private static VertexBuffer fullScreenQuad;
 	protected boolean worldTextureRegistered;
 	
 	@SubscribeEvent
@@ -68,12 +71,12 @@ public class PortalSealRenderer
 		while(it.hasNext())
 		{
 			var geom = it.next();
-			if(geom.sinceLastUse().toSeconds() > 30)
+			if(geom.sinceLastUse().toSeconds() > 10)
 			{
 				geom.dispose();
 				it.remove();
 				if(PortalSealData.LOGGING)
-					log.info("Disposed portal view that wasn't in use for over 30 seconds.");
+					log.info("Disposed portal view that wasn't in use for over 10 seconds.");
 			}
 		}
 	}
@@ -85,18 +88,19 @@ public class PortalSealRenderer
 		float spin = seal.tickCount() + partialTicks;
 		float radius = effect.getHoleSize(partialTicks) * 0.25F;
 		if(radius <= 0.01F) return;
+		final int points = 16;
 		
 		view:
 		{
 			VertexConsumer output;
-			float scale = 0.75F;
+			float scale = 0.88F;
 			float viewSpin = 0;
 			
 			output = buffers.getBuffer(EldritchPortalSurface.SURFACE);
 			TESRArcaneSeal.renderSealPlaneMirrored(
 					viewSpin, pose, output, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
 					radius * scale, 0xFFFFFFFF, -0.45F,
-					16
+					points
 			);
 			
 			if(effect.currentlyLinkedRemote != null)
@@ -123,21 +127,21 @@ public class PortalSealRenderer
 					TESRArcaneSeal.renderSealPlaneMirrored(
 							viewSpin, pose, output, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
 							radius * scale, FastColor.ARGB32.color(alpha, 0xFFFFFF), -0.445F,
-							16
+							points
 					);
 				}
 			}
 		}
 		
 		var aspectTint = effect.getChannelAspect();
-		for(int i = 0; i < 5; i++)
+		for(int i = 0; i < 5; i += 4)
 		{
 			int mul = (i % 2) * 2 - 1;
 			ResourceLocation portalTexture = PORTAL_SEETHROUGH;
 			int color = 0xFFFFFFFF;
-			boolean additive = i == 3;
+			boolean additive = i == 0;
 			
-			if(aspectTint != null)
+			if(aspectTint != null && i > 1)
 			{
 				portalTexture = PORTAL_COLORLESS;
 				color = FastColor.ARGB32.opaque(aspectTint.color());
@@ -151,7 +155,7 @@ public class PortalSealRenderer
 			
 			TESRArcaneSeal.renderSealPlane(
 					mul * spin, pose, output, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
-					radius * (1.5F + i / 5.0F * 0.25F), color, i * 0.001F - 0.43F
+					radius * (1.5F + i / 5.0F * 0.5F), color, i * 0.001F - 0.43F
 			);
 		}
 	}
@@ -175,7 +179,7 @@ public class PortalSealRenderer
 						@Override
 						public int getId()
 						{
-							return target.getColorTextureId();
+							return PORTAL_POST_TARGET.get().getColorTextureId();
 						}
 					}
 			);
@@ -248,8 +252,8 @@ public class PortalSealRenderer
 			float oldFogEnd = RenderSystem.getShaderFogEnd();
 			
 			RenderSystem.setShaderFogColor(pRed, pGreen, pBlue);
-			RenderSystem.setShaderFogStart(8.0F);
-			RenderSystem.setShaderFogEnd(12.0F);
+			RenderSystem.setShaderFogStart(VIEW_FOG_START);
+			RenderSystem.setShaderFogEnd(VIEW_FOG_END);
 			RenderSystem.setShaderFogColor(0.0F, 0.0F, 0.0F, 1.0F);
 			
 			Matrix4f mvRotationOnly = new Matrix4f(mvMatrix).setTranslation(0.0F, 0.0F, 0.0F);
@@ -275,6 +279,8 @@ public class PortalSealRenderer
 			RenderSystem.setShaderFogColor(pRed, pGreen, pBlue, pAlpha);
 			RenderSystem.setShaderFogStart(oldFogStart);
 			RenderSystem.setShaderFogEnd(oldFogEnd);
+			
+			postProcessPortalView(target, near, far);
 		} catch(Exception e)
 		{
 			log.error("Failed to render camera:", e);
@@ -282,6 +288,66 @@ public class PortalSealRenderer
 		{
 			mainTarget.bindWrite(true);
 		}
+	}
+	
+	private static void ensureFullScreenQuad()
+	{
+		if(fullScreenQuad != null) return;
+		
+		var bb = new BufferBuilder(
+				new ByteBufferBuilder(256), VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_TEX);
+		bb.addVertex(-1F, -1F, 0F).setUv(0F, 0F);
+		bb.addVertex(1F, -1F, 0F).setUv(1F, 0F);
+		bb.addVertex(1F, 1F, 0F).setUv(1F, 1F);
+		bb.addVertex(-1F, -1F, 0F).setUv(0F, 0F);
+		bb.addVertex(1F, 1F, 0F).setUv(1F, 1F);
+		bb.addVertex(-1F, 1F, 0F).setUv(0F, 1F);
+		
+		var mesh = bb.build();
+		if(mesh == null) return;
+		
+		var vb = new VertexBuffer(VertexBuffer.Usage.STATIC);
+		vb.bind();
+		vb.upload(mesh);
+		VertexBuffer.unbind();
+		fullScreenQuad = vb;
+	}
+	
+	protected void postProcessPortalView(TextureTarget scene, float near, float far)
+	{
+		var sdr = ShadersTA.getPortalFX();
+		if(sdr == null) return;
+		
+		ensureFullScreenQuad();
+		if(fullScreenQuad == null) return;
+		
+		TextureTarget post = PORTAL_POST_TARGET.get();
+		post.bindWrite(true);
+		
+		RenderSystem.disableDepthTest();
+		
+		sdr.setDefaultUniforms(VertexFormat.Mode.TRIANGLES, new Matrix4f(), new Matrix4f(), Minecraft.getInstance().getWindow());
+		sdr.setSampler("SceneColor", scene.getColorTextureId());
+		sdr.setSampler("DepthTex", scene.getDepthTextureId());
+		
+		var uNear = sdr.getUniform("PortalNear");
+		if(uNear != null) uNear.set(near);
+		var uFar = sdr.getUniform("PortalFar");
+		if(uFar != null) uFar.set(far);
+		var fadeStart = sdr.getUniform("PortalFadeStart");
+		if(fadeStart != null) fadeStart.set(VIEW_FOG_START);
+		var fadeEnd = sdr.getUniform("PortalFadeEnd");
+		if(fadeEnd != null) fadeEnd.set(VIEW_FOG_END);
+		
+		sdr.apply();
+		
+		fullScreenQuad.bind();
+		fullScreenQuad.draw();
+		VertexBuffer.unbind();
+		
+		sdr.clear();
+		
+		RenderSystem.enableDepthTest();
 	}
 	
 	public static Matrix4f createPortalView(Matrix4f destinationPortal, Vector3f cameraPosition)

@@ -101,7 +101,7 @@ public abstract class ItemBeltBase
 		
 		boolean active = isActive(player, stack);
 		
-		onServerTick(player, stack, active);
+		onWearTick(player, stack, active);
 		
 		if(!active || player.isPassenger() || player.isInWater()) return;
 		
@@ -113,7 +113,7 @@ public abstract class ItemBeltBase
 		}
 	}
 	
-	protected void onServerTick(Player player, ItemStack stack, boolean active)
+	protected void onWearTick(Player player, ItemStack stack, boolean active)
 	{
 	}
 	

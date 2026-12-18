@@ -1,0 +1,54 @@
+{
+  "vertex": "thaumadds:post/portal_fx",
+  "fragment": "thaumadds:post/portal_fx",
+  "samplers": [
+    {
+      "name": "SceneColor"
+    },
+    {
+      "name": "DepthTex"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "GameTime",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "name": "PortalNear",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.01
+      ]
+    },
+    {
+      "name": "PortalFar",
+      "type": "float",
+      "count": 1,
+      "values": [
+        256.0
+      ]
+    },
+    {
+      "name": "PortalFadeStart",
+      "type": "float",
+      "count": 1,
+      "values": [
+        8.0
+      ]
+    },
+    {
+      "name": "PortalFadeEnd",
+      "type": "float",
+      "count": 1,
+      "values": [
+        12.0
+      ]
+    }
+  ]
+}

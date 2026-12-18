@@ -34,7 +34,7 @@ public class ItemBeltMeteor
 	}
 	
 	@Override
-	protected void onServerTick(Player player, ItemStack stack, boolean active)
+	protected void onWearTick(Player player, ItemStack stack, boolean active)
 	{
 		int meteoring = stack.getOrDefault(DataComponentsTA.VARIABLE_INT.get(), 0);
 		

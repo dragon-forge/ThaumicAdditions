@@ -51,7 +51,7 @@ public class BlockArcaneSeal
 	
 	public BlockArcaneSeal(Properties props)
 	{
-		super(withOffsetFunction(props.destroyTime(0.1F).dynamicShape().noOcclusion().noCollission()).sound(SoundType.LANTERN));
+		super(withOffsetFunction(props.destroyTime(0.5F).dynamicShape().noOcclusion().noCollission()).sound(SoundType.LANTERN));
 		registerDefaultState(defaultBlockState()
 				.setValue(POWER, 0)
 				.setValue(FACING, Direction.UP)
@@ -137,7 +137,6 @@ public class BlockArcaneSeal
 					if(!pPlayer.hasInfiniteMaterials()) popResource(pLevel, pPos, ItemsTA.SEAL_SYMBOL.forAspect(symbol.orElseThrow()));
 					break;
 				}
-				
 			}
 			
 			return ItemInteractionResult.sidedSuccess(clientSide);
@@ -146,7 +145,10 @@ public class BlockArcaneSeal
 			if(!clientSide)
 				Network.sendTo(pPlayer, new S2CUpdateSealGlobe(seal.getSymbols(), seal.maxSymbols(), seal.getDescription()));
 			else
+			{
 				ThaumicAdditions.PROXY.openSealScreen(seal);
+				pLevel.playSound(pPlayer, pPos, SoundsTA.RUNE_SET, SoundSource.PLAYERS, 0.5F, 1.0F);
+			}
 			
 			return ItemInteractionResult.sidedSuccess(clientSide);
 		}

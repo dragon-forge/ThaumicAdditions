@@ -226,6 +226,7 @@ seal_combination.thaumadds.sensor.anything_long=This seal powers the block it is
 seal_combination.thaumadds.sensor.hostiles=This seal powers the block it is placed upon if it detects hostile creatures within a moderate range.
 seal_combination.thaumadds.sensor.items=This seal powers the block it is placed upon if it detects items within a moderate range.
 seal_combination.thaumadds.sensor.players=This seal powers the block it is placed upon if it detects players within a moderate range.
+seal_combination.thaumadds.sensor.villagers=This seal powers the block it is placed upon if it detects villagers within a moderate range.
 seal_combination.thaumadds.farming.till_soil=This seal tills the earth within a moderate radius.
 seal_combination.thaumadds.farming.till_soil.lesser=This seal tills the earth within a short radius.
 seal_combination.thaumadds.farming.till_soil.greater=This seal tills the earth within a large radius.
