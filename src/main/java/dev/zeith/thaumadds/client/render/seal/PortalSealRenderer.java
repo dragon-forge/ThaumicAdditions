@@ -244,10 +244,37 @@ public class PortalSealRenderer
 			float pGreen = fog[1];
 			float pBlue = fog[2];
 			float pAlpha = fog[3];
-			RenderSystem.setShaderFogColor(1.0F, 1.0F, 1.0F, 0.0F);
-			if(projection != null)
-				g.render(mvMatrix, projection);
+			float oldFogStart = RenderSystem.getShaderFogStart();
+			float oldFogEnd = RenderSystem.getShaderFogEnd();
+			
+			RenderSystem.setShaderFogColor(pRed, pGreen, pBlue);
+			RenderSystem.setShaderFogStart(8.0F);
+			RenderSystem.setShaderFogEnd(12.0F);
+			RenderSystem.setShaderFogColor(0.0F, 0.0F, 0.0F, 1.0F);
+			
+			Matrix4f mvRotationOnly = new Matrix4f(mvMatrix).setTranslation(0.0F, 0.0F, 0.0F);
+			
+			g.render(mvRotationOnly, projection, new IVirtualStateHandler()
+					{
+						@Override
+						public void setup(RenderType type, ShaderInstance instance)
+						{
+							var offset = instance.CHUNK_OFFSET;
+							if(offset != null) offset.set(-remoteCameraPosition.x, -remoteCameraPosition.y, -remoteCameraPosition.z);
+						}
+						
+						@Override
+						public void teardown(RenderType type, ShaderInstance instance)
+						{
+							var offset = instance.CHUNK_OFFSET;
+							if(offset != null) offset.set(0.0F, 0.0F, 0.0F);
+						}
+					}
+			);
+			
 			RenderSystem.setShaderFogColor(pRed, pGreen, pBlue, pAlpha);
+			RenderSystem.setShaderFogStart(oldFogStart);
+			RenderSystem.setShaderFogEnd(oldFogEnd);
 		} catch(Exception e)
 		{
 			log.error("Failed to render camera:", e);
