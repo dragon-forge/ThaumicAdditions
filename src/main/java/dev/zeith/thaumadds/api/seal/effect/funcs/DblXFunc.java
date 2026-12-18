@@ -4,7 +4,7 @@ import dev.zeith.lzvm.program.ArgType;
 
 import java.util.Arrays;
 
-public non-sealed interface DblXFunc
+public interface DblXFunc
 		extends IWrappedFunction
 {
 	@Override

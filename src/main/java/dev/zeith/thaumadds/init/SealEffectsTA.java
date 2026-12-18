@@ -44,4 +44,10 @@ public interface SealEffectsTA
 	
 	@RegistryName("wisp")
 	SealEffectType<SealEffectWisp> WISP = SealEffectType.simple(SealEffectWisp.CODEC, SealInstWisp::new);
+	
+	@RegistryName("heal")
+	SealEffectType<SealEffectHeal> HEAL = SealEffectType.simple(SealEffectHeal.CODEC, SealInstHeal::new);
+	
+	@RegistryName("mob_effect")
+	SealEffectType<SealEffectMobEffect> MOB_EFFECT = SealEffectType.simple(SealEffectMobEffect.CODEC, SealInstMobEffect::new);
 }

@@ -1,0 +1,35 @@
+{
+  "description": "seal_combination.thaumadds.freezing.all_creatures",
+  "symbols": [
+    "thaumaturge:gelum",
+    "thaumaturge:aer",
+    "thaumaturge:ignis"
+  ],
+  "effects": {
+    "thaumadds:mob_effect": {
+      "radius": 10,
+      "interval": 20,
+      "target_all": true,
+      "effects": [
+        {
+          "id": "minecraft:slowness",
+          "duration": 40,
+          "amplifier": 1
+        }
+      ],
+      "filter": {
+        "monsters": true,
+        "animals": true
+      }
+    },
+    "thaumadds:wisp": {
+      "color": "A8D8EA",
+      "interval": 4,
+      "condition": "q.is_working",
+      "count": "math.random_integer(1, 2)",
+      "x": "math.random(-1, 1)",
+      "y": "math.random(0.25, 1.25)",
+      "z": "math.random(-1, 1)"
+    }
+  }
+}

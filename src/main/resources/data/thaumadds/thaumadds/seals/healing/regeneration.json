@@ -1,0 +1,42 @@
+{
+  "description": "seal_combination.thaumadds.healing.regeneration",
+  "symbols": [
+    "thaumaturge:victus",
+    "thaumaturge:praecantatio",
+    "thaumaturge:aqua"
+  ],
+  "effects": {
+    "thaumadds:heal": {
+      "radius": 5,
+      "filter": {
+        "monsters": true,
+        "animals": true,
+        "selector": "minecraft:player"
+      }
+    },
+    "thaumadds:mob_effect": {
+      "interval": 20,
+      "radius": 5,
+      "effects": [
+        {
+          "id": "minecraft:regeneration",
+          "duration": 60
+        }
+      ],
+      "filter": {
+        "monsters": true,
+        "animals": true,
+        "selector": "minecraft:player"
+      }
+    },
+    "thaumadds:wisp": {
+      "color": "FF3AB3",
+      "interval": 4,
+      "condition": "q.is_working",
+      "count": "math.random_integer(1, 2)",
+      "x": "math.random(-1, 1)",
+      "y": "math.random(0.25, 1.25)",
+      "z": "math.random(-1, 1)"
+    }
+  }
+}

@@ -3,7 +3,7 @@ package dev.zeith.thaumadds.api.seal.effect.funcs;
 import dev.zeith.lzvm.program.ArgType;
 
 @FunctionalInterface
-public non-sealed interface Dbl3Func
+public interface Dbl3Func
 		extends IWrappedFunction
 {
 	double call(double a, double b, double c);
@@ -24,9 +24,9 @@ public non-sealed interface Dbl3Func
 	default double call(Object[] args)
 	{
 		return call(
-				IWrappedFunction.get(args, 0),
-				IWrappedFunction.get(args, 1),
-				IWrappedFunction.get(args, 2)
+				IWrappedFunction.dbl(args, 0),
+				IWrappedFunction.dbl(args, 1),
+				IWrappedFunction.dbl(args, 2)
 		);
 	}
 }

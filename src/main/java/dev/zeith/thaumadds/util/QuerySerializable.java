@@ -2,19 +2,27 @@ package dev.zeith.thaumadds.util;
 
 import com.google.common.base.Suppliers;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
+import com.mojang.brigadier.StringReader;
 import dev.zeith.lzvm.exception.LzVMOperationNotSupportedException;
 import dev.zeith.lzvm.jvm.LzMath;
 import dev.zeith.lzvm.op.*;
 import dev.zeith.lzvm.program.LzCallInsn;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
+import dev.zeith.thaumadds.api.seal.effect.funcs.IFunctionRegistry;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
-import net.minecraft.core.*;
+import net.minecraft.commands.arguments.ParticleArgument;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import org.zeith.hammeranims.api.animation.interp.*;
 import org.zeith.hammerlib.api.io.ICompoundSerializable;
+import org.zeith.hammerlib.util.mcf.Resources;
 
 import java.util.*;
 import java.util.function.Supplier;
@@ -71,18 +79,72 @@ public class QuerySerializable
 		};
 	}
 	
-	public void register(Level level, Supplier<BlockPos> position)
+	public void register(Level level)
 	{
+		var pos = seal.getSealPos();
+		var center = seal.getSealBB().getCenter();
+		var normal = seal.getSealNormald();
 		setVariable("query.is_working", ReadonlyLzVarOp.ofBool(seal::isWorking));
-		setVariable("query.x", LzVarOp.readOnly(() -> position.get().getX()));
-		setVariable("query.y", LzVarOp.readOnly(() -> position.get().getY()));
-		setVariable("query.z", LzVarOp.readOnly(() -> position.get().getZ()));
-		setVariable("query.aura.base", LzVarOp.readOnly(() -> AuraHelper.getAuraBase(level, position.get())));
-		setVariable("query.aura.vis", LzVarOp.readOnly(() -> AuraHelper.getVis(level, position.get())));
-		setVariable("query.aura.flux", LzVarOp.readOnly(() -> AuraHelper.getFlux(level, position.get())));
-		setVariable("query.aura.total", LzVarOp.readOnly(() -> AuraHelper.getTotalAura(level, position.get())));
-		setVariable("query.aura.flux_saturation", LzVarOp.readOnly(() -> AuraHelper.getFluxSaturation(level, position.get())));
-		setVariable("query.aura.remaining_capacity", LzVarOp.readOnly(() -> AuraHelper.capacityRemaining(level, position.get())));
+		setVariable("query.x", LzVarOp.readOnly(center::x));
+		setVariable("query.y", LzVarOp.readOnly(center::y));
+		setVariable("query.z", LzVarOp.readOnly(center::z));
+		setVariable("query.normal_x", LzVarOp.readOnly(normal::x));
+		setVariable("query.normal_y", LzVarOp.readOnly(normal::y));
+		setVariable("query.normal_z", LzVarOp.readOnly(normal::z));
+		setVariable("query.aura.base", LzVarOp.readOnly(() -> AuraHelper.getAuraBase(level, pos)));
+		setVariable("query.aura.vis", LzVarOp.readOnly(() -> AuraHelper.getVis(level, pos)));
+		setVariable("query.aura.flux", LzVarOp.readOnly(() -> AuraHelper.getFlux(level, pos)));
+		setVariable("query.aura.total", LzVarOp.readOnly(() -> AuraHelper.getTotalAura(level, pos)));
+		setVariable("query.aura.flux_saturation", LzVarOp.readOnly(() -> AuraHelper.getFluxSaturation(level, pos)));
+		setVariable("query.aura.remaining_capacity", LzVarOp.readOnly(() -> AuraHelper.capacityRemaining(level, pos)));
+	}
+	
+	public IFunctionRegistry registerAllFunctions()
+	{
+		unregisterFunctions();
+		IFunctionRegistry reg = (name, function) ->
+		{
+			LzCallInsn call = new LzCallInsn(name, function.getReturnType(), function.getArgs());
+			registerFunction(call, function);
+		};
+		
+		reg.register("seal.play_sound", (String sound, double volume, double pitch) ->
+				{
+					var parsed = Resources.locationOrNull(sound);
+					if(parsed == null) return 0;
+					Level level = seal.getSealLevel();
+					var ref = level.registryAccess().holder(ResourceKey.create(Registries.SOUND_EVENT, parsed)).orElse(null);
+					if(ref == null || volume <= 0.0) return 0;
+					seal.playSound(ref.value(), (float) volume, (float) pitch);
+					return 1;
+				}
+		);
+		
+		reg.register("seal.spawn_particle", (String particle, double x, double y, double z, double count, double spreadX, double spreadY, double spreadZ, double speed) ->
+				{
+					Level level = seal.getSealLevel();
+					
+					try
+					{
+						ParticleOptions options = ParticleArgument.readParticle(new StringReader(particle), level.registryAccess());
+						if(options == null) return 0;
+						
+						if(level instanceof ServerLevel sl)
+						{
+							int spawn = (int) Math.round(count);
+							sl.sendParticles(options, x, y, z, spawn, spreadX, spreadY, spreadZ, speed);
+							return spawn;
+						}
+					} catch(Exception e)
+					{
+						return 0;
+					}
+					
+					return 1;
+				}
+		);
+		
+		return reg;
 	}
 	
 	public void unregisterFunctions()

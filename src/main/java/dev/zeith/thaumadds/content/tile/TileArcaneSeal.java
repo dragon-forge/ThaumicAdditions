@@ -1,7 +1,6 @@
 package dev.zeith.thaumadds.content.tile;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
-import dev.zeith.lzvm.program.LzCallInsn;
 import dev.zeith.thaumadds.api.seal.*;
 import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
 import dev.zeith.thaumadds.api.tile.ITintedTile;
@@ -67,7 +66,7 @@ public class TileArcaneSeal
 		if(level != null)
 		{
 			QueryWorld.registerWorldVariables(query, level, query::setVariable);
-			query.register(level, this::getSealPos);
+			query.register(level);
 			query.setLoaded(true);
 			return true;
 		}
@@ -180,14 +179,9 @@ public class TileArcaneSeal
 		
 		if(runtime != null)
 		{
+			var reg = query.registerAllFunctions();
 			for(SealEffectInstance<?> i : runtime)
-			{
-				i.registerFunctions((name, function) ->
-				{
-					LzCallInsn call = new LzCallInsn(name, function.getReturnType(), function.getArgs());
-					query.registerFunction(call, function);
-				});
-			}
+				i.registerFunctions(reg);
 		}
 		
 		this.runtime = runtime;

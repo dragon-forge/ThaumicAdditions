@@ -3,30 +3,45 @@ package dev.zeith.thaumadds.api.seal.effect.funcs;
 @FunctionalInterface
 public interface IFunctionRegistry
 {
-	void register(String name, IWrappedFunction function);
+	void accept(String name, IWrappedFunction function);
 	
-	default void registerd(String name, Dbl1Func function)
+	default void register(String name, Str1Dbl8Func function)
 	{
-		register(name, function);
+		accept(name, function);
 	}
 	
-	default void registerd(String name, Dbl2Func function)
+	default void register(String name, Str1Dbl2Func function)
 	{
-		register(name, function);
+		accept(name, function);
 	}
 	
-	default void registerd(String name, Dbl3Func function)
+	default void register(String name, Dbl3Str1Func function)
 	{
-		register(name, function);
+		accept(name, function);
 	}
 	
-	default void registerd(String name, Dbl4Func function)
+	default void register(String name, Dbl1Func function)
 	{
-		register(name, function);
+		accept(name, function);
 	}
 	
-	default void registerd(String name, int argCount, DblXFunc.DblXFunCaller caller)
+	default void register(String name, Dbl2Func function)
 	{
-		register(name, DblXFunc.wrap(argCount, caller));
+		accept(name, function);
+	}
+	
+	default void register(String name, Dbl3Func function)
+	{
+		accept(name, function);
+	}
+	
+	default void register(String name, Dbl4Func function)
+	{
+		accept(name, function);
+	}
+	
+	default void register(String name, int argCount, DblXFunc.DblXFunCaller caller)
+	{
+		accept(name, DblXFunc.wrap(argCount, caller));
 	}
 }

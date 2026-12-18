@@ -1,0 +1,26 @@
+{
+  "description": "seal_combination.thaumadds.healing.creature",
+  "symbols": [
+    "thaumaturge:victus",
+    "thaumaturge:praecantatio"
+  ],
+  "effects": {
+    "thaumadds:heal": {
+      "radius": 3,
+      "filter": {
+        "monsters": true,
+        "animals": true,
+        "selector": "minecraft:player"
+      }
+    },
+    "thaumadds:wisp": {
+      "color": "FF3AB3",
+      "interval": 4,
+      "condition": "q.is_working",
+      "count": "math.random_integer(1, 2)",
+      "x": "math.random(-1, 1)",
+      "y": "math.random(0.25, 1.25)",
+      "z": "math.random(-1, 1)"
+    }
+  }
+}

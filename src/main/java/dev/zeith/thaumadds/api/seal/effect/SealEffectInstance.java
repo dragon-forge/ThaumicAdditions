@@ -23,7 +23,7 @@ public abstract class SealEffectInstance<EFFECT>
 {
 	protected final ISealEntity seal;
 	protected final EFFECT config;
-	protected int lastWorkingTick;
+	protected int lastWorkingTick = -1000;
 	protected int workTimeout = 20;
 	
 	public SealEffectInstance(ISealEntity seal, EFFECT config)

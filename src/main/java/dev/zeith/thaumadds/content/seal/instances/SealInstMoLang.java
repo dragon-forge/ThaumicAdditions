@@ -33,7 +33,7 @@ public class SealInstMoLang
 	@Override
 	public void registerFunctions(IFunctionRegistry registry)
 	{
-		registry.registerd("seal.molang.work", ticks ->
+		registry.register("seal.molang.work", ticks ->
 				{
 					stayWorking();
 					workTimeout = (int) ticks;
