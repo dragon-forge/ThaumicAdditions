@@ -1,9 +1,14 @@
-package dev.zeith.thaumadds.api.seal.effect.funcs;
+package dev.zeith.thaumadds.api.utils.funcs;
 
 @FunctionalInterface
 public interface IFunctionRegistry
 {
 	void accept(String name, IWrappedFunction function);
+	
+	default void register(String name, NoargFunc function)
+	{
+		accept(name, function);
+	}
 	
 	default void register(String name, Str1Dbl8Func function)
 	{

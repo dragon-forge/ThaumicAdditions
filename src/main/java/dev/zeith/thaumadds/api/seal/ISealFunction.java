@@ -1,7 +1,7 @@
 package dev.zeith.thaumadds.api.seal;
 
 import dev.zeith.thaumadds.InfoTA;
-import dev.zeith.thaumadds.api.seal.effect.funcs.IWrappedFunction;
+import dev.zeith.thaumadds.api.utils.funcs.IWrappedFunction;
 import dev.zeith.thaumadds.init.RegistriesTA;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.*;

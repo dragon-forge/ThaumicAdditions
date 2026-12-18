@@ -1,11 +1,10 @@
 package dev.zeith.thaumadds.content.seal.instances;
 
 import com.google.common.collect.ImmutableMap;
-import dev.zeith.lzvm.jvm.*;
+import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.lzvm.op.LzVarOp;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.*;
-import dev.zeith.thaumadds.api.seal.effect.funcs.IFunctionRegistry;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectMoLang;
 import net.minecraft.server.level.ServerLevel;
 import org.jetbrains.annotations.Unmodifiable;
@@ -28,18 +27,6 @@ public class SealInstMoLang
 		for(var e : config.variables().entrySet())
 			variables.put(q.findVar(e.getKey().variable()), createExpression(e.getValue()));
 		this.variables = variables.build();
-	}
-	
-	@Override
-	public void registerFunctions(IFunctionRegistry registry)
-	{
-		registry.register("seal.molang.work", ticks ->
-				{
-					stayWorking();
-					workTimeout = (int) ticks;
-					return LzMath.coerce(ticks > 0);
-				}
-		);
 	}
 	
 	@Override

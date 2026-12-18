@@ -164,6 +164,7 @@ public class SealInstPortal
 			seal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
 			remoteSeal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
 		}
+		onWork.get();
 	}
 	
 	@Override

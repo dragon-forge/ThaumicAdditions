@@ -7,6 +7,7 @@ import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import org.zeith.hammerlib.api.forge.BlockAPI;
 import org.zeith.hammerlib.api.io.NBTSerializable;
 
 import java.util.*;
@@ -69,14 +70,7 @@ public class SealInstTickBoost
 			var pos = eligible.remove(rand.nextInt(eligible.size()));
 			var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
 			if(chunk == null) continue;
-			
-			var ticker = chunk.tickersInLevel.get(pos);
-			if(ticker != null && !ticker.isRemoved())
-			{
-				for(int j = 0; j < bt; j++)
-					ticker.tick();
-				work = true;
-			}
+			if(BlockAPI.tick(level, pos, bt)) work = true;
 		}
 		
 		return work;

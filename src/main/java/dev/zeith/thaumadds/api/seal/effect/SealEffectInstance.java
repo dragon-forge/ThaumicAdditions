@@ -3,7 +3,8 @@ package dev.zeith.thaumadds.api.seal.effect;
 import dev.zeith.lzvm.jvm.*;
 import dev.zeith.thaumadds.ThaumicAdditions;
 import dev.zeith.thaumadds.api.seal.*;
-import dev.zeith.thaumadds.api.seal.effect.funcs.IFunctionRegistry;
+import dev.zeith.thaumadds.api.utils.ForwardingQuery;
+import dev.zeith.thaumadds.api.utils.funcs.IFunctionRegistry;
 import dev.zeith.thaumadds.util.molang.MoExpression;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.*;
+import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.api.io.IAutoNBTSerializable;
 
 public abstract class SealEffectInstance<EFFECT>
@@ -23,6 +25,7 @@ public abstract class SealEffectInstance<EFFECT>
 {
 	protected final ISealEntity seal;
 	protected final EFFECT config;
+	protected final Query query;
 	protected int lastWorkingTick = -1000;
 	protected int workTimeout = 20;
 	
@@ -30,6 +33,12 @@ public abstract class SealEffectInstance<EFFECT>
 	{
 		this.seal = seal;
 		this.config = config;
+		
+		var globalQuery = seal.getSealQuery();
+		var scoped = new ForwardingQuery(globalQuery);
+		registerScoped(scoped, scoped.registerAllFunctions());
+		if(scoped.hasOwnFunctions()) this.query = scoped;
+		else this.query = globalQuery;
 	}
 	
 	protected void stayWorking()
@@ -37,8 +46,25 @@ public abstract class SealEffectInstance<EFFECT>
 		this.lastWorkingTick = seal.tickCount();
 	}
 	
-	public void registerFunctions(IFunctionRegistry registry)
+	public void registerGlobalFunctions(IFunctionRegistry registry)
 	{
+	}
+	
+	public void registerScoped(Query q, IFunctionRegistry registry)
+	{
+		registry.register("seal.work", ticks ->
+				{
+					stayWorking();
+					workTimeout = (int) ticks;
+					return LzMath.coerce(ticks > 0);
+				}
+		);
+		registry.register("seal.work", () ->
+				{
+					stayWorking();
+					return 1;
+				}
+		);
 	}
 	
 	public void populateDescription(SealRuntime runtime, SealDescriptionBuilder builder)
@@ -47,16 +73,26 @@ public abstract class SealEffectInstance<EFFECT>
 	
 	protected final @NotNull LzExpression createExpression(@Nullable MoExpression expression)
 	{
-		return createExpression(expression, 0.0);
+		return createExpression(expression, 0.0, query);
 	}
 	
 	protected final @NotNull LzExpression createExpression(@Nullable MoExpression expression, double fallback)
+	{
+		return createExpression(expression, fallback, query);
+	}
+	
+	protected final @NotNull LzExpression createExpression(@Nullable MoExpression expression, Query customQuery)
+	{
+		return createExpression(expression, 0.0, customQuery);
+	}
+	
+	protected final @NotNull LzExpression createExpression(@Nullable MoExpression expression, double fallback, Query customQuery)
 	{
 		if(expression == null)
 			return new ConstantExpression(fallback);
 		try
 		{
-			return expression.instantiate(seal.getSealQuery());
+			return expression.instantiate(customQuery);
 		} catch(Exception e)
 		{
 			ThaumicAdditions.log.error("Failed to evaluate seal expression: {}", expression.expression(), e);

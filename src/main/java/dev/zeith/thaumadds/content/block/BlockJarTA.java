@@ -2,23 +2,26 @@ package dev.zeith.thaumadds.content.block;
 
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
-import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaJar;
+import com.leclowndu93150.thaumaturge.api.essentia.*;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.*;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFlux;
-import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
+import com.leclowndu93150.thaumaturge.registry.*;
 import com.mojang.serialization.MapCodec;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.*;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
 import org.zeith.hammerlib.api.blocks.ICustomBlockItem;
 import org.zeith.hammerlib.util.java.consumers.Consumer4;
+import org.zeith.hammerlib.util.mcf.NormalizedBlockTicker;
 
 public class BlockJarTA
 		extends AbstractBlockJar
@@ -94,12 +97,15 @@ public class BlockJarTA
 			return super.getTicker(level, state, type);
 		if(level.isClientSide())
 			return null;
-		return createTickerHelper(type, jarType(), (world, pos, currentState, jar) ->
+		var ticker = createTickerHelper(type, jarType(), (world, pos, currentState, jar) ->
 				{
 					AbstractBlockEntityJar.serverTick(world, pos, currentState, jar);
 					extraTicker.accept(world, pos, currentState, jar);
 				}
 		);
+		if(ticker == null)
+			return null;
+		return NormalizedBlockTicker.wrap(ticker);
 	}
 	
 	@Override
@@ -123,7 +129,25 @@ public class BlockJarTA
 	@Override
 	public BlockItem createBlockItem()
 	{
-		return new JarItem(this, new Item.Properties());
+		return new JarItem(this, new Item.Properties())
+		{
+			@Override
+			public int getBarWidth(ItemStack stack)
+			{
+				EssentiaList contents = stack.get(TTDataComponents.ESSENTIA_CONTENTS.get());
+				int stored = contents == null ? 0 : contents.totalAmount();
+				return Math.clamp(Math.round((float) stored * 13 / capacity), 0, 13);
+			}
+		};
+	}
+	
+	@Override
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player)
+	{
+		var stack = super.getCloneItemStack(state, target, level, pos, player);
+		if(level.getBlockEntity(pos) instanceof AbstractBlockEntityJar jar && player != null && !player.isShiftKeyDown())
+			stack.applyComponents(jar.collectComponents());
+		return stack;
 	}
 	
 	@FunctionalInterface

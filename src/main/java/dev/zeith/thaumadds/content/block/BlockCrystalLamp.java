@@ -65,13 +65,8 @@ public class BlockCrystalLamp
 			
 			if(hasInserted[0])
 			{
-				if(!pPlayer.hasInfiniteMaterials())
-				{
-					pStack.shrink(1);
-					if(prev != null)
-						popResource(pLevel, pPos, EssentiaCrystalFactory.of(prev));
-				}
-				
+				pStack.consume(1, pPlayer);
+				if(prev != null && !pPlayer.hasInfiniteMaterials()) popResource(pLevel, pPos, EssentiaCrystalFactory.of(prev));
 				crystalSound(pLevel, pPos);
 			}
 			

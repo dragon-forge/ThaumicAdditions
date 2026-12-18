@@ -7,7 +7,7 @@ import dev.zeith.lzvm.jvm.LzMath;
 import dev.zeith.lzvm.op.*;
 import dev.zeith.lzvm.program.LzCallInsn;
 import dev.zeith.thaumadds.api.seal.*;
-import dev.zeith.thaumadds.api.seal.effect.funcs.IFunctionRegistry;
+import dev.zeith.thaumadds.api.utils.funcs.IFunctionRegistry;
 import dev.zeith.thaumadds.init.RegistriesTA;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
@@ -49,7 +49,7 @@ public class QuerySerializable
 				{
 					if(l.startsWith("query."))
 					{
-						log.warn("Tried accessing {} too early in seal @ {}", l, seal.getGlobalPos());
+						log.warn("Tried accessing {} too early in seal @ {}", l, seal != null ? seal.getGlobalPos() : null);
 						return ReadonlyLzVarOp.ofBool(false);
 					}
 					return savedVariables.computeIfAbsent(l, StoredReadWriteVar::new);
@@ -79,6 +79,8 @@ public class QuerySerializable
 		var center = seal.getSealBB().getCenter();
 		var normal = seal.getSealNormald();
 		setVariable("query.is_working", ReadonlyLzVarOp.ofBool(seal::isWorking));
+		setVariable("query.is_client_side", ReadonlyLzVarOp.ofBool(seal::isClientSide));
+		setVariable("query.age", LzVarOp.readOnly(seal::tickCount));
 		setVariable("query.x", LzVarOp.readOnly(center::x));
 		setVariable("query.y", LzVarOp.readOnly(center::y));
 		setVariable("query.z", LzVarOp.readOnly(center::z));

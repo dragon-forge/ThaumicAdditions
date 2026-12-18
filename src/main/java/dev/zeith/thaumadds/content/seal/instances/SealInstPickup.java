@@ -1,8 +1,10 @@
 package dev.zeith.thaumadds.content.seal.instances;
 
 import dev.zeith.lzvm.jvm.LzExpression;
+import dev.zeith.lzvm.op.ReadonlyLzVarOp;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.*;
+import dev.zeith.thaumadds.api.utils.funcs.IFunctionRegistry;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectPickup;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.Direction;
@@ -14,6 +16,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
+import org.zeith.hammeranims.api.animation.interp.Query;
+
+import static dev.zeith.lzvm.op.LzVarOp.readOnly;
 
 public class SealInstPickup
 		extends SealEffectInstance<SealEffectPickup>
@@ -21,13 +26,29 @@ public class SealInstPickup
 {
 	public final PosCursor cursor = new PosCursor();
 	
-	public final LzExpression onWork;
+	protected Vec3 lastPos = Vec3.ZERO;
+	protected Vec3 depositPos = Vec3.ZERO;
+	public final LzExpression onTug, onPickup;
 	
 	public SealInstPickup(ISealEntity seal, SealEffectPickup config)
 	{
 		super(seal, config);
 		cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
-		onWork = createExpression(config.onWork());
+		onTug = createExpression(config.onTug());
+		onPickup = createExpression(config.onPickup());
+	}
+	
+	@Override
+	public void registerScoped(Query q, IFunctionRegistry registry)
+	{
+		super.registerScoped(q, registry);
+		q.setVariable("seal.item.exists", ReadonlyLzVarOp.ofBool(() -> lastPos != Vec3.ZERO));
+		q.setVariable("seal.item.x", readOnly(() -> lastPos.x));
+		q.setVariable("seal.item.y", readOnly(() -> lastPos.y));
+		q.setVariable("seal.item.z", readOnly(() -> lastPos.z));
+		q.setVariable("seal.storage.x", readOnly(() -> depositPos.x));
+		q.setVariable("seal.storage.y", readOnly(() -> depositPos.y));
+		q.setVariable("seal.storage.z", readOnly(() -> depositPos.z));
 	}
 	
 	protected void tick(Level level)
@@ -50,6 +71,8 @@ public class SealInstPickup
 				ie.setNoGravity(true);
 				ie.setDeltaMovement(dir);
 				stayWorking();
+				lastPos = ie.getBoundingBox().getCenter();
+				onTug.get();
 			}
 	}
 	
@@ -92,8 +115,10 @@ public class SealInstPickup
 			if(leftover.isEmpty())
 			{
 				ie.setItem(ItemStack.EMPTY);
+				lastPos = ie.getBoundingBox().getCenter();
+				depositPos = Vec3.atLowerCornerOf(behind);
 				ie.discard();
-				onWork.get();
+				onPickup.get();
 				return;
 			}
 		}

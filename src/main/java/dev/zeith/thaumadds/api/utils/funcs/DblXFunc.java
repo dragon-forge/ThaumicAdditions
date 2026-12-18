@@ -1,4 +1,4 @@
-package dev.zeith.thaumadds.api.seal.effect.funcs;
+package dev.zeith.thaumadds.api.utils.funcs;
 
 import dev.zeith.lzvm.program.ArgType;
 

@@ -118,7 +118,7 @@ public class BlockArcaneSeal
 					if(symbol.isPresent()) continue;
 					seal.setSymbol(i, aspect.aspect());
 					pLevel.playSound(null, pPos, SoundsTA.RUNE_SET, SoundSource.BLOCKS, 1.0F, 1.0F);
-					if(!pPlayer.hasInfiniteMaterials()) pStack.shrink(1);
+					pStack.consume(1, pPlayer);
 					break;
 				}
 			}
@@ -299,5 +299,14 @@ public class BlockArcaneSeal
 				), 0.5F
 				), x, y, z, 0.0, 0.0, 0.0
 		);
+	}
+	
+	@Override
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player)
+	{
+		var stack = super.getCloneItemStack(state, target, level, pos, player);
+		if(level.getBlockEntity(pos) instanceof TileArcaneSeal seal)
+			stack.applyComponents(seal.collectComponents());
+		return stack;
 	}
 }

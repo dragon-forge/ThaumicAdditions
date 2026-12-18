@@ -181,7 +181,7 @@ public class TileArcaneSeal
 		{
 			var reg = query.registerAllFunctions();
 			for(SealEffectInstance<?> i : runtime)
-				i.registerFunctions(reg);
+				i.registerGlobalFunctions(reg);
 		}
 		
 		this.runtime = runtime;

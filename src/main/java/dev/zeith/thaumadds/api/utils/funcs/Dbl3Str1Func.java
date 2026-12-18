@@ -1,12 +1,12 @@
-package dev.zeith.thaumadds.api.seal.effect.funcs;
+package dev.zeith.thaumadds.api.utils.funcs;
 
 import dev.zeith.lzvm.program.ArgType;
 
 @FunctionalInterface
-public interface Str1Dbl2Func
+public interface Dbl3Str1Func
 		extends IWrappedFunction
 {
-	double call(String s1, double a, double b);
+	double call(double a, double b, double c, String s1);
 	
 	@Override
 	default ArgType getReturnType()
@@ -17,16 +17,17 @@ public interface Str1Dbl2Func
 	@Override
 	default ArgType[] getArgs()
 	{
-		return new ArgType[] {ArgType.STRING, ArgType.DOUBLE, ArgType.DOUBLE};
+		return new ArgType[] {ArgType.DOUBLE, ArgType.DOUBLE, ArgType.DOUBLE, ArgType.STRING};
 	}
 	
 	@Override
 	default double call(Object[] args)
 	{
 		return call(
-				IWrappedFunction.str(args, 0),
+				IWrappedFunction.dbl(args, 0),
 				IWrappedFunction.dbl(args, 1),
-				IWrappedFunction.dbl(args, 2)
+				IWrappedFunction.dbl(args, 2),
+				IWrappedFunction.str(args, 3)
 		);
 	}
 }

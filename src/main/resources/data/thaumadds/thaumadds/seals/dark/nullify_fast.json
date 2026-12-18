@@ -12,7 +12,7 @@
         "v.vis": "v.vis - (query.aura.vis > 0 && query.aura.flux > 0)",
         "v.flux": "v.flux - (query.aura.vis > 0 && query.aura.flux > 0)"
       },
-      "on_work": "v.vis < 0 && v.flux < 0 ? seal.molang.work(70)"
+      "on_work": "v.vis < 0 && v.flux < 0 ? seal.work(70)"
     },
     "thaumadds:modify_aura": {
       "vis": "t.cached_vis = v.vis; v.vis = 0; t.cached_vis",

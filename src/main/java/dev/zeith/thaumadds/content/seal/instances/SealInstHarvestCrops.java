@@ -4,6 +4,7 @@ import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectHarvestCrops;
+import dev.zeith.thaumadds.util.ThaumicHelper;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
 import net.minecraft.server.level.ServerLevel;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 public class SealInstHarvestCrops
 		extends SealEffectInstance<SealEffectHarvestCrops>
@@ -65,24 +67,27 @@ public class SealInstHarvestCrops
 				.withOptionalParameter(LootContextParams.BLOCK_ENTITY, level.getBlockEntity(pos));
 		var drops = state.getDrops(params);
 		
-		level.destroyBlock(pos, false, null, 0);
+		var player = FakePlayerFactory.get(level, ThaumicHelper.AUTOMATIONS);
+		level.destroyBlock(pos, false, player, 0);
 		
-		if(config.replant() && state.getBlock() instanceof CropBlock cb)
-		{
-			level.setBlock(pos, cb.getStateForAge(0), Block.UPDATE_ALL);
-			
-			// Consume a logical seed item
+		if(config.replant())
 			for(ItemStack it : drops)
-				if(it.is(Tags.Items.SEEDS))
-				{
-					it.shrink(1);
+				if(tryReplant(level, it, pos))
 					break;
-				}
-		}
 		
 		for(var drop : drops)
 			if(!drop.isEmpty())
 				level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5D, pos.getY() + 0.2D, pos.getZ() + 0.5D, drop));
+	}
+	
+	public boolean tryReplant(ServerLevel level, ItemStack it, BlockPos cropPos)
+	{
+		if(it.is(Tags.Items.SEEDS) || (it.getItem() instanceof BlockItem bi && bi.getBlock() instanceof CropBlock))
+		{
+			var soilPos = cropPos.immutable().below();
+			return ThaumicHelper.useItem(level, it, soilPos, Vec3.atLowerCornerWithOffset(soilPos.below(), 0.5, 1, 0.5), Direction.UP).consumesAction();
+		}
+		return false;
 	}
 	
 	protected void defineWorkingArea()
