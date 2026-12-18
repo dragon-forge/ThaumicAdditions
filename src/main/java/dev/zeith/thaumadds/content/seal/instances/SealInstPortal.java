@@ -15,7 +15,7 @@ import net.minecraft.core.*;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -148,12 +148,16 @@ public class SealInstPortal
 		
 		float[] outAngles = transformViewAngles(seal.getSealDirection(), remoteDir, entity.getXRot(), entity.getYRot());
 		
-		server.execute(() -> entity.teleportTo(level, placePos.x, placePos.y, placePos.z, Set.of(), outAngles[1], outAngles[0]));
+		server.execute(() ->
+		{
+			entity.teleportTo(level, placePos.x, placePos.y, placePos.z, Set.of(), outAngles[1], outAngles[0]);
+			if(entity instanceof ServerPlayer sp)
+				Network.sendTo(sp, new S2CPacketUISound(SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F));
+		});
 		if(entity instanceof Player pl)
 		{
 			level.playSound(pl, seal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
 			level.playSound(pl, remoteSeal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
-			Network.sendTo(pl, new S2CPacketUISound(SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F));
 			remotePortal.cooldown = remotePortal.config.cooldown();
 			remoteSeal.sealChanged(false);
 		} else
