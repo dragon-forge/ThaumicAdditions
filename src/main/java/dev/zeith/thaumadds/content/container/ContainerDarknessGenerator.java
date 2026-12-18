@@ -1,7 +1,6 @@
 package dev.zeith.thaumadds.content.container;
 
 import dev.zeith.thaumadds.client.screen.GuiDarknessGenerator;
-import dev.zeith.thaumadds.content.container.slot.*;
 import dev.zeith.thaumadds.content.tile.TileDarknessGenerator;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -9,6 +8,7 @@ import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.*;
+import net.neoforged.neoforge.items.SlotItemHandler;
 import org.zeith.hammerlib.api.forge.ContainerAPI;
 import org.zeith.hammerlib.api.inv.IScreenContainer;
 
@@ -32,8 +32,8 @@ public class ContainerDarknessGenerator
 		addDataSlot(DataSlot.shared(data, 1));
 		addDataSlot(DataSlot.shared(data, 2));
 		
-		addSlot(new SlotInputValidating(tile.inventory, 0, 21, 30));
-		addSlot(new SlotOutputOnly(tile.inventory, 1, 131, 26));
+		addSlot(new SlotItemHandler(tile.inventory, 0, 21, 30));
+		addSlot(new SlotItemHandler(tile.inventory, 1, 131, 26));
 		
 		ContainerHelper.addPlayerInventory(playerInv, 8, 84, this::addSlot);
 	}

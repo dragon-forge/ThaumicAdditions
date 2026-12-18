@@ -41,7 +41,7 @@ public class TileShadowEnchanter
 		implements IContainerTile, ReadOnlyAspectContainer
 {
 	@NBTSerializable("Items")
-	public final SimpleInventory items = new SimpleInventory(2);
+	public final SimpleInventory inventory = new SimpleInventory(2);
 	
 	private static final Codec<Map<Holder<Enchantment>, Integer>> ENCHANTMENTS_CODEC = ExtraCodecs.strictUnboundedMap(RegistryFixedCodec.create(Registries.ENCHANTMENT), Codec.INT);
 	
@@ -64,7 +64,7 @@ public class TileShadowEnchanter
 		super(type, pos, state);
 		dispatcher.registerProperty("pending", pending);
 		essentiaSources = new EssentiaSources(worldPosition).drainEffectTarget(Vec3.atLowerCornerWithOffset(pos, 0.5, 1.0, 0.5));
-		items.isStackValid = (slot, stack) -> slot == 0
+		inventory.isStackValid = (slot, stack) -> slot == 0
 				&& !stack.isEmpty()
 				&& EnchantmentHelper.canStoreEnchantments(stack)
 				&& !EnchantmentHelper.hasAnyEnchantments(stack)
@@ -123,7 +123,7 @@ public class TileShadowEnchanter
 	
 	public void setLevel(Holder<Enchantment> enchantment, int delta, Player player)
 	{
-		if(!isApplicableBy(items.getItem(0), enchantment, player)) return;
+		if(!isApplicableBy(inventory.getItem(0), enchantment, player)) return;
 		int old = enchants.getOrDefault(enchantment, 0);
 		if(old == 0 && delta < 0) return;
 		Enchantment ench = enchantment.value();
@@ -138,7 +138,7 @@ public class TileShadowEnchanter
 	
 	public void startCraft(Player player)
 	{
-		if(level == null || level.isClientSide || infusing || enchants.isEmpty() || !items.getItem(1).isEmpty()) return;
+		if(level == null || level.isClientSide || infusing || enchants.isEmpty() || !inventory.getItem(1).isEmpty()) return;
 		AspectList cost = calculateAspects(player);
 		if(cost.isEmpty()) return;
 		pending.set(cost);
@@ -152,7 +152,7 @@ public class TileShadowEnchanter
 	@Override
 	public void serverTick()
 	{
-		var item0 = items.getItem(0);
+		var item0 = inventory.getItem(0);
 		
 		if(!infusing && item0.isEmpty())
 		{
@@ -176,7 +176,7 @@ public class TileShadowEnchanter
 		
 		if(!infusing || level == null || !(level instanceof ServerLevel server)) return;
 		
-		if(item0.isEmpty() || !items.getItem(1).isEmpty())
+		if(item0.isEmpty() || !inventory.getItem(1).isEmpty())
 		{
 			infusing = false;
 			pending.set(AspectList.EMPTY);
@@ -194,7 +194,7 @@ public class TileShadowEnchanter
 			ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(EnchantmentHelper.getEnchantmentsForCrafting(output));
 			enchants.forEach(enchantments::set);
 			EnchantmentHelper.setEnchantments(output, enchantments.toImmutable());
-			items.setItem(1, output);
+			inventory.setItem(1, output);
 			enchants.clear();
 			infusing = false;
 			craftTimer = 0;
@@ -235,11 +235,11 @@ public class TileShadowEnchanter
 	public void dropContents()
 	{
 		if(level == null) return;
-		for(int i = 0; i < items.getContainerSize(); i++)
+		for(int i = 0; i < inventory.getContainerSize(); i++)
 		{
-			ItemStack stack = items.getItem(i);
+			ItemStack stack = inventory.getItem(i);
 			if(!stack.isEmpty()) Block.popResource(level, worldPosition, stack.copy());
-			items.setItem(i, ItemStack.EMPTY);
+			inventory.setItem(i, ItemStack.EMPTY);
 		}
 	}
 	
@@ -251,7 +251,7 @@ public class TileShadowEnchanter
 	
 	public List<Holder<Enchantment>> applicableEnchantments(Player player)
 	{
-		return applicableEnchantments(items.getItem(0), player);
+		return applicableEnchantments(inventory.getItem(0), player);
 	}
 	
 	public List<Holder<Enchantment>> applicableEnchantments(ItemStack stack, Player player)

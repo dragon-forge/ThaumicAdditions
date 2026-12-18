@@ -2,12 +2,13 @@ package dev.zeith.thaumadds.content.container;
 
 import dev.zeith.thaumadds.content.entity.EntityChester;
 import dev.zeith.thaumadds.init.ContainerTypesTA;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.*;
-import net.minecraft.world.inventory.*;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.SlotItemHandler;
 import org.jetbrains.annotations.Nullable;
+import org.zeith.hammerlib.api.inv.SimpleInventory;
 
 public class ContainerChester
 		extends AbstractContainerMenu
@@ -22,14 +23,14 @@ public class ContainerChester
 		super(ContainerTypesTA.CHESTER, containerId);
 		
 		this.chester = entity instanceof EntityChester ec ? ec : null;
-		var inventory = this.chester != null ? this.chester.inventory : new SimpleContainer(EntityChester.INVENTORY_SIZE);
+		var inventory = this.chester != null ? this.chester.inventory : new SimpleInventory(EntityChester.INVENTORY_SIZE);
 		
 		ContainerHelper.addPlayerInventory(playerInv, 8, 110, this::addSlot);
 		
 		int rows = inventory.getContainerSize() / 9;
 		for(int r = 0; r < rows; ++r)
 			for(int c = 0; c < 9; ++c)
-				addSlot(new Slot(inventory, c + r * 9, 8 + c * 18, 17 + r * 18));
+				addSlot(new SlotItemHandler(inventory, c + r * 9, 8 + c * 18, 17 + r * 18));
 	}
 	
 	@Override

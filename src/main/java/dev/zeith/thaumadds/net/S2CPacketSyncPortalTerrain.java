@@ -50,7 +50,10 @@ public class S2CPacketSyncPortalTerrain
 		{
 			SealInstPortal inst = sr.getInstance(SealEffectsTA.PORTAL, SealInstPortal.class);
 			if(inst != null)
+			{
+				inst.remoteViewArea.clear();
 				inst.remoteViewArea.deserializeNBT(l.registryAccess(), worldNbt);
+			}
 		});
 	}
 }

@@ -2,7 +2,6 @@ package dev.zeith.thaumadds.content.container;
 
 import dev.zeith.thaumadds.InfoTA;
 import dev.zeith.thaumadds.client.screen.GuiCrystalCrusher;
-import dev.zeith.thaumadds.content.container.slot.*;
 import dev.zeith.thaumadds.content.tile.TileCrystalCrusher;
 import lombok.Getter;
 import net.minecraft.client.gui.screens.Screen;
@@ -11,6 +10,7 @@ import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.*;
+import net.neoforged.neoforge.items.SlotItemHandler;
 import org.jetbrains.annotations.NotNull;
 import org.zeith.hammerlib.api.forge.ContainerAPI;
 import org.zeith.hammerlib.api.inv.*;
@@ -36,10 +36,10 @@ public class ContainerCrystalCrusher
 		this.tile = tile;
 		this.inventory = tile.inventory;
 		
-		addSlot(new SlotInputValidating(inventory, 0, 44, 32)
+		addSlot(new SlotItemHandler(inventory, 0, 44, 32)
 				.setBackground(InventoryMenu.BLOCK_ATLAS, InfoTA.id("slot/crystal"))
 		);
-		addSlot(new SlotOutputOnly(inventory, 1, 62 + 54, 32));
+		addSlot(new SlotItemHandler(inventory, 1, 62 + 54, 32));
 		
 		ContainerHelper.addPlayerInventory(playerInv, 8, 84, this::addSlot);
 	}

@@ -1,7 +1,6 @@
 package dev.zeith.thaumadds.content.container;
 
 import dev.zeith.thaumadds.client.screen.GuiGrowthChamber;
-import dev.zeith.thaumadds.content.container.slot.*;
 import dev.zeith.thaumadds.content.tile.TileGrowthChamber;
 import lombok.Getter;
 import net.minecraft.client.gui.screens.Screen;
@@ -9,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.*;
+import net.neoforged.neoforge.items.SlotItemHandler;
 import org.jetbrains.annotations.NotNull;
 import org.zeith.hammerlib.api.forge.ContainerAPI;
 import org.zeith.hammerlib.api.inv.*;
@@ -39,8 +39,8 @@ public class ContainerGrowthChamber
 		this.tile = tile;
 		this.inventory = tile.inventory;
 		
-		addSlot(new SlotInputValidating(inventory, 0, 21, 30));
-		addSlot(new SlotOutputOnly(inventory, 1, 131, 26));
+		addSlot(new SlotItemHandler(inventory, 0, 21, 30));
+		addSlot(new SlotItemHandler(inventory, 1, 131, 26));
 		
 		ContainerHelper.addPlayerInventory(playerInv, 8, 84, this::addSlot);
 	}

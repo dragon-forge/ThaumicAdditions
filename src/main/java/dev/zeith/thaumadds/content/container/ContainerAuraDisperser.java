@@ -2,7 +2,6 @@ package dev.zeith.thaumadds.content.container;
 
 import dev.zeith.thaumadds.InfoTA;
 import dev.zeith.thaumadds.client.screen.GuiAuraDisperser;
-import dev.zeith.thaumadds.content.container.slot.SlotInputValidating;
 import dev.zeith.thaumadds.content.tile.TileAuraDisperser;
 import lombok.Getter;
 import net.minecraft.client.gui.screens.Screen;
@@ -11,6 +10,7 @@ import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.*;
+import net.neoforged.neoforge.items.SlotItemHandler;
 import org.jetbrains.annotations.NotNull;
 import org.zeith.hammerlib.api.forge.ContainerAPI;
 import org.zeith.hammerlib.api.inv.*;
@@ -39,7 +39,7 @@ public class ContainerAuraDisperser
 		this.inventory = tile.inventory;
 		
 		for(int i = 0; i < inventory.getContainerSize(); ++i)
-			addSlot(new SlotInputValidating(inventory, i, 62 + (i % 3) * 18, 12 + i / 3 * 18)
+			addSlot(new SlotItemHandler(inventory, i, 62 + (i % 3) * 18, 12 + i / 3 * 18)
 					.setBackground(InventoryMenu.BLOCK_ATLAS, InfoTA.id("slot/salt"))
 			);
 		

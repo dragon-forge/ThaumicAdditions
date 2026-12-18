@@ -1,14 +1,14 @@
 package dev.zeith.thaumadds.content.container;
 
 import dev.zeith.thaumadds.InfoTA;
-import dev.zeith.thaumadds.content.container.slot.*;
 import dev.zeith.thaumadds.content.item.ItemEssentiaPistol;
 import dev.zeith.thaumadds.init.ContainerTypesTA;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import net.neoforged.neoforge.items.*;
 import org.zeith.hammerlib.api.inv.SimpleInventory;
+import org.zeith.hammerlib.client.screen.SlotDisabled;
 
 public class ContainerEssentiaPistol
 		extends AbstractContainerMenu
@@ -37,7 +37,7 @@ public class ContainerEssentiaPistol
 			handler = openInfo.createHandler(inventory, this::broadcastChanges);
 		}
 		
-		addSlot(new SlotInputValidatingIH(handler, 0, 80, 47)
+		addSlot(new SlotItemHandler(handler, 0, 80, 47)
 				.setBackground(InventoryMenu.BLOCK_ATLAS, InfoTA.id("slot/jar"))
 		);
 		

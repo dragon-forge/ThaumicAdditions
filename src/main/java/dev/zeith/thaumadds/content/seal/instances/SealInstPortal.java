@@ -23,7 +23,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.*;
 import org.zeith.hammerlib.api.io.*;
@@ -360,13 +359,14 @@ public class SealInstPortal
 			target.clear();
 			cursor.resetCursor();
 		}
+		var myPos = seal.getSealPos();
 		var level = seal.getSealLevel();
 		do
 		{
 			var pos = cursor.next();
+			if(myPos.equals(pos)) continue;
 			target.capture(level, pos);
 		} while(cursor.index > 0);
-		target.setBlock(seal.getSealPos(), Blocks.AIR.defaultBlockState());
 	}
 	
 	@Override

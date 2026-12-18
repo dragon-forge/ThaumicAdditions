@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.client.render.blockentity.EldritchPortalSu
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
+import dev.zeith.lzvm.molang.compiler.libs.MoLangEasing;
 import dev.zeith.thaumadds.InfoTA;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.client.IClientSealRenderer;
@@ -33,6 +34,7 @@ import org.zeith.hammerlib.util.world.VirtualWorld;
 
 import java.lang.Math;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
 @Slf4j
@@ -73,10 +75,13 @@ public class PortalSealRenderer
 			var geom = it.next();
 			if(geom.sinceLastUse().toSeconds() > 10)
 			{
-				geom.dispose();
+				if(!geom.isDisposed())
+				{
+					geom.dispose();
+					if(PortalSealData.LOGGING)
+						log.info("Disposed portal view that wasn't in use for over 10 seconds.");
+				}
 				it.remove();
-				if(PortalSealData.LOGGING)
-					log.info("Disposed portal view that wasn't in use for over 10 seconds.");
 			}
 		}
 	}
@@ -123,7 +128,7 @@ public class PortalSealRenderer
 					renderWorldToImage(seal.getOrientedGlobalPos(), effect.currentlyLinkedRemote, radius * scale);
 					
 					viewSpin = 100F * (portalPlaneRotation(seal.getSealDirection()) + Mth.DEG_TO_RAD * 0);
-					output = buffers.getBuffer(RenderType.entityTranslucent(PORTAL_WORLD_VIEW_TEXTURE));
+					output = buffers.getBuffer(RenderTypesTA.entityTranslucentBlur(PORTAL_WORLD_VIEW_TEXTURE));
 					TESRArcaneSeal.renderSealPlaneMirrored(
 							viewSpin, pose, output, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
 							radius * scale, FastColor.ARGB32.color(alpha, 0xFFFFFF), -0.445F,
@@ -162,9 +167,15 @@ public class PortalSealRenderer
 	
 	protected void renderWorldToImage(OrientedGlobalPos localSealPos, OrientedGlobalPos remoteSealPos, float radius)
 	{
-		Minecraft mc = Minecraft.getInstance();
-		Camera camera = mc.gameRenderer.getMainCamera();
+		CompletableFuture<VirtualWorldGeometry> g = currentWorld.renderState;
+		if(g == null)
+		{
+			var remPos = remoteSealPos.pos();
+			g = VirtualWorldRenderer.compileAsync(currentWorld, VertexSorting.byDistance(remPos.getX() + 0.5F, remPos.getY() + 0.5F, remPos.getZ() + 0.5F));
+			g.thenAccept(GEOMETRIES::addLast);
+		}
 		
+		Minecraft mc = Minecraft.getInstance();
 		TextureTarget target = PORTAL_VIEW_TARGET.get();
 		target.setClearColor(0.0F, 0.0F, 0.0F, 0.0F);
 		if(!worldTextureRegistered)
@@ -185,6 +196,14 @@ public class PortalSealRenderer
 			);
 			worldTextureRegistered = true;
 		}
+		
+		
+		VirtualWorldGeometry geom;
+		if(g.isDone()) geom = g.join();
+		else geom = null;
+		if(geom == null || geom.isDisposed()) return;
+		
+		Camera camera = mc.gameRenderer.getMainCamera();
 		
 		Matrix4f M_src = portalMatrix(localSealPos);
 		Matrix4f M_dest = portalMatrix(remoteSealPos);
@@ -233,16 +252,6 @@ public class PortalSealRenderer
 			target.clear(Minecraft.ON_OSX);
 			target.bindWrite(true);
 			
-			VirtualWorldGeometry g;
-			if(currentWorld.renderState instanceof VirtualWorldGeometry geom && !geom.isDisposed())
-				g = geom;
-			else
-			{
-				var remPos = remoteSealPos.pos();
-				g = VirtualWorldRenderer.compile(currentWorld, VertexSorting.byDistance(remPos.getX() + 0.5F, remPos.getY() + 0.5F, remPos.getZ() + 0.5F));
-				GEOMETRIES.add(g);
-			}
-			
 			float[] fog = RenderSystem.getShaderFogColor();
 			float pRed = fog[0];
 			float pGreen = fog[1];
@@ -251,14 +260,17 @@ public class PortalSealRenderer
 			float oldFogStart = RenderSystem.getShaderFogStart();
 			float oldFogEnd = RenderSystem.getShaderFogEnd();
 			
-			RenderSystem.setShaderFogColor(pRed, pGreen, pBlue);
-			RenderSystem.setShaderFogStart(VIEW_FOG_START);
-			RenderSystem.setShaderFogEnd(VIEW_FOG_END);
-			RenderSystem.setShaderFogColor(0.0F, 0.0F, 0.0F, 1.0F);
-			
 			Matrix4f mvRotationOnly = new Matrix4f(mvMatrix).setTranslation(0.0F, 0.0F, 0.0F);
 			
-			g.render(mvRotationOnly, projection, new IVirtualStateHandler()
+			float appear = (float) MoLangEasing.easeOutBack(0, 1, Math.min(geom.sincePopulated().toMillis(), 500) / 500.0);
+			float fogStart = VIEW_FOG_START * appear;
+			float fogEnd = VIEW_FOG_END * appear;
+			
+			RenderSystem.setShaderFogStart(fogStart);
+			RenderSystem.setShaderFogEnd(fogEnd);
+			RenderSystem.setShaderFogColor(0.0F, 0.0F, 0.0F, 1.0F);
+			
+			geom.render(mvRotationOnly, projection, new IVirtualStateHandler()
 					{
 						@Override
 						public void setup(RenderType type, ShaderInstance instance)
@@ -280,7 +292,7 @@ public class PortalSealRenderer
 			RenderSystem.setShaderFogStart(oldFogStart);
 			RenderSystem.setShaderFogEnd(oldFogEnd);
 			
-			postProcessPortalView(target, near, far);
+			postProcessPortalView(target, near, far, fogStart, fogEnd);
 		} catch(Exception e)
 		{
 			log.error("Failed to render camera:", e);
@@ -313,7 +325,7 @@ public class PortalSealRenderer
 		fullScreenQuad = vb;
 	}
 	
-	protected void postProcessPortalView(TextureTarget scene, float near, float far)
+	protected void postProcessPortalView(TextureTarget scene, float near, float far, float fogStart, float fogEnd)
 	{
 		var sdr = ShadersTA.getPortalFX();
 		if(sdr == null) return;
@@ -335,9 +347,9 @@ public class PortalSealRenderer
 		var uFar = sdr.getUniform("PortalFar");
 		if(uFar != null) uFar.set(far);
 		var fadeStart = sdr.getUniform("PortalFadeStart");
-		if(fadeStart != null) fadeStart.set(VIEW_FOG_START);
+		if(fadeStart != null) fadeStart.set(fogStart);
 		var fadeEnd = sdr.getUniform("PortalFadeEnd");
-		if(fadeEnd != null) fadeEnd.set(VIEW_FOG_END);
+		if(fadeEnd != null) fadeEnd.set(fogEnd);
 		
 		sdr.apply();
 		

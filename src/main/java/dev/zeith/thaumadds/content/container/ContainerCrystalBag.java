@@ -3,7 +3,6 @@ package dev.zeith.thaumadds.content.container;
 import com.leclowndu93150.thaumaturge.api.aspect.*;
 import com.leclowndu93150.thaumaturge.content.taint.item.*;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import dev.zeith.thaumadds.content.container.slot.SlotDisabled;
 import dev.zeith.thaumadds.content.item.ItemCrystalBag;
 import dev.zeith.thaumadds.init.ContainerTypesTA;
 import dev.zeith.thaumadds.util.AspectUtil;
@@ -13,6 +12,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
+import org.zeith.hammerlib.client.screen.SlotDisabled;
 
 public class ContainerCrystalBag
 		extends AbstractContainerMenu

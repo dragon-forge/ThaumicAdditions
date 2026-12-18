@@ -15,9 +15,9 @@ public class TESRShadowEnchanter
 	@Override
 	public void render(TileShadowEnchanter tile, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay)
 	{
-		ItemStack stack = tile.items.getItem(0);
+		ItemStack stack = tile.inventory.getItem(0);
 		if(stack.isEmpty())
-			stack = tile.items.getItem(1);
+			stack = tile.inventory.getItem(1);
 		if(stack.isEmpty())
 			return;
 		
