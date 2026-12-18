@@ -2,27 +2,21 @@ package dev.zeith.thaumadds.util;
 
 import com.google.common.base.Suppliers;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
-import com.mojang.brigadier.StringReader;
 import dev.zeith.lzvm.exception.LzVMOperationNotSupportedException;
 import dev.zeith.lzvm.jvm.LzMath;
 import dev.zeith.lzvm.op.*;
 import dev.zeith.lzvm.program.LzCallInsn;
-import dev.zeith.thaumadds.api.seal.ISealEntity;
+import dev.zeith.thaumadds.api.seal.*;
 import dev.zeith.thaumadds.api.seal.effect.funcs.IFunctionRegistry;
+import dev.zeith.thaumadds.init.RegistriesTA;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
-import net.minecraft.commands.arguments.ParticleArgument;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import org.zeith.hammeranims.api.animation.interp.*;
 import org.zeith.hammerlib.api.io.ICompoundSerializable;
-import org.zeith.hammerlib.util.mcf.Resources;
 
 import java.util.*;
 import java.util.function.Supplier;
@@ -104,45 +98,17 @@ public class QuerySerializable
 		unregisterFunctions();
 		IFunctionRegistry reg = (name, function) ->
 		{
+			if(name == null)
+			{
+				log.warn("Silently not adding unnamed function {}", function);
+				return;
+			}
 			LzCallInsn call = new LzCallInsn(name, function.getReturnType(), function.getArgs());
 			registerFunction(call, function);
 		};
 		
-		reg.register("seal.play_sound", (String sound, double volume, double pitch) ->
-				{
-					var parsed = Resources.locationOrNull(sound);
-					if(parsed == null) return 0;
-					Level level = seal.getSealLevel();
-					var ref = level.registryAccess().holder(ResourceKey.create(Registries.SOUND_EVENT, parsed)).orElse(null);
-					if(ref == null || volume <= 0.0) return 0;
-					seal.playSound(ref.value(), (float) volume, (float) pitch);
-					return 1;
-				}
-		);
-		
-		reg.register("seal.spawn_particle", (String particle, double x, double y, double z, double count, double spreadX, double spreadY, double spreadZ, double speed) ->
-				{
-					Level level = seal.getSealLevel();
-					
-					try
-					{
-						ParticleOptions options = ParticleArgument.readParticle(new StringReader(particle), level.registryAccess());
-						if(options == null) return 0;
-						
-						if(level instanceof ServerLevel sl)
-						{
-							int spawn = (int) Math.round(count);
-							sl.sendParticles(options, x, y, z, spawn, spreadX, spreadY, spreadZ, speed);
-							return spawn;
-						}
-					} catch(Exception e)
-					{
-						return 0;
-					}
-					
-					return 1;
-				}
-		);
+		for(ISealFunction func : RegistriesTA.SEAL_FUNCTIONS)
+			reg.accept(func.molangName(), func.function(seal));
 		
 		return reg;
 	}
