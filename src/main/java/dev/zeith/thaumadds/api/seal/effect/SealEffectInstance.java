@@ -43,6 +43,9 @@ public abstract class SealEffectInstance<EFFECT>
 		if(scoped.hasOwnFunctions()) this.query = scoped;
 		else this.query = globalQuery;
 		
+		if(config instanceof ISealEffectInterval iv)
+			workTimeout = iv.interval();
+		
 		if(config instanceof ISealEffectCondition fx)
 			this.condition = createExpression(fx.condition());
 		else

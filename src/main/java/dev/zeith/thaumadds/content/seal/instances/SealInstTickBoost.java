@@ -31,7 +31,6 @@ public class SealInstTickBoost
 	{
 		super(seal, config);
 		cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
-		workTimeout = config.interval();
 	}
 	
 	@Override

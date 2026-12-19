@@ -15,7 +15,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
-import org.zeith.hammeranims.api.animation.interp.*;
+import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.api.io.ICompoundSerializable;
 
 import java.util.*;
@@ -142,7 +142,7 @@ public class QuerySerializable
 	public void deserializeNBT(@Nullable HolderLookup.Provider provider, CompoundTag nbt)
 	{
 		for(String key : nbt.getAllKeys())
-			if(findVar(key) instanceof ReadWriteVariable rw)
+			if(findVar(key) instanceof StoredReadWriteVar rw)
 				rw.set(nbt.getDouble(key));
 	}
 	

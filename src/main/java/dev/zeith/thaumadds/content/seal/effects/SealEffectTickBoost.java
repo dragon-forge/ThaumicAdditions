@@ -2,7 +2,7 @@ package dev.zeith.thaumadds.content.seal.effects;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.zeith.thaumadds.api.seal.effect.ISealEffect;
+import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.api.utils.*;
 import dev.zeith.thaumadds.util.molang.MoExpression;
 import net.minecraft.core.BlockPos;
@@ -21,7 +21,7 @@ public record SealEffectTickBoost(
 		MoExpression onWork,
 		MoExpression condition
 )
-		implements ISealEffect
+		implements ISealEffect, ISealEffectInterval
 {
 	public static final MapCodec<SealEffectTickBoost> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
 			.group(

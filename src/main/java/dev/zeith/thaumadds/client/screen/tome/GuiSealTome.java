@@ -29,6 +29,7 @@ public class GuiSealTome
 	public static long scroll;
 	public byte scrollCooldown;
 	
+	public int page, pages;
 	public TomePage left = TomePage.EMPTY;
 	public TomePage right = TomePage.EMPTY;
 	
@@ -125,19 +126,12 @@ public class GuiSealTome
 				browsers.add(g);
 		});
 		
-		GuiObject leftAspects = root.findByNameIgnoreCase("left_aspects");
-		if(leftAspects != null)
-		{
-			leftAspects.sizeContainChildren();
-			leftAspects.centerInParent();
-		}
-		
-		GuiObject rightAspects = root.findByNameIgnoreCase("right_aspects");
-		if(rightAspects != null)
-		{
-			rightAspects.sizeContainChildren();
-			rightAspects.centerInParent();
-		}
+		for(GuiObject g : root.select(".size-from-children"))
+			g.sizeContainChildren();
+		for(GuiObject g : root.select(".centered"))
+			g.centerInParent();
+		for(GuiObject g : root.select(".right"))
+			g.rightInParent();
 	}
 	
 	@Override
@@ -160,6 +154,8 @@ public class GuiSealTome
 	
 	protected void updatePages()
 	{
+		page = 1 + viewOffset - viewOffset % 2;
+		pages = combinations.size();
 		left = TomePage.create(level, combinations.get(viewOffset), scroll);
 		if(viewOffset + 1 < combinations.size()) right = TomePage.create(level, combinations.get(viewOffset + 1), scroll);
 		else right = TomePage.EMPTY;

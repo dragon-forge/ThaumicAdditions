@@ -7,13 +7,14 @@ import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectMoLang;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Unmodifiable;
 
 import java.util.Map;
 
 public class SealInstMoLang
 		extends SealEffectInstance<SealEffectMoLang>
-		implements IServerTickingSealInstance
+		implements IServerTickingSealInstance, IClientTickingSealInstance
 {
 	public final @Unmodifiable Map<LzVarOp, LzExpression> variables;
 	
@@ -27,12 +28,25 @@ public class SealInstMoLang
 		this.variables = variables.build();
 	}
 	
-	@Override
-	public void updateServer(ServerLevel level)
+	protected void update()
 	{
 		if(seal.tickCount() % config.interval() != 0 || !checkCondition()) return;
 		for(var e : variables.entrySet())
 			e.getKey().set(e.getValue().get());
 		onWork.get();
+	}
+	
+	@Override
+	public void updateClient(Level level)
+	{
+		if(config.tickClient())
+			update();
+	}
+	
+	@Override
+	public void updateServer(ServerLevel level)
+	{
+		if(config.tickServer())
+			update();
 	}
 }

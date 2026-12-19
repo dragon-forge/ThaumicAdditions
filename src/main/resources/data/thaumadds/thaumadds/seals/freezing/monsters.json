@@ -8,17 +8,35 @@
   "effects": {
     "thaumadds:mob_effect": {
       "radius": 10,
-      "interval": 20,
+      "interval": 5,
       "effects": [
         {
           "id": "minecraft:slowness",
-          "duration": 60,
+          "duration": 59,
           "amplifier": 1
         }
       ],
       "filter": {
         "monsters": true
-      }
+      },
+      "on_work": [
+        "v.target.x = seal.target.x",
+        "v.target.y = seal.target.y",
+        "v.target.z = seal.target.z"
+      ]
+    },
+    "thaumadds:molang": {
+      "interval": 2,
+      "tick_client": true,
+      "tick_server": false,
+      "condition": "q.is_working && (v.target.x != 0 || v.target.y != 0 || v.target.z != 0)",
+      "on_work": [
+        "t.dx = q.x - v.target.x",
+        "t.dy = q.y - v.target.y",
+        "t.dz = q.z - v.target.z",
+        "t.len = 1 / -math.sqrt(t.dx * t.dx + t.dy * t.dy + t.dz * t.dz)",
+        "seal.spawn_particle('minecraft:poof', q.x, q.y, q.z, t.dx * t.len, t.dy * t.len, t.dz * t.len)"
+      ]
     },
     "thaumadds:wisp": {
       "color": "A8D8EA",

@@ -2,12 +2,12 @@ package dev.zeith.thaumadds.content.seal.effects;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.zeith.thaumadds.api.seal.effect.ISealEffectCondition;
+import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.api.utils.ThaumicCodecs;
 import dev.zeith.thaumadds.util.molang.MoExpression;
 
 public record SealEffectPickup(int radius, int interval, MoExpression onPickup, MoExpression onTug, MoExpression condition)
-		implements ISealEffectCondition
+		implements ISealEffectCondition, ISealEffectInterval
 {
 	public static final MapCodec<SealEffectPickup> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
 			.group(

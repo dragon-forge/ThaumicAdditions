@@ -3,7 +3,7 @@
     <img id="background" src="thaumadds:textures/gui/seal_tome.png" u-coord="0" v-coord="0" image-width="201"
          image-height="153" file-width="256" file-height="256">
         <empty x="8" y="6" width="88" height="28">
-            <empty x="18" y="6" height="16" id="left_aspects">
+            <empty x="18" y="6" tags="centered size-from-children">
                 <com class="thaumadds:aspect_list"
                      x="0" width="16" height="16"
                      columns="1" rows="1" padding="0" aspect-list="(q) => q.gui.left.first"
@@ -25,6 +25,7 @@
              x="11" y="41"
              width="106" scale="0.75"
              value='(q) => q.gui.left.description'
+             shadow="false" color="000000"
         />
         <button
                 x="13" y="130"
@@ -36,9 +37,18 @@
                 enabled="(q) => q.gui.canTurnLeft()"
                 press-sound="thaumaturge:pageturn"
         />
+        <empty x="8" y="131" width="88" height="9">
+            <empty tags="centered size-from-children">
+                <label scale="0.75"
+                       value="(q) => q.gui.page + ' / ' + q.gui.pages"
+                       if="(q) => q.gui.left.count > 0"
+                       shadow="false" color="000000"
+                />
+            </empty>
+        </empty>
 
         <empty x="105" y="6" width="88" height="28">
-            <empty x="18" y="6" height="16" id="right_aspects">
+            <empty x="18" y="6" tags="centered size-from-children">
                 <com class="thaumadds:aspect_list"
                      x="0" width="16" height="16"
                      columns="1" rows="1" padding="0" aspect-list="(q) => q.gui.right.first"
@@ -60,6 +70,7 @@
              x="110" y="41"
              width="106" scale="0.75"
              value='(q) => q.gui.right.description'
+             shadow="false" color="000000"
         />
         <button
                 x="171" y="130"
@@ -71,5 +82,14 @@
                 enabled="(q) => q.gui.canTurnRight()"
                 press-sound="thaumaturge:pageturn"
         />
+        <empty x="103" y="131" width="88" height="9">
+            <empty tags="centered size-from-children">
+                <label scale="0.75"
+                       value="(q) => (q.gui.page + 1) + ' / ' + q.gui.pages"
+                       if="(q) => q.gui.right.count > 0"
+                       shadow="false" color="000000"
+                />
+            </empty>
+        </empty>
     </img>
 </root>

@@ -6,6 +6,7 @@ import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
 import dev.zeith.thaumadds.api.tile.ITintedTile;
 import dev.zeith.thaumadds.api.utils.FixedSizeList;
 import dev.zeith.thaumadds.content.block.BlockArcaneSeal;
+import dev.zeith.thaumadds.net.S2CPacketSyncQuery;
 import dev.zeith.thaumadds.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jetbrains.annotations.*;
 import org.zeith.hammeranims.api.animation.interp.QueryWorld;
 import org.zeith.hammeranims.core.utils.InstanceHelpers;
+import org.zeith.hammerlib.net.Network;
 import org.zeith.hammerlib.net.properties.*;
 import org.zeith.hammerlib.tiles.TileSyncableTickable;
 import org.zeith.hammerlib.util.mcf.Resources;
@@ -46,7 +48,9 @@ public class TileArcaneSeal
 	protected final PropertyBool isWorking = new PropertyBool();
 	public final PropertyUUID owner = new PropertyUUID();
 	
-	protected final QuerySerializable query = new QuerySerializable(this, this::setChanged);
+	protected boolean queryChanged;
+	
+	protected final QuerySerializable query = new QuerySerializable(this, () -> queryChanged = true);
 	
 	public TileArcaneSeal(BlockEntityType<?> type, BlockPos pos, BlockState state)
 	{
@@ -95,6 +99,12 @@ public class TileArcaneSeal
 	{
 		update();
 		
+		if(queryChanged)
+		{
+			setChanged();
+			Network.sendToTracking(this, new S2CPacketSyncQuery(worldPosition, query.serializeNBT(registryAccess())));
+		}
+		
 		if(owner.get() == null && level instanceof ServerLevel sl)
 		{
 			var rp = sl.getNearestPlayer(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), -1.0, Entity::isAlive);
@@ -103,6 +113,11 @@ public class TileArcaneSeal
 		
 		if(runtime != null && level instanceof ServerLevel sl) isWorking.setBool(runtime.updateServer(sl));
 		else isWorking.setBool(false);
+	}
+	
+	public void acceptQuery(CompoundTag tag)
+	{
+		query.deserializeNBT(registryAccess(), tag);
 	}
 	
 	@Override

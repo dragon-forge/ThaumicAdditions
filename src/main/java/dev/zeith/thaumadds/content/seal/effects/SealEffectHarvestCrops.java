@@ -2,12 +2,12 @@ package dev.zeith.thaumadds.content.seal.effects;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.zeith.thaumadds.api.seal.effect.ISealEffect;
+import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.api.utils.ThaumicCodecs;
 import dev.zeith.thaumadds.util.molang.MoExpression;
 
 public record SealEffectHarvestCrops(int radius, boolean replant, int interval, MoExpression onWork, MoExpression condition)
-		implements ISealEffect
+		implements ISealEffect, ISealEffectInterval
 {
 	public static final MapCodec<SealEffectHarvestCrops> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
 			.group(

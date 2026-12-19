@@ -67,6 +67,7 @@ public class SealInstMobEffect
 			
 			lastPos = entity.getBoundingBox().getCenter();
 			onWork.get();
+			lastPos = Vec3.ZERO;
 			
 			if(!config.targetAll()) break;
 		}

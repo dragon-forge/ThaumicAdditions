@@ -16,6 +16,8 @@ public class ThaumicCodecs
 	public static final MapCodec<MoExpression> ON_WORK = MoExpression.LIST_SUPPORTING_CODEC.optionalFieldOf("on_work", MoExpression.ONE);
 	public static final MapCodec<MoExpression> CONDITION = MoExpression.LIST_SUPPORTING_CODEC.optionalFieldOf("condition", MoExpression.ONE);
 	public static final MapCodec<Map<MoVariable, MoExpression>> VARIABLES = Codec.unboundedMap(MoVariable.CODEC.validate(MoVariable.VARS_ONLY), MoExpression.CODEC).fieldOf("variables");
+	public static final MapCodec<Map<MoVariable, MoExpression>> VARIABLES_OPT = Codec.unboundedMap(MoVariable.CODEC.validate(MoVariable.VARS_ONLY), MoExpression.CODEC)
+	                                                                                 .optionalFieldOf("variables", Map.of());
 	
 	public static <T> Codec<List<T>> oneOrMultiple(Codec<T> base, boolean allowEmpty)
 	{
