@@ -1,7 +1,6 @@
 package dev.zeith.thaumadds.content.seal.instances;
 
 import dev.zeith.lzvm.jvm.LzExpression;
-import dev.zeith.lzvm.op.ReadonlyLzVarOp;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.api.utils.funcs.IFunctionRegistry;
@@ -38,10 +37,9 @@ public class SealInstMobEffect
 	public void registerScoped(Query q, IFunctionRegistry registry)
 	{
 		super.registerScoped(q, registry);
-		q.setVariable("seal.item.exists", ReadonlyLzVarOp.ofBool(() -> lastPos != Vec3.ZERO));
-		q.setVariable("seal.item.x", readOnly(() -> lastPos.x));
-		q.setVariable("seal.item.y", readOnly(() -> lastPos.y));
-		q.setVariable("seal.item.z", readOnly(() -> lastPos.z));
+		q.setVariable("seal.target.x", readOnly(() -> lastPos.x));
+		q.setVariable("seal.target.y", readOnly(() -> lastPos.y));
+		q.setVariable("seal.target.z", readOnly(() -> lastPos.z));
 	}
 	
 	@Override

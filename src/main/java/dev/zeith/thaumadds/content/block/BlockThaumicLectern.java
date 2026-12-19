@@ -38,7 +38,7 @@ public class BlockThaumicLectern
 	@Override
 	protected VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext)
 	{
-		return SHAPES[pState.getValue(BlockStateProperties.HORIZONTAL_FACING).ordinal()];
+		return SHAPES[pState.getValue(BlockStateProperties.HORIZONTAL_FACING).get2DDataValue()];
 	}
 	
 	@Override

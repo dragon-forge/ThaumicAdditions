@@ -2,6 +2,7 @@ package dev.zeith.thaumadds.client.screen.flowgui;
 
 import com.leclowndu93150.thaumaturge.api.aspect.*;
 import com.leclowndu93150.thaumaturge.client.render.aspect.AspectTagRenderer;
+import lombok.Setter;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
@@ -11,9 +12,12 @@ import org.zeith.hammerlib.client.flowgui.Graphics;
 
 import java.util.*;
 
+@Setter
 public class GuiAspectListObject
 		extends GuiListObject16x<GuiAspectListObject, AspectInstance>
 {
+	public boolean showCount;
+	
 	public GuiAspectListObject(String name)
 	{
 		super(name);
@@ -22,7 +26,7 @@ public class GuiAspectListObject
 	@Override
 	protected void renderItem(Graphics gfx, int x, int y, AspectInstance element)
 	{
-		AspectTagRenderer.render(gfx.gfx(), Minecraft.getInstance().font, x, y, element.aspect(), element.amount());
+		AspectTagRenderer.render(gfx.gfx(), Minecraft.getInstance().font, x, y, element.aspect(), showCount ? element.amount() : 0.0F);
 	}
 	
 	@Override
@@ -31,8 +35,10 @@ public class GuiAspectListObject
 		if(hoveredItem != null && hoveredItem.aspect() != null)
 		{
 			var aspect = hoveredItem.aspect();
+			var name = AspectComponents.name(aspect);
+			if(showCount) name = name.append(" x" + hoveredItem.amount());
 			pGuiGraphics.renderTooltip(font, List.of(
-							AspectComponents.name(aspect).append(" x" + hoveredItem.amount()).withColor(aspect.value().color()),
+					name.withColor(aspect.value().color()),
 							AspectComponents.description(aspect).withStyle(ChatFormatting.GRAY)
 					), Optional.empty(), pX, pY
 			);

@@ -9,19 +9,19 @@
              x="26" y="12" width="50" height="16"
              columns="1" rows="1"
              aspect-list="(q) => q.gui.left.first"
-             hoverable="true"
+             hoverable="true" show-count="false"
         />
         <com class="thaumadds:aspect_list"
              x="43" y="12" width="50" height="16"
              columns="1" rows="1"
              aspect-list="(q) => q.gui.left.second"
-             hoverable="true"
+             hoverable="true" show-count="false"
         />
         <com class="thaumadds:aspect_list"
              x="60" y="12" width="50" height="16"
              columns="1" rows="1"
              aspect-list="(q) => q.gui.left.third"
-             hoverable="true"
+             hoverable="true" show-count="false"
         />
         <com class="hammerlib:wrapped_label"
              x="11" y="41"
@@ -43,19 +43,19 @@
              x="125" y="12" width="50" height="16"
              columns="1" rows="1"
              aspect-list="(q) => q.gui.right.first"
-             hoverable="true"
+             hoverable="true" show-count="false"
         />
         <com class="thaumadds:aspect_list"
              x="142" y="12" width="50" height="16"
              columns="1" rows="1"
              aspect-list="(q) => q.gui.right.second"
-             hoverable="true"
+             hoverable="true" show-count="false"
         />
         <com class="thaumadds:aspect_list"
              x="159" y="12" width="50" height="16"
              columns="1" rows="1"
              aspect-list="(q) => q.gui.right.third"
-             hoverable="true"
+             hoverable="true" show-count="false"
         />
         <com class="hammerlib:wrapped_label"
              x="110" y="41"
@@ -71,11 +71,6 @@
                 callback="(q) => q.gui.turnRight()"
                 enabled="(q) => q.gui.canTurnRight()"
                 press-sound="thaumaturge:pageturn"
-        />
-
-        <label
-                x="100" y="131"
-                value="(q) => (q.gui.viewOffset+1) + ', ' + (q.gui.viewOffset+2) + ' / ' + q.gui.combinations.size()"
         />
     </img>
 </root>

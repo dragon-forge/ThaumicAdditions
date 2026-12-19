@@ -9,16 +9,16 @@
     "thaumadds:pickup_items": {
       "radius": 4,
       "on_tug": [
-        "q.is_client_side && q.is_working && seal.item.exists && q.age % 4 == 0 ?: return 0",
-        "t.dx = q.x - seal.item.x",
-        "t.dy = q.y - seal.item.y",
-        "t.dz = q.z - seal.item.z",
+        "q.is_client_side && q.is_working && seal.target.exists && q.age % 4 == 0 ?: return 0",
+        "t.dx = q.x - seal.target.x",
+        "t.dy = q.y - seal.target.y",
+        "t.dz = q.z - seal.target.z",
         "t.len = -0.15 / math.sqrt(t.dx * t.dx + t.dy * t.dy + t.dz * t.dz)",
-        "seal.spawn_particle('minecraft:smoke', seal.item.x, seal.item.y, seal.item.z, t.dx * t.len, t.dy * t.len, t.dz * t.len)"
+        "seal.spawn_particle('minecraft:smoke', seal.target.x, seal.target.y, seal.target.z, t.dx * t.len, t.dy * t.len, t.dz * t.len)"
       ],
       "on_pickup": [
         "q.is_client_side ? return 0",
-        "seal.spawn_particle('thaumaturge:bolt{width:1,r:1.0,g:1.0,b:0.5,target_x:' + (seal.storage.x + 0.5) + ',target_y:' + (seal.storage.y + 0.5) + ',target_z:' + (seal.storage.z + 0.5) + '}', seal.item.x, seal.item.y, seal.item.z, 0, 0 ,0)"
+        "seal.spawn_particle('thaumaturge:bolt{width:1,r:1.0,g:1.0,b:0.5,target_x:' + (seal.storage.x + 0.5) + ',target_y:' + (seal.storage.y + 0.5) + ',target_z:' + (seal.storage.z + 0.5) + '}', seal.target.x, seal.target.y, seal.target.z, 0, 0, 0)"
       ]
     }
   }

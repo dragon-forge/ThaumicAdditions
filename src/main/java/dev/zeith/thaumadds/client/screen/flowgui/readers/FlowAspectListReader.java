@@ -21,6 +21,10 @@ public class FlowAspectListReader
 	@AllowedValues({ })
 	public static final @Required("(q) => q.gui.getAspects()") String KEY_ASPECT_LIST = "aspect-list";
 	
+	@Suggestions({"true", "false"})
+	@AllowedValues(AllowedValues.BOOLEAN)
+	public static final String KEY_SHOW_COUNT = "show-count";
+	
 	@Override
 	protected GuiAspectListObject readObject(KeyMap map, String name, IDataNode node)
 	{
@@ -36,6 +40,9 @@ public class FlowAspectListReader
 			return al.entries();
 		};
 		driveList(ctx, o);
+		
+		ComDrivers.driveBool(ctx, KEY_SHOW_COUNT, true, false, o::setShowCount);
+		
 		self.set(o);
 		
 		return o;

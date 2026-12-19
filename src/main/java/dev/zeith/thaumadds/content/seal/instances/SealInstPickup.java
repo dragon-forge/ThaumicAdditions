@@ -42,10 +42,10 @@ public class SealInstPickup
 	public void registerScoped(Query q, IFunctionRegistry registry)
 	{
 		super.registerScoped(q, registry);
-		q.setVariable("seal.item.exists", ReadonlyLzVarOp.ofBool(() -> lastPos != Vec3.ZERO));
-		q.setVariable("seal.item.x", readOnly(() -> lastPos.x));
-		q.setVariable("seal.item.y", readOnly(() -> lastPos.y));
-		q.setVariable("seal.item.z", readOnly(() -> lastPos.z));
+		q.setVariable("seal.target.exists", ReadonlyLzVarOp.ofBool(() -> lastPos != Vec3.ZERO));
+		q.setVariable("seal.target.x", readOnly(() -> lastPos.x));
+		q.setVariable("seal.target.y", readOnly(() -> lastPos.y));
+		q.setVariable("seal.target.z", readOnly(() -> lastPos.z));
 		q.setVariable("seal.storage.x", readOnly(() -> depositPos.x));
 		q.setVariable("seal.storage.y", readOnly(() -> depositPos.y));
 		q.setVariable("seal.storage.z", readOnly(() -> depositPos.z));

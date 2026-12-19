@@ -2,7 +2,8 @@ package dev.zeith.thaumadds.client.screen.tome;
 
 import com.leclowndu93150.thaumaturge.api.aspect.*;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
-import dev.zeith.thaumadds.api.seal.*;
+import com.mojang.blaze3d.platform.InputConstants;
+import dev.zeith.thaumadds.api.seal.SealCombination;
 import dev.zeith.thaumadds.client.screen.flowgui.GuiAspectListObject;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -21,7 +22,8 @@ public class GuiSealTome
 	public final List<ExpandedSealCombination> combinations;
 	protected final List<GuiAspectListObject> browsers = new ArrayList<>();
 	protected final Level level;
-	public int viewOffset;
+	public static int viewOffset;
+	protected int soundCooldown;
 	
 	public static long scroll;
 	public byte scrollCooldown;
@@ -37,8 +39,41 @@ public class GuiSealTome
 		var regs = level.registryAccess();
 		for(var v : level.registryAccess().registryOrThrow(SealCombination.REGISTRY_KEY))
 			combinations.add(ExpandedSealCombination.expand(regs, v));
-//		combinations.addLast(combinations.getFirst());
+		
+		combinations.sort((a, b) ->
+		{
+			var sa = a.symbols();
+			var sb = b.symbols();
+			int c = Integer.compare(sa.size(), sb.size());
+			if(c != 0) return c;
+			for(int i = 0; i < sa.size(); i++)
+			{
+				c = compareSlot(sa.get(i), sb.get(i));
+				if(c != 0) return c;
+			}
+			return 0;
+		});
+		
 		updatePages();
+	}
+	
+	private static int compareSlot(List<Holder<IAspect>> a, List<Holder<IAspect>> b)
+	{
+		var ha = bestOption(a);
+		var hb = bestOption(b);
+		boolean pa = ha.value().isPrimal();
+		boolean pb = hb.value().isPrimal();
+		if(pa != pb) return pa ? -1 : 1;
+		return ha.value().tag().compareTo(hb.value().tag());
+	}
+	
+	private static Holder<IAspect> bestOption(List<Holder<IAspect>> options)
+	{
+		Holder<IAspect> best = null;
+		for(Holder<IAspect> h : options)
+			if(best == null || (best.value().isPrimal() != h.value().isPrimal() ? h.value().isPrimal() : h.value().tag().compareTo(best.value().tag()) < 0))
+				best = h;
+		return best;
 	}
 	
 	public boolean canTurnLeft()
@@ -69,6 +104,9 @@ public class GuiSealTome
 	public void tick()
 	{
 		super.tick();
+		
+		if(soundCooldown > 0)
+			--soundCooldown;
 		
 		viewOffset = Math.clamp(viewOffset, 0, combinations.size() - 1);
 		
@@ -109,6 +147,21 @@ public class GuiSealTome
 	}
 	
 	@Override
+	public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers)
+	{
+		InputConstants.Key mouseKey = InputConstants.getKey(pKeyCode, pScanCode);
+		if(super.keyPressed(pKeyCode, pScanCode, pModifiers))
+		{
+			return true;
+		} else if(this.minecraft.options.keyInventory.isActiveAndMatches(mouseKey))
+		{
+			this.onClose();
+			return true;
+		}
+		return false;
+	}
+	
+	@Override
 	public boolean mouseScrolled(double pMouseX, double pMouseY, double pScrollX, double pScrollY)
 	{
 		if(pScrollY > 0)
@@ -116,14 +169,22 @@ public class GuiSealTome
 			if(canTurnLeft())
 			{
 				turnLeft();
-				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(TTSounds.PAGETURN.get(), 1.0F));
+				if(soundCooldown <= 0)
+				{
+					minecraft.getSoundManager().play(SimpleSoundInstance.forUI(TTSounds.PAGETURN.get(), 1.0F));
+					soundCooldown = 3;
+				}
 			}
 		} else if(pScrollY < 0)
 		{
 			if(canTurnRight())
 			{
 				turnRight();
-				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(TTSounds.PAGETURN.get(), 1.0F));
+				if(soundCooldown <= 0)
+				{
+					minecraft.getSoundManager().play(SimpleSoundInstance.forUI(TTSounds.PAGETURN.get(), 1.0F));
+					soundCooldown = 3;
+				}
 			}
 		}
 		
@@ -156,19 +217,19 @@ public class GuiSealTome
 		public static TomePage create(Level level, ExpandedSealCombination combo, long scroll)
 		{
 			var syms = combo.symbols();
-			FakeSeal fs = new FakeSeal(syms.size(), level);
+//			FakeSeal fs = new FakeSeal(syms.size(), level);
 			AspectList[] list = {AspectList.EMPTY, AspectList.EMPTY, AspectList.EMPTY};
 			for(int i = 0; i < syms.size(); i++)
 			{
 				List<Holder<IAspect>> options = syms.get(i);
 				var aspect = options.get((int) (scroll % options.size()));
-				fs.setSymbol(i, aspect);
+//				fs.setSymbol(i, aspect);
 				list[i] = list[i].add(aspect, 1);
 			}
-			fs.lastCombination = Holder.direct(combo.combo());
-			fs.refreshRuntime();
-			SealRuntime rt = fs.getRuntime();
-			return new TomePage(list[0], list[1], list[2], rt != null ? rt.getSealDescription() : Component.translatable(combo.combo().description()));
+//			fs.lastCombination = Holder.direct(combo.combo());
+//			fs.refreshRuntime();
+//			SealRuntime rt = fs.getRuntime();
+			return new TomePage(list[0], list[1], list[2], Component.translatable(combo.combo().tomeDescription()));
 		}
 	}
 }

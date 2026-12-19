@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.*;
+import dev.zeith.thaumadds.api.utils.funcs.IFunctionRegistry;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectTillSoil;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
@@ -19,11 +20,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.ItemAbilities;
+import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.abstractions.actions.impl.MethodHandleLevelAction;
 import org.zeith.hammerlib.annotations.ExposedToLevelAction;
 import org.zeith.hammerlib.api.io.NBTSerializable;
 import org.zeith.hammerlib.util.java.reflection.SerializableMethodHandle;
 import org.zeith.hammerlib.util.mcf.LogicalSidePredictor;
+
+import static dev.zeith.lzvm.op.LzVarOp.readOnly;
 
 public class SealInstTillSoil
 		extends SealEffectInstance<SealEffectTillSoil>
@@ -32,6 +36,7 @@ public class SealInstTillSoil
 	@NBTSerializable
 	public final PosCursor cursor = new PosCursor();
 	
+	protected BlockPos lastPos = BlockPos.ZERO;
 	public final LzExpression onWork;
 	
 	public SealInstTillSoil(ISealEntity seal, SealEffectTillSoil config)
@@ -39,6 +44,15 @@ public class SealInstTillSoil
 		super(seal, config);
 		cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
 		onWork = createExpression(config.onWork());
+	}
+	
+	@Override
+	public void registerScoped(Query q, IFunctionRegistry registry)
+	{
+		super.registerScoped(q, registry);
+		q.setVariable("seal.target.x", readOnly(() -> lastPos.getX()));
+		q.setVariable("seal.target.y", readOnly(() -> lastPos.getY()));
+		q.setVariable("seal.target.z", readOnly(() -> lastPos.getZ()));
 	}
 	
 	@ExposedToLevelAction
@@ -91,6 +105,7 @@ public class SealInstTillSoil
 					SerializableMethodHandle.create(SealInstTillSoil.class, "doTill", null, GlobalPos.of(level.dimension(), pos))
 			).delay(20 + (int) Mth.sqrt((float) pos.distSqr(sealPos))).enqueue(level);
 			
+			lastPos = pos;
 			onWork.get();
 			stayWorking();
 			
