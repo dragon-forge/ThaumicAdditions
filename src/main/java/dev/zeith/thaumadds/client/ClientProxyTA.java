@@ -12,6 +12,7 @@ import dev.zeith.thaumadds.client.render.entity.*;
 import dev.zeith.thaumadds.client.render.hud.*;
 import dev.zeith.thaumadds.client.render.item.*;
 import dev.zeith.thaumadds.client.screen.*;
+import dev.zeith.thaumadds.client.screen.tome.GuiSealTome;
 import dev.zeith.thaumadds.client.screen.tooltip.ClientTooltipAspectGrid;
 import dev.zeith.thaumadds.compat.hammerlib.block.BlockLightContainer;
 import dev.zeith.thaumadds.content.block.*;
@@ -22,6 +23,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.core.Holder;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -66,12 +68,18 @@ public class ClientProxyTA
 	}
 	
 	@Override
-	public void openSealScreen(ISealEntity seal)
+	public void openSealGlobe(ISealEntity seal)
 	{
 		List<Holder<IAspect>> shownAspects = new ArrayList<>(seal.maxSymbols());
 		for(int i = 0; i < seal.maxSymbols(); i++)
 			shownAspects.add(seal.getSymbol(i).orElse(null));
 		Minecraft.getInstance().setScreen(new GuiSealGlobe().setup(shownAspects, seal.maxSymbols(), seal.getDescription()));
+	}
+	
+	@Override
+	public void openSealTome(Level level)
+	{
+		Minecraft.getInstance().setScreen(new GuiSealTome(level));
 	}
 	
 	private void registerHuds(RegisterGuiLayersEvent e)

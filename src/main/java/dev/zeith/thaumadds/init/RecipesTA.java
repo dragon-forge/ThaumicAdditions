@@ -1,5 +1,6 @@
 package dev.zeith.thaumadds.init;
 
+import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.*;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaList;
 import com.leclowndu93150.thaumaturge.content.item.PhialItem;
@@ -164,7 +165,6 @@ public class RecipesTA
 		e.shapeless().result(VOID_STONE, 4)
 		 .add(TTItems.VOID_SEED).add(Tags.Items.STONES).add(Tags.Items.STONES).add(Tags.Items.STONES).add(Tags.Items.STONES)
 		 .register();
-		
 		
 		for(SpecialCraftingRecipe value : SpecialCraftingRecipe.values())
 			e.add(new RecipeHolder<>(InfoTA.id("dynamic/" + value.defaultId), value.createRecipe(CraftingBookCategory.MISC)));
@@ -603,6 +603,21 @@ public class RecipesTA
 		 .register();
 		
 		e.shapedArcane()
+		 .gated(InfoTA.id("seal_globe"))
+		 .result(SEAL_TOME)
+		 .vis(50)
+		 .primals(1)
+		 .shape(" g ", "wtf", "oep")
+		 .map('g', SEAL_GLOBE)
+		 .map('t', TTItems.THAUMONOMICON)
+		 .map('w', symbol(AQUA))
+		 .map('e', symbol(TERRA))
+		 .map('f', symbol(IGNIS))
+		 .map('o', symbol(ORDO))
+		 .map('p', symbol(PERDITIO))
+		 .register();
+		
+		e.shapedArcane()
 		 .gated(InfoTA.id("adaminite_fabric"))
 		 .result(ADAMINITE_FABRIC, 2)
 		 .vis(200)
@@ -834,6 +849,16 @@ public class RecipesTA
 		 .map('v', TTItemTags.PLATES_VOID_METAL)
 		 .map('m', TTItems.MECHANISM_COMPLEX)
 		 .register();
+		
+		e.shapedArcane()
+		 .gated(TTIds.rl("metallurgy"), 1)
+		 .result(THAUMIC_LECTERN)
+		 .vis(5)
+		 .shape("mtm", "www", " w ")
+		 .map('w', TTItems.SLAB_GREATWOOD)
+		 .map('m', TTItemTags.INGOTS_THAUMIUM)
+		 .map('t', TTItems.THAUMONOMICON)
+		 .register();
 	}
 	
 	private void crucible(ThaumaturgeRBExt e)
@@ -936,6 +961,17 @@ public class RecipesTA
 				TTDataComponents.CRYSTAL_ASPECT.get(),
 				new AspectInstance(aspects.getOrThrow(aspect), 1),
 				TTItems.ESSENTIA_CRYSTAL.get()
+		);
+	}
+	
+	private Ingredient symbol(ResourceKey<IAspect> aspect)
+	{
+		HolderLookup<IAspect> aspects = regs.lookupOrThrow(IAspect.REGISTRY_KEY);
+		return DataComponentIngredient.of(
+				false,
+				TTDataComponents.CRYSTAL_ASPECT.get(),
+				new AspectInstance(aspects.getOrThrow(aspect), 1),
+				SEAL_SYMBOL
 		);
 	}
 	

@@ -7,6 +7,7 @@ import dev.zeith.thaumadds.InfoTA;
 import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.api.utils.TagOrEntryOrWildcard;
 import net.minecraft.core.*;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 
 import java.util.*;
@@ -14,7 +15,8 @@ import java.util.*;
 public record SealCombination(
 		List<TagOrEntryOrWildcard<IAspect>> symbols,
 		Map<SealEffectType<?>, SealEffectHolder<?>> effects,
-		String description
+		String description,
+		String tomeDescription
 )
 {
 	public static final ResourceKey<Registry<SealCombination>> REGISTRY_KEY = ResourceKey.createRegistryKey(InfoTA.id("seals"));
@@ -23,9 +25,15 @@ public record SealCombination(
 			.group(
 					TagOrEntryOrWildcard.codec(IAspect.REGISTRY_KEY).listOf().fieldOf("symbols").forGetter(SealCombination::symbols),
 					SealEffectHolder.EFFECT_MAP_CODEC.fieldOf("effects").forGetter(SealCombination::effects),
-					Codec.STRING.optionalFieldOf("description", InfoTA.id("undefined").toLanguageKey("seal_combination")).forGetter(SealCombination::description)
-			).apply(inst, SealCombination::new)
+					Codec.STRING.optionalFieldOf("description", InfoTA.id("undefined").toLanguageKey("seal_combination")).forGetter(SealCombination::description),
+					Codec.STRING.optionalFieldOf("tome_description", "").forGetter(SealCombination::tomeDescription)
+			).apply(inst, (symbols, effects, description, tomeDescription) -> new SealCombination(symbols, effects, description, tomeDescription.isBlank() ? description : tomeDescription))
 	);
+	
+	public Component getTomeDescription()
+	{
+		return Component.translatable(tomeDescription);
+	}
 	
 	public boolean matches(List<Holder<IAspect>> symbols)
 	{

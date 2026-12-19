@@ -31,7 +31,11 @@
       ]
     },
     {
-      "text": "research_stage.thaumadds:seal_globe.2"
+      "text": "research_stage.thaumadds:seal_globe.2",
+      "recipes": [
+        "thaumadds:seal_globe",
+        "thaumadds:seal_tome"
+      ]
     }
   ],
   "note_aspects": [

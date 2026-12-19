@@ -14,6 +14,12 @@ public class FixedSizeList<T>
 	}
 	
 	@Override
+	public void clear()
+	{
+		Arrays.fill(elements, null);
+	}
+	
+	@Override
 	@SuppressWarnings("unchecked")
 	public T get(int index)
 	{

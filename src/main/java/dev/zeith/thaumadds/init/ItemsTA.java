@@ -170,6 +170,9 @@ public interface ItemsTA
 	@RegistryName("entity_cell")
 	ItemEntityCell ENTITY_CELL = new ItemEntityCell(new Item.Properties());
 	
+	@RegistryName("seal_tome")
+	ItemSealTome SEAL_TOME = new ItemSealTome(new Item.Properties());
+	
 	static void modifyComponents(ModifyDefaultComponentsEvent e)
 	{
 		var itr = e.getAllItems().iterator();

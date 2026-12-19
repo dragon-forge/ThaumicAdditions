@@ -153,6 +153,9 @@ public interface BlocksTA
 	@RegistryName("darkness_generator")
 	BlockDarknessGenerator DARKNESS_GENERATOR = new BlockDarknessGenerator(device().noOcclusion().dynamicShape());
 	
+	@RegistryName("thaumic_lectern")
+	BlockThaumicLectern THAUMIC_LECTERN = new BlockThaumicLectern(BlockBehaviour.Properties.ofFullCopy(TAINTWOOD_PLANKS));
+	
 	@Setup
 	static void bindTags()
 	{

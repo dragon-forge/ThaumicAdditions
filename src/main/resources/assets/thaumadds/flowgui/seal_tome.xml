@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root width="201" height="153" centered="int" scale="1.333333333">
+    <img id="background" src="thaumadds:textures/gui/seal_tome.png"
+         u-coord="0" v-coord="0"
+         image-width="201" image-height="153"
+         file-width="256" file-height="256"
+    >
+        <com class="thaumadds:aspect_list"
+             x="26" y="12" width="50" height="16"
+             columns="1" rows="1"
+             aspect-list="(q) => q.gui.left.first"
+             hoverable="true"
+        />
+        <com class="thaumadds:aspect_list"
+             x="43" y="12" width="50" height="16"
+             columns="1" rows="1"
+             aspect-list="(q) => q.gui.left.second"
+             hoverable="true"
+        />
+        <com class="thaumadds:aspect_list"
+             x="60" y="12" width="50" height="16"
+             columns="1" rows="1"
+             aspect-list="(q) => q.gui.left.third"
+             hoverable="true"
+        />
+        <com class="hammerlib:wrapped_label"
+             x="11" y="41"
+             width="106" scale="0.75"
+             value='(q) => q.gui.left.description'
+        />
+        <button
+                x="13" y="130"
+                sprite-enabled="thaumadds:seal_tome/left"
+                sprite-enabled-hover="thaumadds:seal_tome/left_hovered"
+                sprite-disabled="thaumadds:seal_tome/left_disabled"
+                width="17" height="10"
+                callback="(q) => q.gui.turnLeft()"
+                enabled="(q) => q.gui.canTurnLeft()"
+                press-sound="thaumaturge:pageturn"
+        />
+
+        <com class="thaumadds:aspect_list"
+             x="125" y="12" width="50" height="16"
+             columns="1" rows="1"
+             aspect-list="(q) => q.gui.right.first"
+             hoverable="true"
+        />
+        <com class="thaumadds:aspect_list"
+             x="142" y="12" width="50" height="16"
+             columns="1" rows="1"
+             aspect-list="(q) => q.gui.right.second"
+             hoverable="true"
+        />
+        <com class="thaumadds:aspect_list"
+             x="159" y="12" width="50" height="16"
+             columns="1" rows="1"
+             aspect-list="(q) => q.gui.right.third"
+             hoverable="true"
+        />
+        <com class="hammerlib:wrapped_label"
+             x="110" y="41"
+             width="106" scale="0.75"
+             value='(q) => q.gui.right.description'
+        />
+        <button
+                x="171" y="130"
+                sprite-enabled="thaumadds:seal_tome/right"
+                sprite-enabled-hover="thaumadds:seal_tome/right_hovered"
+                sprite-disabled="thaumadds:seal_tome/right_disabled"
+                width="17" height="10"
+                callback="(q) => q.gui.turnRight()"
+                enabled="(q) => q.gui.canTurnRight()"
+                press-sound="thaumaturge:pageturn"
+        />
+
+        <label
+                x="100" y="131"
+                value="(q) => (q.gui.viewOffset+1) + ', ' + (q.gui.viewOffset+2) + ' / ' + q.gui.combinations.size()"
+        />
+    </img>
+</root>

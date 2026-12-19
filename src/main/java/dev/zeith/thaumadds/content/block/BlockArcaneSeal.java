@@ -146,7 +146,7 @@ public class BlockArcaneSeal
 				Network.sendTo(pPlayer, new S2CUpdateSealGlobe(seal.getSymbols(), seal.maxSymbols(), seal.getDescription()));
 			else
 			{
-				ThaumicAdditions.PROXY.openSealScreen(seal);
+				ThaumicAdditions.PROXY.openSealGlobe(seal);
 				pLevel.playSound(pPlayer, pPos, SoundsTA.RUNE_SET, SoundSource.PLAYERS, 0.5F, 1.0F);
 			}
 			

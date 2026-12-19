@@ -34,6 +34,11 @@ public class SealDescriptionBuilder
 		return this;
 	}
 	
+	public boolean hasArgs()
+	{
+		return !this.args.isEmpty();
+	}
+	
 	public @NotNull MutableComponent build()
 	{
 		return Component.translatable(description, this.args.toArray(new Object[0]));

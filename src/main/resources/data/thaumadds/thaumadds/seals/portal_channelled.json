@@ -1,5 +1,6 @@
 {
   "description": "seal_combination.thaumadds.portal_attuned",
+  "tome_description": "seal_combination.thaumadds.portal",
   "symbols": [
     "thaumaturge:praecantatio",
     "thaumaturge:aer",
