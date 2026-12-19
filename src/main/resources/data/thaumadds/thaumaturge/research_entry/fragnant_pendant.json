@@ -10,6 +10,9 @@
   "icons": [
     "thaumadds:fragnant_pendant"
   ],
+  "meta": [
+    "hidden"
+  ],
   "stages": [
     {
       "text": "research_stage.thaumadds:fragnant_pendant.1",
@@ -52,7 +55,15 @@
     {
       "aspect": "thaumaturge:auram",
       "amount": 2
+    },
+    {
+      "aspect": "thaumadds:imperium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:ventus",
+      "amount": 2
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

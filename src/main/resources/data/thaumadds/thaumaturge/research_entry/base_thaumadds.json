@@ -3,7 +3,8 @@
   "name": "research_name.thaumadds:thaumadds",
   "parents": [
     "thaumaturge:unlock_infusion",
-    "thaumaturge:metallurgy"
+    "thaumaturge:metallurgy",
+    "thaumaturge:tubes"
   ],
   "column": 0,
   "row": 0,

@@ -57,7 +57,15 @@
     {
       "aspect": "thaumaturge:vitreus",
       "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 3
     }
   ],
-  "complexity": 3
+  "complexity": 1
 }

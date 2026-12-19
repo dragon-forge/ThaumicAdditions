@@ -18,19 +18,9 @@
       "warp": 3,
       "required_knowledge": [
         {
-          "type": "observation",
+          "type": "theory",
           "category": "thaumadds:main",
           "amount": 3
-        },
-        {
-          "type": "theory",
-          "category": "thaumaturge:artifice",
-          "amount": 2
-        },
-        {
-          "type": "theory",
-          "category": "thaumaturge:infusion",
-          "amount": 1
         }
       ]
     },
@@ -47,9 +37,29 @@
       "amount": 5
     },
     {
-      "aspect": "thaumaturge:volatus",
+      "aspect": "thaumadds:ventus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:fluctus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
       "amount": 2
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

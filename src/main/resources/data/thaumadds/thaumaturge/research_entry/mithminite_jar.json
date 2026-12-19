@@ -41,10 +41,22 @@
   "note_aspects": [
     {
       "aspect": "thaumaturge:vacuos",
-      "amount": 5
+      "amount": 4
     },
     {
       "aspect": "thaumaturge:alkimia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:alienis",
       "amount": 2
     },
     {
@@ -52,5 +64,5 @@
       "amount": 2
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

@@ -46,9 +46,33 @@
       "amount": 6
     },
     {
+      "aspect": "thaumadds:caeles",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 3
+    },
+    {
       "aspect": "thaumaturge:vinculum",
       "amount": 3
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

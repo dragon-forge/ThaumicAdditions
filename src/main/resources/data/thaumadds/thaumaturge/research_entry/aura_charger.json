@@ -19,17 +19,7 @@
       "required_knowledge": [
         {
           "type": "theory",
-          "category": "thaumaturge:auromancy",
-          "amount": 1
-        },
-        {
-          "type": "observation",
-          "category": "thaumaturge:alchemy",
-          "amount": 1
-        },
-        {
-          "type": "theory",
-          "category": "thaumaturge:infusion",
+          "category": "thaumadds:main",
           "amount": 1
         }
       ],
@@ -67,13 +57,25 @@
   ],
   "note_aspects": [
     {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 3
+    },
+    {
       "aspect": "thaumaturge:auram",
       "amount": 6
     },
     {
       "aspect": "thaumaturge:potentia",
       "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

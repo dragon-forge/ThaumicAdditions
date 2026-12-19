@@ -44,8 +44,52 @@
   ],
   "note_aspects": [
     {
+      "aspect": "thaumaturge:metallum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:imperium",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:visum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:infernum",
+      "amount": 4
+    },
+    {
       "aspect": "thaumadds:caeles",
-      "amount": 8
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:draco",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:gula",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 4
     },
     {
       "aspect": "thaumaturge:praemunio",

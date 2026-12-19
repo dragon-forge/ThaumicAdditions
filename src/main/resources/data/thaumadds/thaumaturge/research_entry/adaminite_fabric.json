@@ -51,7 +51,23 @@
     {
       "aspect": "thaumaturge:praemunio",
       "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 3
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

@@ -41,6 +41,10 @@
     {
       "aspect": "thaumaturge:desiderium",
       "amount": 3
+    },
+    {
+      "aspect": "thaumadds:visum",
+      "amount": 3
     }
   ],
   "complexity": 2

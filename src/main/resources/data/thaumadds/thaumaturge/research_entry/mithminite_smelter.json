@@ -50,13 +50,41 @@
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:ignis",
+      "aspect": "thaumaturge:metallum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
       "amount": 4
     },
     {
       "aspect": "thaumadds:caeles",
       "amount": 3
+    },
+    {
+      "aspect": "thaumadds:infernum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 4
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

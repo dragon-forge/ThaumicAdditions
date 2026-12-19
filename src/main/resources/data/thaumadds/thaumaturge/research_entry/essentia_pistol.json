@@ -14,13 +14,8 @@
       "text": "research_stage.thaumadds:essentia_pistol.1",
       "required_knowledge": [
         {
-          "type": "observation",
-          "category": "thaumadds:main",
-          "amount": 1
-        },
-        {
           "type": "theory",
-          "category": "thaumaturge:alchemy",
+          "category": "thaumadds:main",
           "amount": 1
         }
       ],
@@ -40,13 +35,37 @@
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:potentia",
-      "amount": 4
+      "aspect": "thaumaturge:aer",
+      "amount": 3
     },
     {
-      "aspect": "thaumaturge:vacuos",
+      "aspect": "thaumaturge:auram",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumadds:fluctus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:ventus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
       "amount": 3
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

@@ -16,23 +16,12 @@
   "icons": [
     "thaumadds:mithrillium_ingot"
   ],
-  "note_aspects": [
-    {
-      "aspect": "thaumadds:caeles",
-      "amount": 6
-    }
-  ],
   "stages": [
     {
       "text": "research_stage.thaumadds:mithrillium.1",
       "required_knowledge": [
         {
           "type": "theory",
-          "category": "thaumaturge:infusion",
-          "amount": 1
-        },
-        {
-          "type": "observation",
           "category": "thaumadds:main",
           "amount": 1
         }
@@ -56,5 +45,31 @@
       ]
     }
   ],
-  "complexity": 2
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:infernum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
 }

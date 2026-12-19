@@ -40,7 +40,27 @@
     {
       "aspect": "thaumadds:exitium",
       "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:gula",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 3
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

@@ -388,7 +388,6 @@ research_stage.thaumadds:arcane_seal.2=Кажется, золото с шерс�
 research_name.thaumadds:seal_symbols=Печатная симвология
 research_stage.thaumadds:seal_symbols.1=Та печать похоже используется с какими-то круглыми предметами. Теперь я думаю о их настройке с использованием кристаллов и... золотом?
 research_stage.thaumadds:seal_symbols.2=Ага, все работает! По крайней мере, я думаю, что я на правильном пути… Думаю. Используя кристаллы вис для направление магических сил кристаллов и золотого фокуса, они стали подходить на дизайн печати. Думаю, количество возможных комбинаций огромно, однако, скорее всего, большинство из них бесполезно.
-##NOTE - Seeing how few functional seal symbols there are, it's better to just give them the functional ones instead of letting them try all ~42 seals in a combo of any 3... that would be 11,480 potential combinations? Too many to make them choose from.
 
 research_name.thaumadds:totems=Тотемантия
 research_stage.thaumadds:totems.1=Думаю, что те расколы порчи каким-то образом могут медленно поглощать порчу из моей ауры. Возможно у меня получится подключиться к тому измерению, куда они сбрасывают порчу и каким-то образом вернуть её. Не знаю зачем, но почему бы и нет?
@@ -397,7 +396,7 @@ research_stage.thaumadds:totems.3=I've managed to recreate the ancient Totem of 
 
 research_name.thaumadds:seal_globe=Печатное подглядывание
 research_stage.thaumadds:seal_globe.1=Печати, конечно, хорошы, но мне нужно знать, что делает определённая установка на печати. Я думаю что в вис-резонаторе есть определённые подсказки.
-research_stage.thaumadds:seal_globe.2=Я применил магию к резонатору вис и теперь он похож на шар. Эта штука способна подсказать мне, что делает печать.
+research_stage.thaumadds:seal_globe.2=Again looking into folklores of old, ancient prophets and magicians would use globes of crystalline glass to 'predict the future'. While I obviously can't do that, this Seal Globe can use the internal resonator to tell me what a particular seal can do, if anything.<LINE>There appears to be a symbol for every aspect, and simply picking random symbols is a total waste of time. To avoid that, I was able to create a repository for writing down the exact combinations of symbols required to create a functional seal.
 
 research_name.thaumadds:arcane_cake=Волшебный торт
 research_stage.thaumadds:arcane_cake.1=Я задавался вопросом о естественных способностях торта и о том, как я могу их улучшить. Возможно, я на пути к чему-то, что может раз и навсегда решить мою проблему с едой.

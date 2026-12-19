@@ -19,11 +19,6 @@
       "required_knowledge": [
         {
           "type": "theory",
-          "category": "thaumaturge:alchemy",
-          "amount": 1
-        },
-        {
-          "type": "observation",
           "category": "thaumadds:main",
           "amount": 1
         }
@@ -44,13 +39,33 @@
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:ignis",
-      "amount": 5
+      "aspect": "thaumaturge:metallum",
+      "amount": 4
     },
     {
-      "aspect": "thaumaturge:metallum",
-      "amount": 2
+      "aspect": "thaumaturge:potentia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:infernum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 4
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

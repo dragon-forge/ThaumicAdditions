@@ -15,11 +15,6 @@
       "required_knowledge": [
         {
           "type": "theory",
-          "category": "thaumaturge:artifice",
-          "amount": 1
-        },
-        {
-          "type": "theory",
           "category": "thaumadds:main",
           "amount": 1
         }
@@ -48,11 +43,19 @@
   ],
   "note_aspects": [
     {
+      "aspect": "thaumaturge:auram",
+      "amount": 5
+    },
+    {
       "aspect": "thaumaturge:vitium",
       "amount": 5
     },
     {
       "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
       "amount": 3
     }
   ],

@@ -20,7 +20,7 @@
       "text": "research_stage.thaumadds:mithminite_scythe.1",
       "required_knowledge": [
         {
-          "type": "observation",
+          "type": "theory",
           "category": "thaumadds:main",
           "amount": 1
         }
@@ -43,12 +43,48 @@
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:herba",
+      "aspect": "thaumaturge:mortuus",
       "amount": 4
     },
     {
       "aspect": "thaumadds:exitium",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:gula",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alienis",
       "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:draco",
+      "amount": 3
     }
   ],
   "complexity": 2

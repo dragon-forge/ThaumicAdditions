@@ -21,11 +21,6 @@
           "type": "theory",
           "category": "thaumadds:main",
           "amount": 1
-        },
-        {
-          "type": "theory",
-          "category": "thaumaturge:eldritch",
-          "amount": 1
         }
       ],
       "craft": [
@@ -50,7 +45,19 @@
     {
       "aspect": "thaumaturge:herba",
       "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

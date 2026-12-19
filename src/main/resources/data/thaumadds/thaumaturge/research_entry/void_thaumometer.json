@@ -22,11 +22,6 @@
           "type": "theory",
           "category": "thaumadds:main",
           "amount": 1
-        },
-        {
-          "type": "theory",
-          "category": "thaumaturge:eldritch",
-          "amount": 1
         }
       ]
     },
@@ -39,13 +34,29 @@
   ],
   "note_aspects": [
     {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 2
+    },
+    {
       "aspect": "thaumadds:visum",
       "amount": 5
     },
     {
       "aspect": "thaumaturge:sensus",
       "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:fluctus",
+      "amount": 5
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

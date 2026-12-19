@@ -21,11 +21,6 @@
       "required_knowledge": [
         {
           "type": "theory",
-          "category": "thaumaturge:eldritch",
-          "amount": 1
-        },
-        {
-          "type": "observation",
           "category": "thaumadds:main",
           "amount": 1
         }
@@ -46,8 +41,28 @@
   ],
   "note_aspects": [
     {
-      "aspect": "thaumadds:exitium",
+      "aspect": "thaumaturge:mortuus",
       "amount": 4
+    },
+    {
+      "aspect": "thaumadds:exitium",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:gula",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 3
     },
     {
       "aspect": "thaumadds:caeles",
@@ -56,7 +71,11 @@
     {
       "aspect": "thaumaturge:alienis",
       "amount": 2
+    },
+    {
+      "aspect": "thaumadds:draco",
+      "amount": 3
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

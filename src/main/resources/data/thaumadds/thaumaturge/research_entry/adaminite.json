@@ -14,12 +14,6 @@
   "icons": [
     "thaumadds:adaminite_ingot"
   ],
-  "note_aspects": [
-    {
-      "aspect": "thaumadds:caeles",
-      "amount": 16
-    }
-  ],
   "stages": [
     {
       "text": "research_stage.thaumadds:adaminite.1",
@@ -48,5 +42,43 @@
       ]
     }
   ],
-  "complexity": 2
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:visum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:infernum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumadds:caeles",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:draco",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 4
+    }
+  ],
+  "complexity": 1
 }
