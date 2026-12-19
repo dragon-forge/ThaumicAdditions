@@ -61,7 +61,7 @@ public class BlockThaumicLectern
 		if(level.isClientSide())
 		{
 			ThaumonomiconClientOpener.open();
-			level.playSound(player, pos, TTSounds.PAGETURN.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+			level.playSound(player, pos, TTSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 		}
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
 	}

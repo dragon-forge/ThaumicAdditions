@@ -10,6 +10,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
+import org.zeith.hammerlib.client.flowgui.GuiObject;
 import org.zeith.hammerlib.client.flowgui.reader.XmlFlowgui;
 import org.zeith.hammerlib.client.screen.FlowguiSimpleScreen;
 
@@ -53,8 +54,6 @@ public class GuiSealTome
 			}
 			return 0;
 		});
-		
-		updatePages();
 	}
 	
 	private static int compareSlot(List<Holder<IAspect>> a, List<Holder<IAspect>> b)
@@ -89,15 +88,41 @@ public class GuiSealTome
 	public void turnLeft()
 	{
 		viewOffset = Math.clamp(viewOffset - 2, 0, combinations.size() - 1);
-		updatePages();
 		rebuildWidgets();
 	}
 	
 	public void turnRight()
 	{
 		viewOffset = Math.clamp(viewOffset + 2, 0, combinations.size() - 1);
-		updatePages();
 		rebuildWidgets();
+	}
+	
+	@Override
+	protected void init()
+	{
+		updatePages();
+		
+		super.init();
+		browsers.clear();
+		root.visitObjects(o ->
+		{
+			if(o instanceof GuiAspectListObject g)
+				browsers.add(g);
+		});
+		
+		GuiObject leftAspects = root.findByNameIgnoreCase("left_aspects");
+		if(leftAspects != null)
+		{
+			leftAspects.sizeContainChildren();
+			leftAspects.centerInParent();
+		}
+		
+		GuiObject rightAspects = root.findByNameIgnoreCase("right_aspects");
+		if(rightAspects != null)
+		{
+			rightAspects.sizeContainChildren();
+			rightAspects.centerInParent();
+		}
 	}
 	
 	@Override
@@ -116,18 +141,6 @@ public class GuiSealTome
 			++scroll;
 			updatePages();
 		}
-	}
-	
-	@Override
-	protected void init()
-	{
-		super.init();
-		browsers.clear();
-		root.visitObjects(o ->
-		{
-			if(o instanceof GuiAspectListObject g)
-				browsers.add(g);
-		});
 	}
 	
 	protected void updatePages()
@@ -199,18 +212,20 @@ public class GuiSealTome
 	
 	public static class TomePage
 	{
-		public static final TomePage EMPTY = new TomePage(AspectList.EMPTY, AspectList.EMPTY, AspectList.EMPTY, Component.empty());
+		public static final TomePage EMPTY = new TomePage(AspectList.EMPTY, AspectList.EMPTY, AspectList.EMPTY, 0, Component.empty());
 		
 		public final AspectList first;
 		public final AspectList second;
 		public final AspectList third;
+		public final int count;
 		public final Component description;
 		
-		public TomePage(AspectList first, AspectList second, AspectList third, Component description)
+		public TomePage(AspectList first, AspectList second, AspectList third, int count, Component description)
 		{
 			this.first = first;
 			this.second = second;
 			this.third = third;
+			this.count = count;
 			this.description = description;
 		}
 		
@@ -219,17 +234,19 @@ public class GuiSealTome
 			var syms = combo.symbols();
 //			FakeSeal fs = new FakeSeal(syms.size(), level);
 			AspectList[] list = {AspectList.EMPTY, AspectList.EMPTY, AspectList.EMPTY};
+			int count = 0;
 			for(int i = 0; i < syms.size(); i++)
 			{
 				List<Holder<IAspect>> options = syms.get(i);
 				var aspect = options.get((int) (scroll % options.size()));
 //				fs.setSymbol(i, aspect);
 				list[i] = list[i].add(aspect, 1);
+				++count;
 			}
 //			fs.lastCombination = Holder.direct(combo.combo());
 //			fs.refreshRuntime();
 //			SealRuntime rt = fs.getRuntime();
-			return new TomePage(list[0], list[1], list[2], Component.translatable(combo.combo().tomeDescription()));
+			return new TomePage(list[0], list[1], list[2], count, Component.translatable(combo.combo().tomeDescription()));
 		}
 	}
 }
