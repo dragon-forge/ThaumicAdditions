@@ -26,7 +26,7 @@
           "amount": 2
         }
       ],
-      "obtain": [
+      "craft": [
         {
           "items": "thaumadds:mithminite_fabric",
           "amount": 1
@@ -43,10 +43,54 @@
   "note_aspects": [
     {
       "aspect": "thaumadds:caeles",
-      "amount": 4
+      "amount": 6
+    },
+    {
+      "aspect": "thaumadds:gula",
+      "amount": 6
     },
     {
       "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:infernum",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:draco",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:ventus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:volatus",
       "amount": 3
     }
   ],

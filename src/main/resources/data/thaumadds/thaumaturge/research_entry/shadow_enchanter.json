@@ -23,15 +23,9 @@
           "amount": 2
         }
       ],
-      "obtain": [
-        {
-          "items": "minecraft:enchanting_table",
-          "amount": 1
-        }
-      ],
       "craft": [
         {
-          "items": "thaumadds:mithrillium_plate",
+          "items": "minecraft:enchanting_table",
           "amount": 1
         }
       ]
@@ -49,9 +43,29 @@
       "amount": 4
     },
     {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 4
+    },
+    {
       "aspect": "thaumaturge:praecantatio",
       "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 4
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

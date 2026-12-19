@@ -22,11 +22,6 @@
           "type": "theory",
           "category": "thaumadds:main",
           "amount": 1
-        },
-        {
-          "type": "theory",
-          "category": "thaumaturge:eldritch",
-          "amount": 1
         }
       ]
     },
@@ -44,6 +39,18 @@
     },
     {
       "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:exitium",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:herba",
       "amount": 3
     }
   ],

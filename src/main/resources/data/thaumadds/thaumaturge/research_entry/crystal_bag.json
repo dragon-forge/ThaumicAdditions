@@ -20,11 +20,6 @@
       "required_knowledge": [
         {
           "type": "theory",
-          "category": "thaumaturge:alchemy",
-          "amount": 1
-        },
-        {
-          "type": "theory",
           "category": "thaumadds:main",
           "amount": 1
         }
@@ -51,7 +46,19 @@
     {
       "aspect": "thaumaturge:vacuos",
       "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadds:gula",
+      "amount": 2
     }
   ],
-  "complexity": 2
+  "complexity": 1
 }

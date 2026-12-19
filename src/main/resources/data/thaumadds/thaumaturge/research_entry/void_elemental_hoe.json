@@ -22,11 +22,6 @@
           "type": "theory",
           "category": "thaumadds:main",
           "amount": 1
-        },
-        {
-          "type": "theory",
-          "category": "thaumaturge:eldritch",
-          "amount": 1
         }
       ]
     },
@@ -43,7 +38,19 @@
       "amount": 4
     },
     {
-      "aspect": "thaumaturge:instrumentum",
+      "aspect": "thaumaturge:fabrico",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:imperium",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumadds:ventus",
       "amount": 3
     }
   ],

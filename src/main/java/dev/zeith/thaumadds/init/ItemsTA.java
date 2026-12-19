@@ -171,7 +171,7 @@ public interface ItemsTA
 	ItemEntityCell ENTITY_CELL = new ItemEntityCell(new Item.Properties());
 	
 	@RegistryName("seal_tome")
-	ItemSealTome SEAL_TOME = new ItemSealTome(new Item.Properties());
+	ItemSealTome SEAL_TOME = new ItemSealTome(new Item.Properties().stacksTo(1));
 	
 	static void modifyComponents(ModifyDefaultComponentsEvent e)
 	{
