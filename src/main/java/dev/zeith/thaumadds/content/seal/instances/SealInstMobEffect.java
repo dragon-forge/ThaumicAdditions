@@ -1,6 +1,5 @@
 package dev.zeith.thaumadds.content.seal.instances;
 
-import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.api.utils.funcs.IFunctionRegistry;
@@ -24,13 +23,11 @@ public class SealInstMobEffect
 	public final PosCursor cursor = new PosCursor();
 	
 	protected Vec3 lastPos = Vec3.ZERO;
-	public final LzExpression onWork;
 	
 	public SealInstMobEffect(ISealEntity seal, SealEffectMobEffect config)
 	{
 		super(seal, config);
 		cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
-		onWork = createExpression(config.onWork());
 	}
 	
 	@Override
@@ -47,8 +44,8 @@ public class SealInstMobEffect
 	{
 		if(seal.isReceivingRedstone()) return;
 		if(seal.tickCount() % config.interval() != 0) return;
-		
 		defineWorkingArea();
+		if(!checkCondition()) return;
 		
 		var box = cursor.boundary();
 		var center = box.getCenter();

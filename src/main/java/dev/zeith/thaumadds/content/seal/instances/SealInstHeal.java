@@ -18,23 +18,20 @@ public class SealInstHeal
 	public final PosCursor cursor = new PosCursor();
 	
 	public final LzExpression amount;
-	public final LzExpression onWork;
 	
 	public SealInstHeal(ISealEntity seal, SealEffectHeal config)
 	{
 		super(seal, config);
 		cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
 		amount = createExpression(config.amount());
-		onWork = createExpression(config.onWork());
 	}
 	
 	@Override
 	public void updateServer(ServerLevel level)
 	{
-		if(seal.isReceivingRedstone()) return;
-		if(seal.tickCount() % config.interval() != 0) return;
-		
+		if(seal.tickCount() % config.interval() != 0 || seal.isReceivingRedstone()) return;
 		defineWorkingArea();
+		if(!checkCondition()) return;
 		
 		var box = cursor.boundary();
 		var center = box.getCenter();

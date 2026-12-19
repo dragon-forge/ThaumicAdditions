@@ -1,6 +1,5 @@
 package dev.zeith.thaumadds.content.seal.instances;
 
-import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.api.utils.funcs.IFunctionRegistry;
@@ -20,13 +19,11 @@ public class SealInstFertilizeCrops
 	public final PosCursor cursor = new PosCursor();
 	
 	protected BlockPos lastPos = BlockPos.ZERO;
-	public final LzExpression onWork;
 	
 	public SealInstFertilizeCrops(ISealEntity seal, SealEffectFertilizeCrops config)
 	{
 		super(seal, config);
 		cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
-		onWork = createExpression(config.onWork());
 	}
 	
 	@Override
@@ -43,6 +40,7 @@ public class SealInstFertilizeCrops
 	{
 		if(seal.tickCount() % config.interval() != 0 || seal.isReceivingRedstone()) return;
 		defineWorkingArea();
+		if(!checkCondition()) return;
 		
 		var random = level.random;
 		

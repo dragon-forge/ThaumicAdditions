@@ -29,6 +29,9 @@ public abstract class SealEffectInstance<EFFECT>
 	protected int lastWorkingTick = -1000;
 	protected int workTimeout = 20;
 	
+	protected final LzExpression condition;
+	protected final LzExpression onWork;
+	
 	public SealEffectInstance(ISealEntity seal, EFFECT config)
 	{
 		this.seal = seal;
@@ -39,6 +42,21 @@ public abstract class SealEffectInstance<EFFECT>
 		registerScoped(scoped, scoped.registerAllFunctions());
 		if(scoped.hasOwnFunctions()) this.query = scoped;
 		else this.query = globalQuery;
+		
+		if(config instanceof ISealEffectCondition fx)
+			this.condition = createExpression(fx.condition());
+		else
+			this.condition = new ConstantExpression(1);
+		
+		if(config instanceof ISealEffect fx)
+			this.onWork = createExpression(fx.onWork());
+		else
+			this.onWork = new ConstantExpression(1);
+	}
+	
+	public boolean checkCondition()
+	{
+		return LzMath.isNotZero(condition.get());
 	}
 	
 	protected void stayWorking()

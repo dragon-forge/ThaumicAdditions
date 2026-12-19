@@ -22,6 +22,6 @@ public class SealInstRedstoneSignal
 	public void updateServer(ServerLevel level)
 	{
 		if(seal.tickCount() % config.interval() != 0) return;
-		seal.setEmittedRedstoneSignal(Math.round((float) value.get()));
+		seal.setEmittedRedstoneSignal(checkCondition() ? Math.round((float) value.get()) : 0);
 	}
 }

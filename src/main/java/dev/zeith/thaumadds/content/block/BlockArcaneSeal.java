@@ -151,6 +151,17 @@ public class BlockArcaneSeal
 			}
 			
 			return ItemInteractionResult.sidedSuccess(clientSide);
+		} else if(pStack.is(ItemsTA.SEAL_TOME))
+		{
+			var i = seal.withRuntime(rt ->
+					{
+						ThaumicAdditions.PROXY.openSealTome(pLevel, rt.combination());
+						pLevel.playSound(pPlayer, pPlayer.blockPosition(), TTSounds.PAGETURN.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+						return ItemInteractionResult.sidedSuccess(clientSide);
+					}, ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+			);
+			if(i.consumesAction())
+				return i;
 		}
 		
 		return seal.withRuntime(rt ->

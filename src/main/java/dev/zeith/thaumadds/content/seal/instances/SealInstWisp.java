@@ -1,7 +1,7 @@
 package dev.zeith.thaumadds.content.seal.instances;
 
 import com.leclowndu93150.thaumaturge.content.particle.VisSparkleParticleOptions;
-import dev.zeith.lzvm.jvm.*;
+import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectWisp;
@@ -14,7 +14,6 @@ public class SealInstWisp
 		extends SealEffectInstance<SealEffectWisp>
 		implements IClientTickingSealInstance
 {
-	public final LzExpression condition;
 	public final LzExpression count;
 	public final LzExpression x;
 	public final LzExpression y;
@@ -25,7 +24,6 @@ public class SealInstWisp
 	public SealInstWisp(ISealEntity seal, SealEffectWisp config)
 	{
 		super(seal, config);
-		condition = createExpression(config.condition());
 		count = createExpression(config.count());
 		x = createExpression(config.x());
 		y = createExpression(config.y());
@@ -37,7 +35,7 @@ public class SealInstWisp
 	{
 		if(seal.tickCount() < animateTickLast) animateTickLast = 0;
 		if(seal.tickCount() - animateTickLast > 40) return;
-		if(LzMath.isNotZero(condition.get()))
+		if(checkCondition())
 			effects(level);
 	}
 	

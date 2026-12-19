@@ -21,7 +21,7 @@ public class ItemSealTome
 	{
 		if(pLevel.isClientSide())
 		{
-			ThaumicAdditions.PROXY.openSealTome(pLevel);
+			ThaumicAdditions.PROXY.openSealTome(pLevel, null);
 			pLevel.playSound(pPlayer, pPlayer.blockPosition(), TTSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 		}
 		return InteractionResultHolder.sidedSuccess(pPlayer.getItemInHand(pUsedHand), pLevel.isClientSide());

@@ -2,15 +2,19 @@ package dev.zeith.thaumadds.content.seal.instances;
 
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.*;
+import dev.zeith.thaumadds.api.utils.funcs.IFunctionRegistry;
 import dev.zeith.thaumadds.content.seal.effects.SealEffectTickBoost;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.api.forge.BlockAPI;
 import org.zeith.hammerlib.api.io.NBTSerializable;
 
 import java.util.*;
+
+import static dev.zeith.lzvm.op.LzVarOp.readOnly;
 
 public class SealInstTickBoost
 		extends SealEffectInstance<SealEffectTickBoost>
@@ -21,6 +25,8 @@ public class SealInstTickBoost
 	
 	protected final Set<BlockPos> boostingPositions = new HashSet<>();
 	
+	protected BlockPos lastPos = BlockPos.ZERO;
+	
 	public SealInstTickBoost(ISealEntity seal, SealEffectTickBoost config)
 	{
 		super(seal, config);
@@ -29,9 +35,18 @@ public class SealInstTickBoost
 	}
 	
 	@Override
+	public void registerScoped(Query q, IFunctionRegistry registry)
+	{
+		super.registerScoped(q, registry);
+		q.setVariable("seal.target.x", readOnly(() -> lastPos.getX()));
+		q.setVariable("seal.target.y", readOnly(() -> lastPos.getY()));
+		q.setVariable("seal.target.z", readOnly(() -> lastPos.getZ()));
+	}
+	
+	@Override
 	public void updateServer(ServerLevel level)
 	{
-		if(seal.isReceivingRedstone()) return;
+		if(seal.isReceivingRedstone() || !checkCondition()) return;
 		defineWorkingArea();
 		int ticks = seal.tickCount();
 		if(ticks % config.searchInterval() == 0)
@@ -70,7 +85,13 @@ public class SealInstTickBoost
 			var pos = eligible.remove(rand.nextInt(eligible.size()));
 			var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
 			if(chunk == null) continue;
-			if(BlockAPI.tick(level, pos, bt)) work = true;
+			if(BlockAPI.tick(level, pos, bt))
+			{
+				work = true;
+				
+				lastPos = pos;
+				onWork.get();
+			}
 		}
 		
 		return work;

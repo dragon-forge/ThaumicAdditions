@@ -1,7 +1,6 @@
 package dev.zeith.thaumadds.content.seal.instances;
 
 import com.leclowndu93150.thaumaturge.api.aspect.*;
-import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.*;
 import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.api.utils.OrientedGlobalPos;
@@ -48,12 +47,9 @@ public class SealInstPortal
 	public final WorldSnapshot remoteViewArea = new WorldSnapshot();
 	public int prevHoleSize, holeSize, targetHoleSize;
 	
-	public final LzExpression onWork;
-	
 	public SealInstPortal(ISealEntity seal, SealEffectPortalConfigured config)
 	{
 		super(seal, config);
-		onWork = createExpression(config.onWork());
 	}
 	
 	@Override
@@ -108,6 +104,8 @@ public class SealInstPortal
 	{
 		if(cooldown > 0)
 			return;
+		var rem = currentlyLinkedRemote;
+		if(rem == null || !checkCondition()) return;
 		if(entity.getType().is(TagsTA.EntityTypes.PORTAL_SEAL_BLOCKLIST))
 			return;
 		var world = seal.getSealLevel();
@@ -118,8 +116,6 @@ public class SealInstPortal
 		if(sealShape.isEmpty() || !sealShape.bounds().move(pos).inflate(1.0 / 8.0).intersects(entity.getBoundingBox()))
 			return;
 		
-		var rem = currentlyLinkedRemote;
-		if(rem == null) return;
 		var server = sl.getServer();
 		
 		var level = server.getLevel(rem.dimension());
@@ -263,7 +259,7 @@ public class SealInstPortal
 	
 	public boolean shouldBeOpen()
 	{
-		if(cooldown > 0)
+		if(cooldown > 0 || !checkCondition())
 			return false;
 		var face = seal.getSealDirection();
 		float spreadNegX = face.getAxis() != Axis.X ? 1 : face == Direction.WEST ? 1F : 0;

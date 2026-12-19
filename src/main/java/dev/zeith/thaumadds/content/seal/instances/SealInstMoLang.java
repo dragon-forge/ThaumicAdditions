@@ -15,13 +15,11 @@ public class SealInstMoLang
 		extends SealEffectInstance<SealEffectMoLang>
 		implements IServerTickingSealInstance
 {
-	public final LzExpression onWork;
 	public final @Unmodifiable Map<LzVarOp, LzExpression> variables;
 	
 	public SealInstMoLang(ISealEntity seal, SealEffectMoLang config)
 	{
 		super(seal, config);
-		onWork = createExpression(config.onWork());
 		ImmutableMap.Builder<LzVarOp, LzExpression> variables = ImmutableMap.builder();
 		var q = seal.getSealQuery();
 		for(var e : config.variables().entrySet())
@@ -32,7 +30,7 @@ public class SealInstMoLang
 	@Override
 	public void updateServer(ServerLevel level)
 	{
-		if(seal.tickCount() % config.interval() != 0) return;
+		if(seal.tickCount() % config.interval() != 0 || !checkCondition()) return;
 		for(var e : variables.entrySet())
 			e.getKey().set(e.getValue().get());
 		onWork.get();

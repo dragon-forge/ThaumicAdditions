@@ -53,7 +53,7 @@ public class SealInstPickup
 	
 	protected void tick(Level level)
 	{
-		if(seal.isReceivingRedstone()) return;
+		if(seal.isReceivingRedstone() || !checkCondition()) return;
 		defineWorkingArea();
 		
 		var pos = seal.getSealPos();
@@ -94,7 +94,7 @@ public class SealInstPickup
 		if(!(entity instanceof ItemEntity ie)) return;
 		
 		var level = seal.getSealLevel();
-		if(level.isClientSide() || !(level instanceof ServerLevel sl)) return;
+		if(level.isClientSide() || !(level instanceof ServerLevel sl) || !checkCondition()) return;
 		
 		if(ie.getItem().isEmpty())
 		{

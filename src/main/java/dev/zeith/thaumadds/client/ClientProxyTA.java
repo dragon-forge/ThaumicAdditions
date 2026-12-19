@@ -4,7 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.client.model.JarItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
 import dev.zeith.thaumadds.*;
-import dev.zeith.thaumadds.api.seal.ISealEntity;
+import dev.zeith.thaumadds.api.seal.*;
 import dev.zeith.thaumadds.api.tile.ITintedTile;
 import dev.zeith.thaumadds.client.color.*;
 import dev.zeith.thaumadds.client.dev.DevResourcePack;
@@ -30,6 +30,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import org.jetbrains.annotations.Nullable;
 import org.zeith.hammerlib.api.proxy.IClientProxy;
 import org.zeith.hammerlib.client.adapter.ResourcePackAdapter;
 import org.zeith.hammerlib.util.mcf.ModHelper;
@@ -77,9 +78,12 @@ public class ClientProxyTA
 	}
 	
 	@Override
-	public void openSealTome(Level level)
+	public void openSealTome(Level level, @Nullable Holder<SealCombination> openCombination)
 	{
-		Minecraft.getInstance().setScreen(new GuiSealTome(level));
+		Minecraft.getInstance().execute(() ->
+		{
+			Minecraft.getInstance().setScreen(new GuiSealTome(level).select(openCombination != null && openCombination.isBound() ? openCombination.value() : null));
+		});
 	}
 	
 	private void registerHuds(RegisterGuiLayersEvent e)

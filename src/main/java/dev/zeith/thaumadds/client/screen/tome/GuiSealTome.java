@@ -56,6 +56,21 @@ public class GuiSealTome
 		});
 	}
 	
+	public GuiSealTome select(SealCombination combination)
+	{
+		if(combination == null) return this;
+		for(int i = 0; i < combinations.size(); i++)
+		{
+			var ec = combinations.get(i);
+			if(ec.combo() == combination)
+			{
+				viewOffset = i - i % 2;
+				return this;
+			}
+		}
+		return this;
+	}
+	
 	private static int compareSlot(List<Holder<IAspect>> a, List<Holder<IAspect>> b)
 	{
 		var ha = bestOption(a);

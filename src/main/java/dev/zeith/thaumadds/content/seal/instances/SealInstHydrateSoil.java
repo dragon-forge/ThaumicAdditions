@@ -29,7 +29,7 @@ public class SealInstHydrateSoil
 		if(seal.tickCount() % 20 != 0 && ticket != null && cursor.volume > 0) return;
 		defineWorkingArea();
 		stayWorking();
-		if(ticket == null || !ticket.axisAlignedBB.equals(cursor.boundary()))
+		if((ticket == null || !ticket.axisAlignedBB.equals(cursor.boundary())) && checkCondition())
 			setTicket(FarmlandWaterManager.addAABBTicket(level, cursor.boundary()));
 	}
 	

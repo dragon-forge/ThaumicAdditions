@@ -2,7 +2,6 @@ package dev.zeith.thaumadds.content.seal.instances;
 
 import com.leclowndu93150.thaumaturge.content.particle.VisSparkleParticleOptions;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import dev.zeith.lzvm.jvm.LzExpression;
 import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.api.seal.effect.*;
 import dev.zeith.thaumadds.api.utils.funcs.IFunctionRegistry;
@@ -37,13 +36,11 @@ public class SealInstTillSoil
 	public final PosCursor cursor = new PosCursor();
 	
 	protected BlockPos lastPos = BlockPos.ZERO;
-	public final LzExpression onWork;
 	
 	public SealInstTillSoil(ISealEntity seal, SealEffectTillSoil config)
 	{
 		super(seal, config);
 		cursor.setAxes(Direction.Axis.Y, Direction.Axis.X);
-		onWork = createExpression(config.onWork());
 	}
 	
 	@Override

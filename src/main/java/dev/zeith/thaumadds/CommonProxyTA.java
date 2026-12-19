@@ -1,11 +1,13 @@
 package dev.zeith.thaumadds;
 
-import dev.zeith.thaumadds.api.seal.ISealEntity;
+import dev.zeith.thaumadds.api.seal.*;
 import dev.zeith.thaumadds.init.LootContextParamSetsTA;
 import dev.zeith.thaumadds.mixins.LootContextParamSetsAccessor;
+import net.minecraft.core.Holder;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import org.jetbrains.annotations.Nullable;
 import org.zeith.hammerlib.api.proxy.IProxy;
 
 public class CommonProxyTA
@@ -20,7 +22,7 @@ public class CommonProxyTA
 	{
 	}
 	
-	public void openSealTome(Level level)
+	public void openSealTome(Level level, @Nullable Holder<SealCombination> openCombination)
 	{
 	}
 	
