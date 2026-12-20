@@ -51,8 +51,6 @@ public class PortalSealRenderer
 	
 	private static final List<VirtualWorldGeometry> GEOMETRIES = new LinkedList<>();
 	
-	protected VirtualWorld currentWorld;
-	
 	public static final Supplier<TextureTarget> PORTAL_VIEW_TARGET = Suppliers.memoize(() -> new TextureTarget(1024, 1024, true, Minecraft.ON_OSX));
 	public static final Supplier<TextureTarget> PORTAL_POST_TARGET = Suppliers.memoize(() -> new TextureTarget(1024, 1024, false, Minecraft.ON_OSX));
 	
@@ -108,10 +106,8 @@ public class PortalSealRenderer
 					points
 			);
 			
-			if(effect.currentlyLinkedRemote != null)
+			if(effect.currentlyLinkedRemote != null && effect.remoteViewArea != null)
 			{
-				currentWorld = effect.remoteViewArea;
-				
 				var sd = seal.getSealDirection().getOpposite();
 				var distToCam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceTo(
 						Vec3.atLowerCornerWithOffset(
@@ -125,7 +121,7 @@ public class PortalSealRenderer
 				
 				if(alpha > 0)
 				{
-					renderWorldToImage(seal.getOrientedGlobalPos(), effect.currentlyLinkedRemote, radius * scale);
+					renderWorldToImage(effect.remoteViewArea, seal.getOrientedGlobalPos(), effect.currentlyLinkedRemote, radius * scale);
 					
 					viewSpin = 100.0F * (portalPlaneRotation(seal.getSealDirection()) + Mth.DEG_TO_RAD * 0);
 					output = buffers.getBuffer(RenderTypesTA.entityTranslucentBlur(PORTAL_WORLD_VIEW_TEXTURE));
@@ -165,13 +161,13 @@ public class PortalSealRenderer
 		}
 	}
 	
-	protected void renderWorldToImage(OrientedGlobalPos localSealPos, OrientedGlobalPos remoteSealPos, float radius)
+	protected void renderWorldToImage(VirtualWorld world, OrientedGlobalPos localSealPos, OrientedGlobalPos remoteSealPos, float radius)
 	{
-		CompletableFuture<VirtualWorldGeometry> g = currentWorld.renderState;
+		CompletableFuture<VirtualWorldGeometry> g = world.renderState;
 		if(g == null)
 		{
 			var remPos = remoteSealPos.pos();
-			g = VirtualWorldRenderer.compileAsync(currentWorld, VertexSorting.byDistance(remPos.getX() + 0.5F, remPos.getY() + 0.5F, remPos.getZ() + 0.5F));
+			g = VirtualWorldRenderer.compileAsync(world, VertexSorting.byDistance(remPos.getX() + 0.5F, remPos.getY() + 0.5F, remPos.getZ() + 0.5F));
 			g.thenAccept(GEOMETRIES::addLast);
 		}
 		

@@ -31,7 +31,7 @@ public abstract class GuiListObject16x<E extends GuiListObject16x<E, T>, T>
 	
 	public T hoveredItem = null;
 	public Supplier<List<T>> items = Cast.constant(List.of());
-	public BiConsumer<T, Integer> onClick = null;
+	public BiConsumer<@Nullable T, Integer> onClick = null;
 	public int skipRows;
 	
 	public GuiListObject16x(String name)
@@ -177,7 +177,7 @@ public abstract class GuiListObject16x<E extends GuiListObject16x<E, T>, T>
 	@Override
 	protected boolean onMouseClicked(Point globalMousePos, MousePos pos, int button, boolean fake)
 	{
-		if(onClick != null && hoveredItem != null && !fake)
+		if(onClick != null && !fake)
 			onClick.accept(hoveredItem, button);
 		return super.onMouseClicked(globalMousePos, pos, button, fake);
 	}

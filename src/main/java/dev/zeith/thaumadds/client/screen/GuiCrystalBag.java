@@ -27,6 +27,7 @@ public class GuiCrystalBag
 	GuiSliderObject aspectScroll;
 	
 	public AspectList aspects = AspectList.EMPTY;
+	public boolean browser_hovered = false;
 	
 	public GuiCrystalBag(ContainerCrystalBag container, Inventory playerInv, Component name)
 	{
@@ -52,8 +53,9 @@ public class GuiCrystalBag
 		
 		super.init();
 		aspectBrowser = Objects.requireNonNull(root.findByNameIgnoreCase("aspect_browser", GuiAspectListObject.class), "Could not find aspect_browser");
-		aspectBrowser.onClick = (inst, btn) -> Network.sendToServer(new C2SPacketCrystalBagAspectClick(aspectBrowser.hoveredItem.aspect().getKey(), hasShiftDown(), btn));
+		aspectBrowser.onClick = (inst, btn) -> Network.sendToServer(new C2SPacketCrystalBagAspectClick(inst != null ? inst.aspect().getKey() : null, hasShiftDown(), btn));
 		aspectBrowser.skipRows = prevScroll;
+		aspectBrowser.onPostRender((partialTime, mouse) -> browser_hovered = aspectBrowser.isHoveredOver());
 		
 		resortAspects();
 		

@@ -5,6 +5,7 @@ import net.minecraft.client.resources.sounds.*;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.sounds.*;
+import net.neoforged.api.distmarker.*;
 import org.zeith.hammerlib.net.*;
 
 @MainThreaded
@@ -48,6 +49,7 @@ public class S2CPacketUISound
 	}
 	
 	@Override
+	@OnlyIn(Dist.CLIENT)
 	public void clientExecute(PacketContext ctx)
 	{
 		var snd = new SimpleSoundInstance(

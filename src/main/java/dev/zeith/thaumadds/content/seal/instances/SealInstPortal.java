@@ -47,8 +47,10 @@ public class SealInstPortal
 	
 	protected Optional<Holder<IAspect>> prevChannel;
 	protected List<OrientedGlobalPos> allPositions = List.of();
-	public final WorldSnapshot remoteViewArea = new WorldSnapshot();
 	public int prevHoleSize, holeSize, targetHoleSize;
+	
+	// Only available on client side when open, is null on server to save on memory.
+	public WorldSnapshot remoteViewArea;
 	
 	public SealInstPortal(ISealEntity seal, SealEffectPortalConfigured config)
 	{
@@ -193,8 +195,10 @@ public class SealInstPortal
 		if(holeSize != targetHoleSize)
 			holeSize = targetHoleSize > holeSize ? holeSize + 1 : holeSize - 1;
 		if(holeSize == 0 && prevHoleSize > 0)
+		{
 			seal.playSound(SoundsTA.PORTAL_CLOSE, 0.5F, 1.0F);
-		else if(prevHoleSize == 0 && holeSize > 0)
+			remoteViewArea = null; // Make the world snapshot weakly reachable and let GC reclaim memory.
+		} else if(prevHoleSize == 0 && holeSize > 0)
 			seal.playSound(SoundsTA.PORTAL_OPEN, 0.5F, 1.0F);
 	}
 	
@@ -203,9 +207,9 @@ public class SealInstPortal
 		return Mth.lerp(partialTicks, prevHoleSize, holeSize);
 	}
 	
-	public void syncTerrainToClients(MinecraftServer server)
+	public void syncTerrainToClients(MinecraftServer server, WorldSnapshot snapshot)
 	{
-		Network.sendToTracking(seal.getSealChunk(), new S2CPacketSyncPortalTerrain(seal.getSealPos(), remoteViewArea.serializeNBT(server.registryAccess())));
+		Network.sendToTracking(seal.getSealChunk(), new S2CPacketSyncPortalTerrain(seal.getSealPos(), snapshot));
 	}
 	
 	@Override
@@ -227,11 +231,7 @@ public class SealInstPortal
 			{
 				seal.sealChanged(true);
 				if(targetHoleSize > 0)
-				{
-					gatherRemoteSnapshot(level.getServer(), owner);
-					syncTerrainToClients(level.getServer());
-					remoteViewArea.clear();
-				}
+					syncTerrainToClients(level.getServer(), gatherRemoteSnapshot(level.getServer(), owner));
 			}
 		}
 		if(ticks % 20 != 0 && cursor.volume > 0) return;
@@ -337,31 +337,30 @@ public class SealInstPortal
 	public void setCurrentlyLinkedRemote(@NotNull MinecraftServer server, OrientedGlobalPos currentlyLinkedRemote, UUID owner)
 	{
 		this.currentlyLinkedRemote = currentlyLinkedRemote;
-		gatherRemoteSnapshot(server, owner);
 		seal.sealChanged(true);
-		syncTerrainToClients(server);
+		syncTerrainToClients(server, gatherRemoteSnapshot(server, owner));
 	}
 	
-	protected void gatherRemoteSnapshot(@NotNull MinecraftServer server, UUID owner)
+	protected WorldSnapshot gatherRemoteSnapshot(@NotNull MinecraftServer server, UUID owner)
 	{
-		this.remoteViewArea.clear();
+		WorldSnapshot area = new WorldSnapshot();
 		var rem = currentlyLinkedRemote;
-		if(rem == null) return;
+		if(rem == null) return area;
 		if(!rem.valid())
 		{
 			currentlyLinkedRemote = null;
 			refreshAvailablePositions(server, owner);
 			cyclePortal(server, owner);
-			return;
+			return area;
 		}
 		var level = server.getLevel(rem.dimension());
-		if(level == null) return;
+		if(level == null) return area;
 		if(!(level.getBlockEntity(rem.pos()) instanceof ISealEntity seal))
 		{
 			PortalSealData.get(server, owner).invalidatePosition(rem.globalPos());
 			refreshAvailablePositions(server, owner);
 			cyclePortal(server, owner);
-			return;
+			return area;
 		}
 		var sr = seal.getRuntime();
 		SealInstPortal remotePortal = sr != null ? sr.getInstance(SealEffectsTA.PORTAL, SealInstPortal.class) : null;
@@ -370,10 +369,11 @@ public class SealInstPortal
 			PortalSealData.get(server, owner).invalidatePosition(rem.globalPos());
 			refreshAvailablePositions(server, owner);
 			cyclePortal(server, owner);
-			return;
+			return area;
 		}
 		remotePortal.defineWorkingArea();
-		remotePortal.captureMyArea(this.remoteViewArea, true);
+		remotePortal.captureMyArea(area, true);
+		return area;
 	}
 	
 	protected void captureMyArea(WorldSnapshot target, boolean fullCapture)

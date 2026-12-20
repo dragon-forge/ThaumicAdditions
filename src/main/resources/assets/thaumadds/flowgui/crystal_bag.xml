@@ -54,7 +54,7 @@
             <!-- Slider component gets injected here -->
         </empty>
 
-        <com class="thaumadds:aspect_list"
+        <com class="thaumadds:aspect_list" tags="crystal_input"
              x="10" y="15" width="144" height="72"
              columns="8" rows="4" padding="2"
              aspect-list="(q) => q.gui.aspects"
@@ -62,6 +62,13 @@
              offer-ingredient="true"
              always-scrollable="true"
              id="aspect_browser"
-        />
+        >
+            <img src="thaumadds:textures/gui/sprites/crystal_bag/essentia_area_hover.png"
+                 u-coord="0" v-coord="0"
+                 image-width="144" image-height="72"
+                 file-width="144" file-height="72"
+                 alpha="(q) => q.gui.browser_hovered"
+            />
+        </com>
     </img>
 </root>

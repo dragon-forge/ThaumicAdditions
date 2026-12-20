@@ -5,7 +5,7 @@ import it.unimi.dsi.fastutil.ints.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.animal.Wolf;
-import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.*;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -40,6 +40,7 @@ public class S2CPacketTransformWolf
 	}
 	
 	@Override
+	@OnlyIn(Dist.CLIENT)
 	public void clientExecute(PacketContext ctx)
 	{
 		ClintEventHandler.wolves.add(id);

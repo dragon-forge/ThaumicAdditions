@@ -26,7 +26,7 @@ public class GuiAspectListObject
 	@Override
 	protected void renderItem(Graphics gfx, int x, int y, AspectInstance element)
 	{
-		AspectTagRenderer.render(gfx.gfx(), Minecraft.getInstance().font, x, y, element.aspect(), showCount ? element.amount() : 0.0F);
+		AspectTagRenderer.render(gfx.gfx(), Minecraft.getInstance().font, x, y, element.aspect(), showCount ? element.amount() : 0.0F, 0, 0.0, AspectTagRenderer.BlendMode.ALPHA, alphaValue, false);
 	}
 	
 	@Override

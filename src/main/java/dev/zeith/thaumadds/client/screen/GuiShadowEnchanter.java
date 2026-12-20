@@ -91,7 +91,7 @@ public class GuiShadowEnchanter
 		enchBrowser = Objects.requireNonNull(root.findByNameIgnoreCase("enchantment_browser", GuiShadowEnchantmentObject.class), "Could not find enchantment_browser");
 		enchBrowser.onClick = (inst, btn) ->
 		{
-			if(btn == 0)
+			if(btn == 0 && inst != null)
 			{
 				selected = inst.enchantment;
 				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundsTA.CLICKING, 1.0F));

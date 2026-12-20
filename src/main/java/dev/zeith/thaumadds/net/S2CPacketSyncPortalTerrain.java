@@ -4,21 +4,21 @@ import dev.zeith.thaumadds.api.seal.ISealEntity;
 import dev.zeith.thaumadds.content.seal.instances.SealInstPortal;
 import dev.zeith.thaumadds.init.SealEffectsTA;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.*;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import org.zeith.hammerlib.net.*;
+import org.zeith.hammerlib.util.world.WorldSnapshot;
 
 @MainThreaded
 public class S2CPacketSyncPortalTerrain
 		implements IPacket
 {
 	protected BlockPos pos;
-	protected CompoundTag worldNbt;
+	protected WorldSnapshot snapshot;
 	
-	public S2CPacketSyncPortalTerrain(BlockPos pos, CompoundTag world)
+	public S2CPacketSyncPortalTerrain(BlockPos pos, WorldSnapshot snapshot)
 	{
 		this.pos = pos;
-		this.worldNbt = world;
+		this.snapshot = snapshot;
 	}
 	
 	public S2CPacketSyncPortalTerrain()
@@ -29,14 +29,14 @@ public class S2CPacketSyncPortalTerrain
 	public void write(RegistryFriendlyByteBuf buf)
 	{
 		buf.writeBlockPos(this.pos);
-		buf.writeNbt(worldNbt);
+		WorldSnapshot.STREAM_CODEC.encode(buf, this.snapshot);
 	}
 	
 	@Override
 	public void read(RegistryFriendlyByteBuf buf)
 	{
 		this.pos = buf.readBlockPos();
-		this.worldNbt = (CompoundTag) buf.readNbt(NbtAccounter.unlimitedHeap());
+		this.snapshot = WorldSnapshot.STREAM_CODEC.decode(buf);
 	}
 	
 	@Override
@@ -49,11 +49,7 @@ public class S2CPacketSyncPortalTerrain
 		s.withRuntime(sr ->
 		{
 			SealInstPortal inst = sr.getInstance(SealEffectsTA.PORTAL, SealInstPortal.class);
-			if(inst != null)
-			{
-				inst.remoteViewArea.clear();
-				inst.remoteViewArea.deserializeNBT(l.registryAccess(), worldNbt);
-			}
+			if(inst != null) inst.remoteViewArea = snapshot;
 		});
 	}
 }
