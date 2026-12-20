@@ -1,5 +1,6 @@
 package dev.zeith.thaumadds.compat.jei;
 
+import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.compat.jei.ingredient.StringSubtypeInterpreter;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import dev.zeith.thaumadds.InfoTA;
@@ -7,8 +8,11 @@ import dev.zeith.thaumadds.init.*;
 import mezz.jei.api.*;
 import mezz.jei.api.ingredients.subtypes.*;
 import mezz.jei.api.registration.ISubtypeRegistration;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
+
+import java.util.stream.Collectors;
 
 @JeiPlugin
 public class TACompatJei
@@ -41,20 +45,20 @@ public class TACompatJei
 	
 	private static String crystalAspectSubtype(ItemStack stack, UidContext context)
 	{
-		var crystal = stack.get(TTDataComponents.CRYSTAL_ASPECT.get());
-		return crystal == null ? "" : crystal.toString();
+		var crystal = stack.get(TTDataComponents.CRYSTAL_ASPECT);
+		return crystal == null ? "" : crystal.aspect().getKey().location().toString();
 	}
 	
 	private static String essentiaSubtype(ItemStack stack, UidContext context)
 	{
-		var list = stack.get(TTDataComponents.ESSENTIA_CONTENTS.get());
+		var list = stack.get(TTDataComponents.ESSENTIA_CONTENTS);
 		if(list == null || list.isEmpty()) return "";
-		return list.contents().toString();
+		return list.contents().entries().stream().map(AspectInstance::aspect).map(Holder::getKey).map(ResourceKey::location).map(ResourceLocation::toString).collect(Collectors.joining(","));
 	}
 	
 	private static String chargeSubtype(ItemStack stack, UidContext context)
 	{
-		var ch = stack.get(TTDataComponents.CHARGE.get());
+		var ch = stack.get(TTDataComponents.CHARGE);
 		if(ch == null) return "";
 		return ch.toString();
 	}

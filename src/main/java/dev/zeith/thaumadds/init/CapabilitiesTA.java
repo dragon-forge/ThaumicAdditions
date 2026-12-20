@@ -43,6 +43,7 @@ public class CapabilitiesTA
 		
 		e.registerItem(EssentiaCapabilities.CONTAINER, fixedCrystalAspect(9), BlocksTA.CRYSTAL_BLOCK.asItem());
 		e.registerItem(EssentiaCapabilities.CONTAINER, fixedCrystalAspect(5), ItemsTA.VIS_POD.asItem());
+		e.registerItem(EssentiaCapabilities.CONTAINER, fixedCrystalAspect(2), ItemsTA.SEAL_SYMBOL.asItem());
 		e.registerItem(EssentiaCapabilities.CONTAINER, (stack, ctx) -> visSalt(stack), ItemsTA.VIS_SALT);
 		e.registerItem(EssentiaCapabilities.CONTAINER, ItemShadowBeamStaff::essentiaContainer, ItemsTA.SHADOW_BEAM_STAFF);
 	}

@@ -14,7 +14,7 @@ import net.minecraft.core.*;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
+import net.minecraft.network.protocol.game.*;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
@@ -25,13 +25,17 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.*;
+import org.joml.*;
 import org.zeith.hammerlib.api.io.*;
 import org.zeith.hammerlib.net.Network;
 import org.zeith.hammerlib.util.world.WorldSnapshot;
 
+import java.lang.Math;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 
 public class SealInstPortal
 		extends SealEffectInstance<SealEffectPortalConfigured>
@@ -126,9 +130,9 @@ public class SealInstPortal
 		
 		var server = sl.getServer();
 		
-		var level = server.getLevel(rem.dimension());
-		if(level == null) return;
-		if(!(level.getBlockEntity(rem.pos()) instanceof ISealEntity remoteSeal))
+		var pLevel = server.getLevel(rem.dimension());
+		if(pLevel == null) return;
+		if(!(pLevel.getBlockEntity(rem.pos()) instanceof ISealEntity remoteSeal))
 		{
 			invalidateRemoteAndPickFirstAvailableTarget(server, owner, rem.globalPos());
 			return;
@@ -142,16 +146,53 @@ public class SealInstPortal
 		}
 		
 		var remoteDir = remoteSeal.getSealDirection();
-		double yOff = remoteDir == Direction.UP ? 0.03125 : -1;
-		Vec3 placePos = Vec3.atLowerCornerWithOffset(rem.pos(), 0.5 + remoteDir.getStepX() * 0.25, yOff + remoteDir.getStepY(), 0.5 + remoteDir.getStepZ() * 0.25);
+		
+		
+		var boundary = seal.getSealBB();
+		var center = boundary.getCenter();
+		
+		var localTransforms = new Matrix4d()
+				.translate(center.x, center.y, center.z)
+				.rotate(seal.getSealDirection().getOpposite().getRotation());
+		var remoteTransforms = remoteSeal.getLocalTransform();
+		Vector3d out = remoteTransforms.transformPosition(
+				localTransforms
+						.invert(new Matrix4d())
+						.transformPosition(new Vector3d(entity.getX(), entity.getY(), entity.getZ()))
+						.add(new Vector3d(0, entity.getBbWidth() * 2.0, 0))
+		);
+		Vec3 placePos = new Vec3(out.x, out.y, out.z);
 		
 		float[] outAngles = transformViewAngles(seal.getSealDirection(), remoteDir, entity.getXRot(), entity.getYRot());
 		
 		server.execute(() ->
 		{
-			entity.teleportTo(level, placePos.x, placePos.y, placePos.z, Set.of(), outAngles[1], outAngles[0]);
+			Vec3 newVel = S2CPacketTeleportTransformingVelocity.transformVelocity(entity.getDeltaMovement(), new Matrix4f(localTransforms), new Matrix4f(remoteTransforms));
+			
 			if(entity instanceof ServerPlayer sp)
 			{
+				double pX = placePos.x, pY = placePos.y, pZ = placePos.z;
+				float pYRot = outAngles[1], pXRot = outAngles[0];
+				ChunkPos chunkpos = new ChunkPos(BlockPos.containing(pX, pY, pZ));
+				pLevel.getChunkSource().addRegionTicket(TicketType.POST_TELEPORT, chunkpos, 1, sp.getId());
+				sp.stopRiding();
+				if(sp.isSleeping()) sp.stopSleepInBed(true, true);
+				if(pLevel == sp.level())
+				{
+					// Replace sp.connection.teleport with our packet that also handles velocity transforms
+					sp.connection.awaitingPositionFromClient = new Vec3(pX, pY, pZ);
+					if(++sp.connection.awaitingTeleport == Integer.MAX_VALUE) sp.connection.awaitingTeleport = 0;
+					sp.connection.awaitingTeleportTime = sp.connection.tickCount;
+					sp.absMoveTo(pX, pY, pZ, pYRot, pXRot);
+					var pkt = new ClientboundPlayerPositionPacket(pX, pY, pZ, pYRot, pXRot, Set.of(), sp.connection.awaitingTeleport);
+					Network.sendTo(sp, new S2CPacketTeleportTransformingVelocity(new Matrix4f(localTransforms), new Matrix4f(remoteTransforms), pkt));
+					sp.setDeltaMovement(newVel);
+				} else
+				{
+					sp.setCamera(sp);
+					sp.changeDimension(new DimensionTransition(pLevel, new Vec3(pX, pY, pZ), newVel, pYRot, pXRot, DimensionTransition.DO_NOTHING));
+				}
+				
 				Network.sendTo(sp, new S2CPacketUISound(SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F));
 				
 				var targetBP = BlockPos.containing(placePos);
@@ -161,22 +202,28 @@ public class SealInstPortal
 					{
 						int cx = ChunkPos.getX(chunkPos) + x;
 						int cz = ChunkPos.getZ(chunkPos) + z;
-						LevelChunk pChunk = level.getChunk(cx, cz);
-						Packet<?> packet = pChunk.getAuxLightManager(pChunk.getPos()).sendLightDataTo(new ClientboundLevelChunkWithLightPacket(pChunk, level.getLightEngine(), null, null));
+						LevelChunk pChunk = pLevel.getChunk(cx, cz);
+						Packet<?> packet = pChunk.getAuxLightManager(pChunk.getPos()).sendLightDataTo(new ClientboundLevelChunkWithLightPacket(pChunk, pLevel.getLightEngine(), null, null));
 						sp.connection.send(packet);
 					}
+			} else
+			{
+				entity.teleportTo(pLevel, placePos.x, placePos.y, placePos.z, Set.of(), outAngles[1], outAngles[0]);
+				entity.setDeltaMovement(newVel);
 			}
 		});
+		
 		if(entity instanceof Player pl)
 		{
-			level.playSound(pl, seal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
-			level.playSound(pl, remoteSeal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
+			pLevel.playSound(pl, seal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
+			pLevel.playSound(pl, remoteSeal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
 			remotePortal.cooldown = remotePortal.config.cooldown();
 			remoteSeal.sealChanged(false);
 		} else
 		{
 			seal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
 			remoteSeal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+			remotePortal.cooldown = remotePortal.config.cooldown() / 2;
 		}
 		onWork.get();
 	}
@@ -231,7 +278,7 @@ public class SealInstPortal
 			{
 				seal.sealChanged(true);
 				if(targetHoleSize > 0)
-					syncTerrainToClients(level.getServer(), gatherRemoteSnapshot(level.getServer(), owner));
+					gatherRemoteSnapshot(level.getServer(), owner).thenAccept(ws -> syncTerrainToClients(level.getServer(), ws));
 			}
 		}
 		if(ticks % 20 != 0 && cursor.volume > 0) return;
@@ -338,29 +385,30 @@ public class SealInstPortal
 	{
 		this.currentlyLinkedRemote = currentlyLinkedRemote;
 		seal.sealChanged(true);
-		syncTerrainToClients(server, gatherRemoteSnapshot(server, owner));
+		gatherRemoteSnapshot(server, owner).thenAccept(ws -> syncTerrainToClients(server, ws));
 	}
 	
-	protected WorldSnapshot gatherRemoteSnapshot(@NotNull MinecraftServer server, UUID owner)
+	protected CompletableFuture<WorldSnapshot> gatherRemoteSnapshot(@NotNull MinecraftServer server, UUID owner)
 	{
 		WorldSnapshot area = new WorldSnapshot();
 		var rem = currentlyLinkedRemote;
-		if(rem == null) return area;
+		if(rem == null) return CompletableFuture.completedFuture(area);
 		if(!rem.valid())
 		{
 			currentlyLinkedRemote = null;
 			refreshAvailablePositions(server, owner);
 			cyclePortal(server, owner);
-			return area;
+			return CompletableFuture.completedFuture(area);
 		}
 		var level = server.getLevel(rem.dimension());
-		if(level == null) return area;
+		if(level == null) return CompletableFuture.completedFuture(area);
+		
 		if(!(level.getBlockEntity(rem.pos()) instanceof ISealEntity seal))
 		{
 			PortalSealData.get(server, owner).invalidatePosition(rem.globalPos());
 			refreshAvailablePositions(server, owner);
 			cyclePortal(server, owner);
-			return area;
+			return CompletableFuture.completedFuture(area);
 		}
 		var sr = seal.getRuntime();
 		SealInstPortal remotePortal = sr != null ? sr.getInstance(SealEffectsTA.PORTAL, SealInstPortal.class) : null;
@@ -369,11 +417,11 @@ public class SealInstPortal
 			PortalSealData.get(server, owner).invalidatePosition(rem.globalPos());
 			refreshAvailablePositions(server, owner);
 			cyclePortal(server, owner);
-			return area;
+			return CompletableFuture.completedFuture(area);
 		}
 		remotePortal.defineWorkingArea();
 		remotePortal.captureMyArea(area, true);
-		return area;
+		return CompletableFuture.completedFuture(area);
 	}
 	
 	protected void captureMyArea(WorldSnapshot target, boolean fullCapture)
