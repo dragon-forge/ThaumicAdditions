@@ -158,6 +158,9 @@ public interface ItemsTA
 	@RegistryName("bone_eye")
 	Item BONE_EYE = new Item(new Item.Properties().stacksTo(1));
 	
+	@RegistryName("blue_bone")
+	Item BLUE_BONE = new ItemBlueBone(new Item.Properties());
+
 	@RegistryName("essentia_pistol")
 	ItemEssentiaPistol ESSENTIA_PISTOL = new ItemEssentiaPistol(new Item.Properties());
 	
@@ -172,6 +175,9 @@ public interface ItemsTA
 	
 	@RegistryName("seal_tome")
 	ItemSealTome SEAL_TOME = new ItemSealTome(new Item.Properties().stacksTo(1));
+	
+	@RegistryName("zeith_fur")
+	Item ZEITH_FUR = new ItemZeithFur(new Item.Properties());
 	
 	static void modifyComponents(ModifyDefaultComponentsEvent e)
 	{

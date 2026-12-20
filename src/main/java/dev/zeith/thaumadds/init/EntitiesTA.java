@@ -28,8 +28,15 @@ public interface EntitiesTA
 			.updateInterval(1)
 			.build("mithminite_scythe");
 	
+	@RegistryName("blue_wolf")
+	EntityType<EntityBlueWolf> BLUE_WOLF = EntityType.Builder
+			.of(EntityBlueWolf::new, MobCategory.CREATURE)
+			.sized(0.6F, 0.85F)
+			.build("blue_wolf");
+
 	static void registerAttributes(EntityAttributeCreationEvent e)
 	{
 		e.put(CHESTER, EntityChester.createAttributes().build());
+		e.put(BLUE_WOLF, EntityBlueWolf.createAttributes().build());
 	}
 }

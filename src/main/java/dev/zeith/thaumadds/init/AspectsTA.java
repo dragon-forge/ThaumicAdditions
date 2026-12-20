@@ -94,7 +94,7 @@ public final class AspectsTA
 		setBaseAspects(Blocks.NETHER_BRICK_FENCE, aspect(INFERNUM, 5));
 		setBaseAspects(Blocks.PISTON, aspect(FLUCTUS, 10), aspect(VENTUS, 10));
 		setBaseAspects(TTBlocks.LOG_GREATWOOD, aspect(PRAECANTATIO, 10));
-//		appendAspects(ItemsTAR.ZEITH_FUR, aspect(COGNITIO, 15), aspect(DRACO, 15), aspect(VICTUS, 15), aspect(CAELES, 2), aspect(AURAM, 20));
+		setBaseAspects(ItemsTA.ZEITH_FUR, aspect(COGNITIO, 30), aspect(DRACO, 15), aspect(VICTUS, 15), aspect(CAELES, 20), aspect(AURAM, 20));
 		setBaseAspects(Items.DRAGON_HEAD, aspect(DRACO, 30));
 		setBaseAspects(Items.FEATHER, aspect(VENTUS, 5));
 		setBaseAspects(Items.ROTTEN_FLESH, aspect(MORTUUS, 2));

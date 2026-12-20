@@ -211,7 +211,7 @@ public class RecipesTA
 		 .register();
 		
 		e.infusion().instability(10)
-		 .catalyst(MITHRILLIUM_INGOT)
+		 .catalyst(TagsTA.Items.INGOTS_MITHRILLIUM)
 		 .addAll(Items.NETHER_STAR, TTItems.FABRIC, TTItems.PRIMORDIAL_PEARL, Items.NETHER_STAR)
 		 .aspect(VICTUS, 100).aspect(ALKIMIA, 30).aspect(PERMUTATIO, 40)
 		 .aspect(METALLUM, 40).aspect(SPIRITUS, 120).aspect(PRAECANTATIO, 100)
@@ -221,8 +221,8 @@ public class RecipesTA
 		 .register();
 		
 		e.infusion().instability(8)
-		 .catalyst(ADAMINITE_INGOT)
-		 .addAll(MITHRILLIUM_INGOT, TTItems.QUICKSILVER, MITHRILLIUM_INGOT, TTItems.QUICKSILVER)
+		 .catalyst(TagsTA.Items.INGOTS_ADAMINITE)
+		 .addAll(TagsTA.Items.INGOTS_MITHRILLIUM, TTItems.QUICKSILVER, TagsTA.Items.INGOTS_MITHRILLIUM, TTItems.QUICKSILVER)
 		 .aspect(CAELES, 10).aspect(METALLUM, 60).aspect(VICTUS, 90).aspect(PRAECANTATIO, 120)
 		 .result(MITHMINITE_INGOT)
 		 .gated(InfoTA.id("mithminite"))
@@ -230,15 +230,15 @@ public class RecipesTA
 		
 		e.infusion().instability(1)
 		 .catalyst(ADAMINITE_SWORD)
-		 .addAll(MITHMINITE_PLATE, MITHMINITE_PLATE, MITHRILLIUM_RESONATOR, MITHMINITE_PLATE)
+		 .addAll(TagsTA.Items.PLATES_MITHMINITE, TagsTA.Items.PLATES_MITHMINITE, MITHRILLIUM_RESONATOR, TagsTA.Items.PLATES_MITHMINITE)
 		 .aspect(AVERSIO, 250).aspect(INFERNUM, 150)
 		 .result(MITHMINITE_BLADE)
 		 .gated(InfoTA.id("mithminite_scythe"))
 		 .register();
 		
 		e.infusion().instability(1)
-		 .catalyst(MITHMINITE_NUGGET)
-		 .addAll(MITHMINITE_PLATE, MITHMINITE_INGOT, MITHMINITE_INGOT)
+		 .catalyst(TagsTA.Items.NUGGETS_MITHRILLIUM)
+		 .addAll(TagsTA.Items.PLATES_MITHMINITE, TagsTA.Items.INGOTS_MITHMINITE, TagsTA.Items.INGOTS_MITHMINITE)
 		 .aspect(INSTRUMENTUM, 100).aspect(SPIRITUS, 150)
 		 .result(MITHMINITE_HANDLE)
 		 .gated(InfoTA.id("mithminite_scythe"))
@@ -246,7 +246,7 @@ public class RecipesTA
 		
 		e.infusion().instability(3)
 		 .catalyst(MITHMINITE_BLADE)
-		 .addAll(MITHMINITE_HANDLE, MITHMINITE_FABRIC, MITHMINITE_FABRIC, MITHMINITE_INGOT)
+		 .addAll(MITHMINITE_HANDLE, MITHMINITE_FABRIC, MITHMINITE_FABRIC, TagsTA.Items.INGOTS_MITHMINITE)
 		 .aspect(INSTRUMENTUM, 100).aspect(AVERSIO, 150).aspect(PRAECANTATIO, 100)
 		 .result(MITHMINITE_SCYTHE)
 		 .gated(InfoTA.id("mithminite_scythe"))
@@ -383,7 +383,7 @@ public class RecipesTA
 		
 		e.infusion().instability(10)
 		 .catalyst(Items.ENCHANTING_TABLE)
-		 .addAll(MITHRILLIUM_PLATE, TTItemTags.INGOTS_THAUMIUM, MITHRILLIUM_RESONATOR, TTItems.MECHANISM_COMPLEX, MITHRILLIUM_PLATE, TTItemTags.INGOTS_THAUMIUM, MITHRILLIUM_RESONATOR, TTItems.MECHANISM_COMPLEX, DISENCHANTING_FABRIC)
+		 .addAll(TagsTA.Items.PLATES_MITHRILLIUM, TTItemTags.INGOTS_THAUMIUM, MITHRILLIUM_RESONATOR, TTItems.MECHANISM_COMPLEX, TagsTA.Items.PLATES_MITHRILLIUM, TTItemTags.INGOTS_THAUMIUM, MITHRILLIUM_RESONATOR, TTItems.MECHANISM_COMPLEX, DISENCHANTING_FABRIC)
 		 .primals(120).aspect(COGNITIO, 500)
 		 .result(SHADOW_ENCHANTER)
 		 .gated(InfoTA.id("shadow_enchanter"))
@@ -532,6 +532,14 @@ public class RecipesTA
 		 .result(DARKNESS_GENERATOR)
 		 .gated(InfoTA.id("darkness_generator"))
 		 .register();
+		
+		e.infusion().instability(1)
+		 .catalyst(Items.BONE)
+		 .addAll(TagsTA.Items.NUGGETS_MITHRILLIUM, TTItems.SALIS_MUNDUS, TagsTA.Items.NUGGETS_MITHRILLIUM, TTItems.SALIS_MUNDUS)
+		 .aspect(EXITIUM, 6).aspect(PERMUTATIO, 6).aspect(DRACO, 6)
+		 .result(BLUE_BONE)
+		 .gated(InfoTA.id("mithrillium"))
+		 .register();
 	}
 	
 	private void arcaneCrafting(ThaumaturgeRBExt e)
@@ -624,7 +632,7 @@ public class RecipesTA
 		 .primals(4)
 		 .shape("fff", "faf", "fff")
 		 .map('f', TTItems.FABRIC)
-		 .map('a', ADAMINITE_INGOT)
+		 .map('a', TagsTA.Items.INGOTS_ADAMINITE)
 		 .register();
 		
 		e.shapedArcane()
@@ -633,7 +641,7 @@ public class RecipesTA
 		 .vis(400)
 		 .primals(8)
 		 .shape(" a ", "ama", " a ")
-		 .map('m', MITHMINITE_INGOT)
+		 .map('m', TagsTA.Items.INGOTS_MITHMINITE)
 		 .map('a', ADAMINITE_FABRIC)
 		 .register();
 		

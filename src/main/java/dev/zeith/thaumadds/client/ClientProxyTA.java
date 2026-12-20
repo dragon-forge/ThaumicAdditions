@@ -114,6 +114,7 @@ public class ClientProxyTA
 		e.registerEntityRenderer(EntitiesTA.CHESTER, RendererChester::new);
 		e.registerEntityRenderer(EntitiesTA.ESSENTIA_SHOT, NoopRenderer::new);
 		e.registerEntityRenderer(EntitiesTA.MITHMINITE_SCYTHE_PROJECTILE, RendererMithminiteScythe::new);
+		e.registerEntityRenderer(EntitiesTA.BLUE_WOLF, RendererBlueWolf::new);
 	}
 	
 	private void reloadTags(TagsUpdatedEvent e)
