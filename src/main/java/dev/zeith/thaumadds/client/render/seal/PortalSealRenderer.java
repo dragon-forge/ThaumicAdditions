@@ -155,7 +155,7 @@ public class PortalSealRenderer
 			VertexConsumer output = buffers.getBuffer(
 					additive
 					? RenderTypesTA.entityTranslucentAdditiveBlur(portalTexture)
-					: RenderType.entityTranslucent(portalTexture)
+					: RenderTypesTA.entityTranslucentBlur(portalTexture)
 			);
 			
 			TESRArcaneSeal.renderSealPlane(
@@ -262,8 +262,10 @@ public class PortalSealRenderer
 			
 			Matrix4f mvRotationOnly = new Matrix4f(mvMatrix).setTranslation(0.0F, 0.0F, 0.0F);
 			
-			float appear = (float) MoLangEasing.easeOutBack(0, 1, Math.min(geom.sincePopulated().toMillis(), 500) / 500.0);
-			float fogStart = VIEW_FOG_START * appear;
+			long msSincePopulation = geom.sincePopulated().toMillis();
+			float maxVis = (1.0F + Mth.sin(msSincePopulation % 3600L / 10.0F * Mth.DEG_TO_RAD)) / 2.0F;
+			float appear = (float) MoLangEasing.easeOutBack(0, 1, Math.min(msSincePopulation, 500L) / 500.0);
+			float fogStart = VIEW_FOG_START * appear * (0.6F + maxVis * 0.4F);
 			float fogEnd = VIEW_FOG_END * appear;
 			
 			RenderSystem.setShaderFogStart(fogStart);

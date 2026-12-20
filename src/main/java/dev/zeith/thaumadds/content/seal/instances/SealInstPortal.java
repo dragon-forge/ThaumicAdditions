@@ -13,6 +13,8 @@ import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
@@ -21,7 +23,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.*;
 import org.zeith.hammerlib.api.io.*;
@@ -104,6 +107,9 @@ public class SealInstPortal
 	{
 		if(cooldown > 0)
 			return;
+		var owner = seal.getOwner();
+		if(owner == null)
+			return;
 		var rem = currentlyLinkedRemote;
 		if(rem == null || !checkCondition()) return;
 		if(entity.getType().is(TagsTA.EntityTypes.PORTAL_SEAL_BLOCKLIST))
@@ -122,18 +128,14 @@ public class SealInstPortal
 		if(level == null) return;
 		if(!(level.getBlockEntity(rem.pos()) instanceof ISealEntity remoteSeal))
 		{
-			PortalSealData.get(server).invalidatePosition(rem.globalPos());
-			refreshAvailablePositions(server);
-			cyclePortal(server);
+			invalidateRemoteAndPickFirstAvailableTarget(server, owner, rem.globalPos());
 			return;
 		}
 		var sr = remoteSeal.getRuntime();
 		SealInstPortal remotePortal = sr != null ? sr.getInstance(SealEffectsTA.PORTAL, SealInstPortal.class) : null;
 		if(remotePortal == null)
 		{
-			PortalSealData.get(server).invalidatePosition(rem.globalPos());
-			refreshAvailablePositions(server);
-			cyclePortal(server);
+			invalidateRemoteAndPickFirstAvailableTarget(server, owner, rem.globalPos());
 			return;
 		}
 		
@@ -147,7 +149,21 @@ public class SealInstPortal
 		{
 			entity.teleportTo(level, placePos.x, placePos.y, placePos.z, Set.of(), outAngles[1], outAngles[0]);
 			if(entity instanceof ServerPlayer sp)
+			{
 				Network.sendTo(sp, new S2CPacketUISound(SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F));
+				
+				var targetBP = BlockPos.containing(placePos);
+				long chunkPos = ChunkPos.asLong(targetBP);
+				for(int x = -1; x <= 1; x++)
+					for(int z = -1; z <= 1; z++)
+					{
+						int cx = ChunkPos.getX(chunkPos) + x;
+						int cz = ChunkPos.getZ(chunkPos) + z;
+						LevelChunk pChunk = level.getChunk(cx, cz);
+						Packet<?> packet = pChunk.getAuxLightManager(pChunk.getPos()).sendLightDataTo(new ClientboundLevelChunkWithLightPacket(pChunk, level.getLightEngine(), null, null));
+						sp.connection.send(packet);
+					}
+			}
 		});
 		if(entity instanceof Player pl)
 		{
@@ -161,6 +177,13 @@ public class SealInstPortal
 			remoteSeal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
 		}
 		onWork.get();
+	}
+	
+	public void invalidateRemoteAndPickFirstAvailableTarget(MinecraftServer server, UUID owner, GlobalPos rem)
+	{
+		PortalSealData.get(server, owner).invalidatePosition(rem);
+		refreshAvailablePositions(server, owner);
+		cyclePortal(server, owner);
 	}
 	
 	@Override
@@ -197,13 +220,15 @@ public class SealInstPortal
 		if(ticks % 2 == 0)
 		{
 			int pths = targetHoleSize;
-			targetHoleSize = shouldBeOpen() ? 5 : 0;
+			var owner = seal.getOwner();
+			
+			targetHoleSize = owner != null && shouldBeOpen() ? 5 : 0;
 			if(pths != targetHoleSize)
 			{
 				seal.sealChanged(true);
 				if(targetHoleSize > 0)
 				{
-					gatherRemoteSnapshot(level.getServer());
+					gatherRemoteSnapshot(level.getServer(), owner);
 					syncTerrainToClients(level.getServer());
 					remoteViewArea.clear();
 				}
@@ -216,34 +241,33 @@ public class SealInstPortal
 		{
 			int index = config.channelIndex();
 			Optional<Holder<IAspect>> channel = index < 0 ? Optional.empty() : seal.getSymbol(config.channelIndex());
-			PortalSealData psd = PortalSealData.get(level);
+			PortalSealData psd = PortalSealData.get(level, owner);
 			
 			final var gpos = seal.getOrientedGlobalPos();
 			if(!Objects.equals(prevChannel, channel))
 			{
 				psd.invalidatePosition(gpos.globalPos());
-				psd.registerPortal(owner, channel.orElse(null), gpos);
+				psd.registerPortal(channel.orElse(null), gpos);
 				prevChannel = channel;
 			}
 			
-			refreshAvailablePositions(level.getServer());
+			refreshAvailablePositions(level.getServer(), owner);
 		}
 	}
 	
-	public void refreshAvailablePositions(MinecraftServer server)
+	public void refreshAvailablePositions(MinecraftServer server, UUID owner)
 	{
-		PortalSealData psd = PortalSealData.get(server);
-		var owner = seal.getOwner();
+		PortalSealData psd = PortalSealData.get(server, owner);
 		int index = config.channelIndex();
 		Optional<Holder<IAspect>> channel = index < 0 ? Optional.empty() : seal.getSymbol(config.channelIndex());
 		
 		final var gpos = seal.getGlobalPos();
 		
-		Map<GlobalPos, Direction> positions = owner == null ? Map.of() : psd.getPortalsFor(owner, channel.orElse(null));
+		Map<GlobalPos, Direction> positions = psd.getPortalsFor(channel.orElse(null));
 		allPositions = positions.entrySet().stream().filter(g -> !gpos.equals(g.getKey())).map(OrientedGlobalPos::ofEntry).toList();
 		
 		boolean linkedRemoteChanged = false;
-		if(currentlyLinkedRemote != null && !positions.containsKey(currentlyLinkedRemote.globalPos()))
+		if(currentlyLinkedRemote != null && currentlyLinkedRemote.globalPos() != null && !positions.containsKey(currentlyLinkedRemote.globalPos()))
 		{
 			currentlyLinkedRemote = null;
 			linkedRemoteChanged = true;
@@ -280,41 +304,45 @@ public class SealInstPortal
 	protected boolean onSealActivated(Player pPlayer, BlockHitResult pHitResult, InteractionHand hand, ItemStack maybeItem)
 	{
 		if(pPlayer.level() instanceof ServerLevel sl)
-			cyclePortal(sl.getServer());
+		{
+			var o = seal.getOwner();
+			if(o != null)
+				cyclePortal(sl.getServer(), o);
+		}
 		pPlayer.playSound(SoundsTA.PORTAL_CLOSE, 1.0F, 1.0F);
 		return true;
 	}
 	
-	public void cyclePortal(@NotNull MinecraftServer server)
+	public void cyclePortal(@NotNull MinecraftServer server, UUID owner)
 	{
 		if(allPositions.isEmpty())
 		{
 			if(currentlyLinkedRemote != null)
-				setCurrentlyLinkedRemote(server, null);
+				setCurrentlyLinkedRemote(server, null, owner);
 			return;
 		}
 		
 		int index;
 		if(currentlyLinkedRemote == null || (index = allPositions.indexOf(currentlyLinkedRemote)) < 0)
 		{
-			setCurrentlyLinkedRemote(server, allPositions.getFirst());
+			setCurrentlyLinkedRemote(server, allPositions.getFirst(), owner);
 			seal.sealChanged(true);
 			return;
 		}
 		
-		setCurrentlyLinkedRemote(server, allPositions.get((index + 1) % allPositions.size()));
+		setCurrentlyLinkedRemote(server, allPositions.get((index + 1) % allPositions.size()), owner);
 		seal.sealChanged(true);
 	}
 	
-	public void setCurrentlyLinkedRemote(@NotNull MinecraftServer server, OrientedGlobalPos currentlyLinkedRemote)
+	public void setCurrentlyLinkedRemote(@NotNull MinecraftServer server, OrientedGlobalPos currentlyLinkedRemote, UUID owner)
 	{
 		this.currentlyLinkedRemote = currentlyLinkedRemote;
-		gatherRemoteSnapshot(server);
+		gatherRemoteSnapshot(server, owner);
 		seal.sealChanged(true);
 		syncTerrainToClients(server);
 	}
 	
-	protected void gatherRemoteSnapshot(@NotNull MinecraftServer server)
+	protected void gatherRemoteSnapshot(@NotNull MinecraftServer server, UUID owner)
 	{
 		this.remoteViewArea.clear();
 		var rem = currentlyLinkedRemote;
@@ -322,26 +350,26 @@ public class SealInstPortal
 		if(!rem.valid())
 		{
 			currentlyLinkedRemote = null;
-			refreshAvailablePositions(server);
-			cyclePortal(server);
+			refreshAvailablePositions(server, owner);
+			cyclePortal(server, owner);
 			return;
 		}
 		var level = server.getLevel(rem.dimension());
 		if(level == null) return;
 		if(!(level.getBlockEntity(rem.pos()) instanceof ISealEntity seal))
 		{
-			PortalSealData.get(server).invalidatePosition(rem.globalPos());
-			refreshAvailablePositions(server);
-			cyclePortal(server);
+			PortalSealData.get(server, owner).invalidatePosition(rem.globalPos());
+			refreshAvailablePositions(server, owner);
+			cyclePortal(server, owner);
 			return;
 		}
 		var sr = seal.getRuntime();
 		SealInstPortal remotePortal = sr != null ? sr.getInstance(SealEffectsTA.PORTAL, SealInstPortal.class) : null;
 		if(remotePortal == null)
 		{
-			PortalSealData.get(server).invalidatePosition(rem.globalPos());
-			refreshAvailablePositions(server);
-			cyclePortal(server);
+			PortalSealData.get(server, owner).invalidatePosition(rem.globalPos());
+			refreshAvailablePositions(server, owner);
+			cyclePortal(server, owner);
 			return;
 		}
 		remotePortal.defineWorkingArea();
@@ -361,7 +389,8 @@ public class SealInstPortal
 		do
 		{
 			var pos = cursor.next();
-			if(myPos.equals(pos)) continue;
+			if(myPos.equals(pos))
+				continue;
 			target.capture(level, pos);
 		} while(cursor.index > 0);
 	}
@@ -370,9 +399,9 @@ public class SealInstPortal
 	public void dispose()
 	{
 		super.dispose();
-		if(seal.getSealLevel() instanceof ServerLevel sl)
+		if(seal.getSealLevel() instanceof ServerLevel sl && seal.getOwner() != null)
 			PortalSealData
-					.get(sl)
+					.get(sl, seal.getOwner())
 					.invalidatePosition(seal.getGlobalPos());
 	}
 	

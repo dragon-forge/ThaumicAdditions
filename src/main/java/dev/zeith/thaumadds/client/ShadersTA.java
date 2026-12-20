@@ -17,6 +17,9 @@ public class ShadersTA
 	@Getter
 	private static ShaderInstance portalFX;
 	
+	@Getter
+	private static ShaderInstance entityTranslucentEmissiveNoDiscard;
+	
 	@SubscribeEvent
 	public static void registerShaders(RegisterShadersEvent e)
 			throws IOException
@@ -24,6 +27,10 @@ public class ShadersTA
 		e.registerShader(
 				new ShaderInstance(e.getResourceProvider(), InfoTA.id("post/portal_fx"), DefaultVertexFormat.POSITION_TEX),
 				sdr -> portalFX = sdr
+		);
+		e.registerShader(
+				new ShaderInstance(e.getResourceProvider(), InfoTA.id("rendertype/entity_translucent_emissive_nodiscard"), DefaultVertexFormat.NEW_ENTITY),
+				sdr -> entityTranslucentEmissiveNoDiscard = sdr
 		);
 	}
 }

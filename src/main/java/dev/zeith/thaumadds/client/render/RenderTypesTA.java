@@ -3,6 +3,7 @@ package dev.zeith.thaumadds.client.render;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
+import dev.zeith.thaumadds.client.ShadersTA;
 import net.minecraft.Util;
 import net.minecraft.client.renderer.*;
 import net.minecraft.resources.ResourceLocation;
@@ -11,6 +12,8 @@ import java.util.function.BiFunction;
 
 public final class RenderTypesTA
 {
+	public static final RenderStateShard.ShaderStateShard RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER_NODISCARD = new RenderStateShard.ShaderStateShard(ShadersTA::getEntityTranslucentEmissiveNoDiscard);
+	
 	public static final RenderStateShard.TransparencyStateShard ADDITIVE_TRANSPARENCY = new RenderStateShard.TransparencyStateShard(
 			"thaumadds_additive_translucent_transparency",
 			() ->
@@ -34,7 +37,7 @@ public final class RenderTypesTA
 	{
 		RenderType.CompositeState state = RenderType.CompositeState
 				.builder()
-				.setShaderState(RenderType.RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
+				.setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER_NODISCARD)
 				.setTextureState(new RenderStateShard.TextureStateShard(texture, false, false))
 				.setTransparencyState(ADDITIVE_TRANSPARENCY)
 				.setCullState(RenderStateShard.NO_CULL)
@@ -48,7 +51,7 @@ public final class RenderTypesTA
 	{
 		RenderType.CompositeState state = RenderType.CompositeState
 				.builder()
-				.setShaderState(RenderType.RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
+				.setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER_NODISCARD)
 				.setTextureState(new RenderStateShard.TextureStateShard(texture, true, false))
 				.setTransparencyState(ADDITIVE_TRANSPARENCY)
 				.setCullState(RenderStateShard.NO_CULL)
@@ -62,7 +65,7 @@ public final class RenderTypesTA
 	{
 		RenderType.CompositeState state = RenderType.CompositeState
 				.builder()
-				.setShaderState(RenderType.RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
+				.setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER_NODISCARD)
 				.setTextureState(new RenderStateShard.TextureStateShard(texture, true, false))
 				.setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
 				.setCullState(RenderStateShard.NO_CULL)
