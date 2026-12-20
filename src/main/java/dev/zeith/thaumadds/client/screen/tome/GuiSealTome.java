@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.zeith.thaumadds.api.seal.SealCombination;
 import dev.zeith.thaumadds.client.screen.flowgui.GuiAspectListObject;
+import dev.zeith.thaumadds.util.AspectUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
@@ -50,7 +51,7 @@ public class GuiSealTome
 			if(c != 0) return c;
 			for(int i = 0; i < sa.size(); i++)
 			{
-				c = compareSlot(sa.get(i), sb.get(i));
+				c = AspectUtil.compareAspects(sa.get(i), sb.get(i));
 				if(c != 0) return c;
 			}
 			return 0;
@@ -70,25 +71,6 @@ public class GuiSealTome
 			}
 		}
 		return this;
-	}
-	
-	private static int compareSlot(List<Holder<IAspect>> a, List<Holder<IAspect>> b)
-	{
-		var ha = bestOption(a);
-		var hb = bestOption(b);
-		boolean pa = ha.value().isPrimal();
-		boolean pb = hb.value().isPrimal();
-		if(pa != pb) return pa ? -1 : 1;
-		return ha.value().tag().compareTo(hb.value().tag());
-	}
-	
-	private static Holder<IAspect> bestOption(List<Holder<IAspect>> options)
-	{
-		Holder<IAspect> best = null;
-		for(Holder<IAspect> h : options)
-			if(best == null || (best.value().isPrimal() != h.value().isPrimal() ? h.value().isPrimal() : h.value().tag().compareTo(best.value().tag()) < 0))
-				best = h;
-		return best;
 	}
 	
 	public boolean canTurnLeft()

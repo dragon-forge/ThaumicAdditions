@@ -26,6 +26,8 @@ public class AspectUtil
 {
 	public static final int WILDCARD = Short.MAX_VALUE;
 	
+	public static final Comparator<Holder<IAspect>> ASPECT_COMPARATOR = AspectUtil::compareAspect;
+	
 	public static final Codec<AspectList> ASPECT_AS_MAP_CODEC = ExtraCodecs
 			.strictUnboundedMap(RegistryFixedCodec.create(IAspect.REGISTRY_KEY), Codec.INT)
 			.xmap(map ->
@@ -162,5 +164,27 @@ public class AspectUtil
 		var rl = Resources.locationOrNull(nbt.getString(key));
 		if(rl == null) return null;
 		return provider.holder(ResourceKey.create(IAspect.REGISTRY_KEY, rl)).orElse(null);
+	}
+	
+	public static int compareAspects(List<Holder<IAspect>> a, List<Holder<IAspect>> b)
+	{
+		return compareAspect(bestAspectOption(a), bestAspectOption(b));
+	}
+	
+	public static int compareAspect(Holder<IAspect> ha, Holder<IAspect> hb)
+	{
+		boolean pa = ha.value().isPrimal();
+		boolean pb = hb.value().isPrimal();
+		if(pa != pb) return pa ? -1 : 1;
+		return ha.value().tag().compareTo(hb.value().tag());
+	}
+	
+	private static Holder<IAspect> bestAspectOption(List<Holder<IAspect>> options)
+	{
+		Holder<IAspect> best = null;
+		for(Holder<IAspect> h : options)
+			if(best == null || (best.value().isPrimal() != h.value().isPrimal() ? h.value().isPrimal() : h.value().tag().compareTo(best.value().tag()) < 0))
+				best = h;
+		return best;
 	}
 }

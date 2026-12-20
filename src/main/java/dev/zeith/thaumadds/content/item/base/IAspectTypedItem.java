@@ -10,7 +10,7 @@ import org.jetbrains.annotations.Nullable;
 import org.zeith.hammerlib.api.items.ITabItem;
 import org.zeith.hammerlib.event.listeners.TagsUpdateListener;
 
-import java.util.Set;
+import java.util.*;
 
 public interface IAspectTypedItem
 		extends ITabItem
@@ -27,8 +27,11 @@ public interface IAspectTypedItem
 		if(!allowedIn(tab)) return;
 		Registry<IAspect> aspectRegistry = TagsUpdateListener.getRegistryAccess().registry(IAspect.REGISTRY_KEY).orElse(null);
 		if(aspectRegistry == null) return;
-		for(Holder<IAspect> holder : aspectRegistry.asHolderIdMap())
-			items.add(forAspect(holder));
+		var idmap = aspectRegistry.asHolderIdMap();
+		List<Holder<IAspect>> aspects = new ArrayList<>(idmap.size());
+		for(Holder<IAspect> holder : idmap) aspects.add(holder);
+		aspects.sort(AspectUtil.ASPECT_COMPARATOR);
+		for(var holder : aspects) items.add(forAspect(holder));
 	}
 	
 	default ItemStack forAspect(Holder<IAspect> holder)
