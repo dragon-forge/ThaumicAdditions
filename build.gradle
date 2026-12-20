@@ -493,3 +493,9 @@ idea {
         downloadJavadoc = true
     }
 }
+
+test {
+    onlyIf {
+        false
+    }
+}

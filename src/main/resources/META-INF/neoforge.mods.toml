@@ -9,8 +9,7 @@ license = "https://zeith.dev/license/zsfl"
 	displayName="${mod_name}"
 	updateJSONURL="https://api.modrinth.com/updates/${modrinth_project}/forge_updates.json?neoforge=only"
 	displayURL="https://modrinth.com/mod/${modrinth_project}"
-	logoFile="${mod_id}.png"
-	credits="${mod_credits}"
+logoFile = "assets/thaumadds/textures/logo.png"
 	authors="${mod_authors}"
 	description='''${mod_description}'''
 
