@@ -22,7 +22,7 @@ public class GuiEssentiaMeterObject
 	private final ContainerEssentiaPistol menu;
 	
 	public int hoverAmount = -1;
-	public float hoverFraction = -1F;
+	public float hoverFraction = -1.0F;
 	
 	public GuiEssentiaMeterObject(String name, ContainerEssentiaPistol menu)
 	{
@@ -47,7 +47,7 @@ public class GuiEssentiaMeterObject
 			hoverAmount = Math.clamp(Math.round(MAX_PAYLOAD * hoverFraction), 1, 32);
 		} else
 		{
-			hoverFraction = -1F;
+			hoverFraction = -1.0F;
 			hoverAmount = -1;
 		}
 		
@@ -59,7 +59,7 @@ public class GuiEssentiaMeterObject
 			RenderSystem.enableBlend();
 			int f = colorFor(fill, 255);
 			float r = ColorHelper.getRed(f), g = ColorHelper.getGreen(f), b = ColorHelper.getBlue(f);
-			gfx.setColor(r, g, b, 1F);
+			gfx.setColor(r, g, b, 1.0F);
 			gfx.blit(TEX, 2, height - fh, 176, height - fh, 8, fh);
 			gfx.blit(TEX, 2, height - fh, 0, 248, time, 8, fh, 256, 256);
 		}

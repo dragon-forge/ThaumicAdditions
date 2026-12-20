@@ -91,7 +91,7 @@ public class SealGlobeHudOverlay
 		pose.pushPose();
 		
 		appear = (float) MoLangEasing.easeInOutElastic(0, 1, appear);
-		float offset = (1.0F - appear) * 12F;
+		float offset = (1.0F - appear) * 12.0F;
 		gui.rightHeight += 16 - Math.round(offset);
 		
 		pose.translate(gfx.guiWidth() / 2 + 50, gfx.guiHeight() - gui.rightHeight + 9, -350);
@@ -102,7 +102,7 @@ public class SealGlobeHudOverlay
 			ISealEntity seal = lastGoodSeal.get();
 			if(seal != null)
 			{
-//				gfx.fill(0, 0, ourWidth, 16, FastColor.ARGB32.color(Math.round(appear * 255F), 0xFFFFFF));
+//				gfx.fill(0, 0, ourWidth, 16, FastColor.ARGB32.color(Math.round(appear * 255.0F), 0xFFFFFF));
 				drawSealSymbols(gfx, seal.maxSymbols(), i -> seal.getSymbol(i).orElse(null), appear);
 			}
 		} else lastGoodSeal = EMPTY;

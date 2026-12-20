@@ -43,12 +43,12 @@ public class ArmorEffect
 	
 	public void onEffectEnabled(Player player, ItemStack armorStack)
 	{
-		player.playSound(SoundsTA.CLICKING.value(), 0.5F, 1F);
+		player.playSound(SoundsTA.CLICKING.value(), 0.5F, 1.0F);
 	}
 	
 	public void onEffectDisabled(Player player, ItemStack armorStack)
 	{
-		player.playSound(SoundsTA.CLICKING.value(), 0.5F, 1F);
+		player.playSound(SoundsTA.CLICKING.value(), 0.5F, 1.0F);
 	}
 	
 	public void addAttributes(IAttributeRegistry registry)

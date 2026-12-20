@@ -39,7 +39,7 @@ public class ISTEREssentiaPistol
 		PoseStack.Pose pose = pPoseStack.last();
 		
 		float x0 = 0.475F;
-		float y0 = 0F;
+		float y0 = 0.0F;
 		float z0 = 0.495F;
 		
 		float x1 = 0.56F;

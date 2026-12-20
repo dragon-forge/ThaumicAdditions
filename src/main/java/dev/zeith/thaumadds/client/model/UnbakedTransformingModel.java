@@ -19,8 +19,8 @@ public class UnbakedTransformingModel
 		implements IUnbakedGeometry<UnbakedTransformingModel>
 {
 	protected BlockModel model;
-	protected float scale = 1F;
-	protected Vector3f origin = new Vector3f(0.5F, 0F, 0.5F);
+	protected float scale = 1.0F;
+	protected Vector3f origin = new Vector3f(0.5F, 0.0F, 0.5F);
 	protected Set<Direction> cullFaces = EnumSet.noneOf(Direction.class);
 	
 	public UnbakedTransformingModel(JsonObject obj, JsonDeserializationContext context)

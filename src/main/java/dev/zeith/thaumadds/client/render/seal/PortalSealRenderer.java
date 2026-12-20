@@ -127,7 +127,7 @@ public class PortalSealRenderer
 				{
 					renderWorldToImage(seal.getOrientedGlobalPos(), effect.currentlyLinkedRemote, radius * scale);
 					
-					viewSpin = 100F * (portalPlaneRotation(seal.getSealDirection()) + Mth.DEG_TO_RAD * 0);
+					viewSpin = 100.0F * (portalPlaneRotation(seal.getSealDirection()) + Mth.DEG_TO_RAD * 0);
 					output = buffers.getBuffer(RenderTypesTA.entityTranslucentBlur(PORTAL_WORLD_VIEW_TEXTURE));
 					TESRArcaneSeal.renderSealPlaneMirrored(
 							viewSpin, pose, output, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
@@ -227,7 +227,7 @@ public class PortalSealRenderer
 				remoteCameraWorld.getTranslation(new Vector3f());
 		
 		float near = 0.01F;
-		float far = 256F;
+		float far = 256.0F;
 		
 		Matrix4f mvMatrix = createPortalView(
 				M_dest,
@@ -237,8 +237,8 @@ public class PortalSealRenderer
 		Matrix4f projection = createPortalProjection(
 				M_dest,
 				mvMatrix,
-				radius * 2F,
-				radius * 2F,
+				radius * 2.0F,
+				radius * 2.0F,
 				near,
 				far
 		);
@@ -310,12 +310,12 @@ public class PortalSealRenderer
 		
 		var bb = new BufferBuilder(
 				new ByteBufferBuilder(256), VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_TEX);
-		bb.addVertex(-1F, -1F, 0F).setUv(0F, 0F);
-		bb.addVertex(1F, -1F, 0F).setUv(1F, 0F);
-		bb.addVertex(1F, 1F, 0F).setUv(1F, 1F);
-		bb.addVertex(-1F, -1F, 0F).setUv(0F, 0F);
-		bb.addVertex(1F, 1F, 0F).setUv(1F, 1F);
-		bb.addVertex(-1F, 1F, 0F).setUv(0F, 1F);
+		bb.addVertex(-1.0F, -1.0F, 0.0F).setUv(0.0F, 0.0F);
+		bb.addVertex(1.0F, -1.0F, 0.0F).setUv(1.0F, 0.0F);
+		bb.addVertex(1.0F, 1.0F, 0.0F).setUv(1.0F, 1.0F);
+		bb.addVertex(-1.0F, -1.0F, 0.0F).setUv(0.0F, 0.0F);
+		bb.addVertex(1.0F, 1.0F, 0.0F).setUv(1.0F, 1.0F);
+		bb.addVertex(-1.0F, 1.0F, 0.0F).setUv(0.0F, 1.0F);
 		
 		var mesh = bb.build();
 		if(mesh == null) return;
@@ -442,7 +442,7 @@ public class PortalSealRenderer
 			case UP, NORTH -> Mth.PI;
 			case EAST -> Mth.HALF_PI;
 			case WEST -> -Mth.HALF_PI;
-			case DOWN, SOUTH -> 0F;
+			case DOWN, SOUTH -> 0.0F;
 		};
 	}
 }

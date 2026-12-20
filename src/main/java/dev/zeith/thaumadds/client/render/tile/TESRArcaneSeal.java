@@ -51,11 +51,11 @@ public class TESRArcaneSeal
 		stack.translate(0.5F, 0.5F, 0.5F);
 		switch(direction)
 		{
-			case DOWN -> stack.mulPose(Axis.XP.rotationDegrees(180F));
-			case NORTH -> stack.mulPose(Axis.XP.rotationDegrees(-90F));
-			case SOUTH -> stack.mulPose(Axis.XP.rotationDegrees(90F));
-			case WEST -> stack.mulPose(Axis.ZP.rotationDegrees(90F));
-			case EAST -> stack.mulPose(Axis.ZP.rotationDegrees(-90F));
+			case DOWN -> stack.mulPose(Axis.XP.rotationDegrees(180.0F));
+			case NORTH -> stack.mulPose(Axis.XP.rotationDegrees(-90.0F));
+			case SOUTH -> stack.mulPose(Axis.XP.rotationDegrees(90.0F));
+			case WEST -> stack.mulPose(Axis.ZP.rotationDegrees(90.0F));
+			case EAST -> stack.mulPose(Axis.ZP.rotationDegrees(-90.0F));
 			case UP -> {}
 		}
 		stack.translate(-0.5F, -0.5F, -0.5F);
@@ -68,10 +68,10 @@ public class TESRArcaneSeal
 		pose.mulPose(Axis.YP.rotation(spin * 0.01F));
 		PoseStack.Pose last = pose.last();
 		float half = radius * 0.5F;
-		vertex(buf, last, -half, y, -half, 0F, 0F, lighting, overlay, color);
-		vertex(buf, last, -half, y, half, 0F, 1F, lighting, overlay, color);
-		vertex(buf, last, half, y, half, 1F, 1F, lighting, overlay, color);
-		vertex(buf, last, half, y, -half, 1F, 0F, lighting, overlay, color);
+		vertex(buf, last, -half, y, -half, 0.0F, 0.0F, lighting, overlay, color);
+		vertex(buf, last, -half, y, half, 0.0F, 1.0F, lighting, overlay, color);
+		vertex(buf, last, half, y, half, 1.0F, 1.0F, lighting, overlay, color);
+		vertex(buf, last, half, y, -half, 1.0F, 0.0F, lighting, overlay, color);
 		pose.popPose();
 	}
 	
@@ -82,10 +82,10 @@ public class TESRArcaneSeal
 		pose.mulPose(Axis.YP.rotation(spin * 0.01F));
 		PoseStack.Pose last = pose.last();
 		float half = radius * 0.5F;
-		vertex(buf, last, -half, y, -half, 1F, 0F, lighting, overlay, color);
-		vertex(buf, last, -half, y, half, 1F, 1F, lighting, overlay, color);
-		vertex(buf, last, half, y, half, 0F, 1F, lighting, overlay, color);
-		vertex(buf, last, half, y, -half, 0F, 0F, lighting, overlay, color);
+		vertex(buf, last, -half, y, -half, 1.0F, 0.0F, lighting, overlay, color);
+		vertex(buf, last, -half, y, half, 1.0F, 1.0F, lighting, overlay, color);
+		vertex(buf, last, half, y, half, 0.0F, 1.0F, lighting, overlay, color);
+		vertex(buf, last, half, y, -half, 0.0F, 0.0F, lighting, overlay, color);
 		pose.popPose();
 	}
 	
@@ -174,6 +174,6 @@ public class TESRArcaneSeal
 		   .setUv(u, v)
 		   .setOverlay(overlay)
 		   .setLight(lighting)
-		   .setNormal(pose, 0F, 1F, 0F);
+		   .setNormal(pose, 0.0F, 1.0F, 0.0F);
 	}
 }

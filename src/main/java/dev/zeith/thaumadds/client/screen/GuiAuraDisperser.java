@@ -59,8 +59,8 @@ public class GuiAuraDisperser
 		int rgb = tile.aspectColor;
 		int red = ColorHelper.interpolate(rgb, 0xFF0000, 0.5F);
 		float hit = prevHit + (this.hit - prevHit) * partialTime;
-		if(hit > 6) rgb = ColorHelper.interpolate(rgb, red, 1 - (hit - 6) / 2F);
-		else if(hit > 0) rgb = ColorHelper.interpolate(rgb, red, hit / 6F);
+		if(hit > 6) rgb = ColorHelper.interpolate(rgb, red, 1 - (hit - 6) / 2.0F);
+		else if(hit > 0) rgb = ColorHelper.interpolate(rgb, red, hit / 6.0F);
 		tint = FastColor.ARGB32.opaque(rgb);
 		
 		super.render(pose, mouseX, mouseY, partialTime);

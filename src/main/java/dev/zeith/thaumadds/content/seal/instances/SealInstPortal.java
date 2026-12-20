@@ -193,9 +193,9 @@ public class SealInstPortal
 		if(holeSize != targetHoleSize)
 			holeSize = targetHoleSize > holeSize ? holeSize + 1 : holeSize - 1;
 		if(holeSize == 0 && prevHoleSize > 0)
-			seal.playSound(SoundsTA.PORTAL_CLOSE, 0.5F, 1F);
+			seal.playSound(SoundsTA.PORTAL_CLOSE, 0.5F, 1.0F);
 		else if(prevHoleSize == 0 && holeSize > 0)
-			seal.playSound(SoundsTA.PORTAL_OPEN, 0.5F, 1F);
+			seal.playSound(SoundsTA.PORTAL_OPEN, 0.5F, 1.0F);
 	}
 	
 	public float getHoleSize(float partialTicks)
@@ -286,12 +286,12 @@ public class SealInstPortal
 		if(cooldown > 0 || !checkCondition())
 			return false;
 		var face = seal.getSealDirection();
-		float spreadNegX = face.getAxis() != Axis.X ? 1 : face == Direction.WEST ? 1F : 0;
-		float spreadNegY = face.getAxis() != Axis.Y ? 1 : face == Direction.DOWN ? 1F : 0;
-		float spreadNegZ = face.getAxis() != Axis.Z ? 1 : face == Direction.NORTH ? 1F : 0;
-		float spreadPosX = face.getAxis() != Axis.X ? 1 : face == Direction.EAST ? 1F : 0;
-		float spreadPosY = face.getAxis() != Axis.Y ? 1 : face == Direction.UP ? 1F : 0;
-		float spreadPosZ = face.getAxis() != Axis.Z ? 1 : face == Direction.SOUTH ? 1F : 0;
+		float spreadNegX = face.getAxis() != Axis.X ? 1 : face == Direction.WEST ? 1.0F : 0;
+		float spreadNegY = face.getAxis() != Axis.Y ? 1 : face == Direction.DOWN ? 1.0F : 0;
+		float spreadNegZ = face.getAxis() != Axis.Z ? 1 : face == Direction.NORTH ? 1.0F : 0;
+		float spreadPosX = face.getAxis() != Axis.X ? 1 : face == Direction.EAST ? 1.0F : 0;
+		float spreadPosY = face.getAxis() != Axis.Y ? 1 : face == Direction.UP ? 1.0F : 0;
+		float spreadPosZ = face.getAxis() != Axis.Z ? 1 : face == Direction.SOUTH ? 1.0F : 0;
 		var pos = seal.getSealPos();
 		var viewArea = new AABB(pos.getX() - spreadNegX, pos.getY() - spreadNegY, pos.getZ() - spreadNegZ, pos.getX() + spreadPosX + 1, pos.getY() + spreadPosY + 1, pos.getZ() + spreadPosZ + 1);
 		return !seal.getSealLevel().getEntitiesOfClass(Entity.class, viewArea, e -> !e.getType().is(TagsTA.EntityTypes.PORTAL_SEAL_BLOCKLIST)

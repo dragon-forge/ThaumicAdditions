@@ -129,7 +129,7 @@ public class EntityMithminiteScythe
 	public float getAlpha(float partialTime)
 	{
 		int maxAge = getMaxAge();
-		if(maxAge == 0) return 0F;
+		if(maxAge == 0) return 0.0F;
 		return Mth.clamp((maxAge - tickCount - partialTime) / 15.0F, 0.0F, 1.0F);
 	}
 	
@@ -158,7 +158,7 @@ public class EntityMithminiteScythe
 	
 	public void fx()
 	{
-		boolean disappear = getAlpha(0F) < 1F;
+		boolean disappear = getAlpha(0.0F) < 1.0F;
 		
 		if(disappear || tickCount % 2 == 0)
 		{

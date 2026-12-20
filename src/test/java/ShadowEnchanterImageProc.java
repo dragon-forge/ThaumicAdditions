@@ -77,7 +77,7 @@ public class ShadowEnchanterImageProc
 		BufferedImage main = resize(input, OUTPUT_SIZE, OUTPUT_SIZE);
 		
 		// 9. Reduce outline opacity by 50%.
-		outline = multiplyAlpha(outline, 0.5f);
+		outline = multiplyAlpha(outline, 0.5F);
 		
 		// 10. Duplicate main 4 times and merge.
 		main = duplicateAndMerge(main, 4);
@@ -241,11 +241,11 @@ public class ShadowEnchanterImageProc
 			{
 				int argb = image.getRGB(x, y);
 				
-				float a = ((argb >>> 24) & 255) / 255f;
+				float a = ((argb >>> 24) & 255) / 255.0F;
 				
-				pixels[0][y][x] = ((argb >>> 16) & 255) / 255f * a;
-				pixels[1][y][x] = ((argb >>> 8) & 255) / 255f * a;
-				pixels[2][y][x] = (argb & 255) / 255f * a;
+				pixels[0][y][x] = ((argb >>> 16) & 255) / 255.0F * a;
+				pixels[1][y][x] = ((argb >>> 8) & 255) / 255.0F * a;
+				pixels[2][y][x] = (argb & 255) / 255.0F * a;
 				pixels[3][y][x] = a;
 			}
 		

@@ -80,8 +80,8 @@ public record ScaledBakedModel(
 	
 	private List<BakedQuad> transform(List<BakedQuad> source)
 	{
-		if(scale == 1F) return List.copyOf(source);
-		Vector3f shift = new Vector3f(origin).mul(1F - scale);
+		if(scale == 1.0F) return List.copyOf(source);
+		Vector3f shift = new Vector3f(origin).mul(1.0F - scale);
 		Transformation transform = new Transformation(shift, null, new Vector3f(scale), null);
 		return QuadTransformers.applying(transform).process(source);
 	}

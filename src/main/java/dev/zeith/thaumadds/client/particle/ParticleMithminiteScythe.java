@@ -22,7 +22,7 @@ public class ParticleMithminiteScythe
 		zd = (random.nextDouble() - random.nextDouble()) * 0.15;
 		
 		this.friction = 0.98F;
-		this.gravity = 0F;
+		this.gravity = 0.0F;
 		
 		this.lifetime = (int) (8.0 / (random.nextDouble() * 0.8 + 0.2));
 		
@@ -45,8 +45,8 @@ public class ParticleMithminiteScythe
 	@Override
 	public void render(VertexConsumer pBuffer, Camera pRenderInfo, float pPartialTicks)
 	{
-		alpha = 1F - Math.min(1F, (age + pPartialTicks) / (float) lifetime);
-		roll = oRoll = (System.currentTimeMillis() + hashCode()) % (lifetime * 50L + 100L) / 1000F;
+		alpha = 1.0F - Math.min(1.0F, (age + pPartialTicks) / (float) lifetime);
+		roll = oRoll = (System.currentTimeMillis() + hashCode()) % (lifetime * 50L + 100L) / 1000.0F;
 		super.render(pBuffer, pRenderInfo, pPartialTicks);
 	}
 	

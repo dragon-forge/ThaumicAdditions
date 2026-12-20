@@ -91,7 +91,7 @@ public class SealInstHarvestCrops
 		
 		for(var drop : drops)
 			if(!drop.isEmpty())
-				level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5D, pos.getY() + 0.2D, pos.getZ() + 0.5D, drop));
+				level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.2, pos.getZ() + 0.5, drop));
 	}
 	
 	public boolean tryReplant(ServerLevel level, ItemStack it, BlockPos cropPos)
