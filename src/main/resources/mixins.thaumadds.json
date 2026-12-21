@@ -18,7 +18,6 @@
     "thaumaturge.block.BlockCrystalMixin",
     "thaumaturge.block.BlockNitorMixin",
     "thaumaturge.block.MagicPlantBlockMixin",
-    "thaumaturge.client.ArmorTrimColorsMixin",
     "thaumaturge.tile.BlockEntitySmelterAccessor",
     "thaumaturge.tile.BlockEntitySmelterMixin"
   ],
@@ -26,7 +25,9 @@
     "client.AspectCaelesMixin",
     "client.PlyerRendererMixin",
     "client.RecipeDisplayWidgetMixin",
+    "thaumaturge.client.ArmorTrimColorsMixin",
     "thaumaturge.client.GogglesWorldOverlayMixin",
+    "thaumaturge.client.SanityHudOverlayMixin",
     "thaumaturge.client.ThaumometerAspectOverlayMixin",
     "thaumaturge.client.ThaumometerClientHandlerMixin",
     "thaumaturge.client.ThaumometerHandRendererMixin",

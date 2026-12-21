@@ -53,6 +53,10 @@ public interface ArmorEffectsTA
 	ArmorEffect SEAL_GLOBE_UPGRADE = new ArmorEffectComponent<>(DataComponentsTA.SEAL_GLOBE_UPGRADE, enabled -> enabled ? Unit.INSTANCE : null)
 			.withDescriptionId("item.thaumadds.seal_globe");
 	
+	@RegistryName("sanity_checker")
+	ArmorEffect SANITY_CHECKER = new ArmorEffect()
+			.withDescriptionId("item.thaumaturge.sanity_checker");
+	
 	@RegistryName("goggles_upgrade")
 	ArmorEffect GOGGLES_UPGRADE = new ArmorEffectComponent<>(TTDataComponents.GOGGLES_UPGRADE, enabled -> enabled ? Unit.INSTANCE : null)
 			.withDescriptionId("item.thaumaturge.goggles_revealing");

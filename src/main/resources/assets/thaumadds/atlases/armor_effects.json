@@ -12,6 +12,11 @@
     },
     {
       "type": "single",
+      "resource": "thaumaturge:item/sanity_checker",
+      "sprite": "thaumadds:sanity_checker"
+    },
+    {
+      "type": "single",
       "resource": "thaumadds:item/seal_globe",
       "sprite": "thaumadds:seal_globe_upgrade"
     }
