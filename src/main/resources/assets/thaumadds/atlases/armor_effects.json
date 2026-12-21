@@ -19,6 +19,11 @@
       "type": "single",
       "resource": "thaumadds:item/seal_globe",
       "sprite": "thaumadds:seal_globe_upgrade"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/elytra",
+      "sprite": "thaumadds:elytra"
     }
   ]
 }

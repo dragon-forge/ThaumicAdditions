@@ -36,8 +36,9 @@ public interface ArmorEffectsTA
 	@RegistryName("negate_fov_changes")
 	ArmorEffect NEGATE_FOV_CHANGES = new ArmorEffect();
 	
-	@RegistryName("adaminite_flight")
-	ArmorEffect ADAMINITE_FLIGHT = new ArmorEffect();
+	@RegistryName("elytra")
+	ArmorEffect ELYTRA = new ArmorEffect()
+			.withDescriptionId("item.minecraft.elytra");
 	
 	@RegistryName("adaminite_vampirism")
 	ArmorEffect ADAMINITE_VAMPIRISM = createVampirism(0.1F)

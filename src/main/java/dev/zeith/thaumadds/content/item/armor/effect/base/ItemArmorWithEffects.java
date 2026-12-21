@@ -1,5 +1,6 @@
 package dev.zeith.thaumadds.content.item.armor.effect.base;
 
+import dev.zeith.thaumadds.init.ArmorEffectsTA;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.*;
@@ -35,6 +36,22 @@ public abstract class ItemArmorWithEffects
 	public ItemArmorWithEffects(ArmorMaterial pMaterial, Type pType, Properties pProperties)
 	{
 		this(Holder.direct(pMaterial), pType, pProperties);
+	}
+	
+	@Override
+	public boolean elytraFlightTick(ItemStack stack, LivingEntity entity, int flightTicks)
+	{
+		if(type != Type.CHESTPLATE)
+			return super.elytraFlightTick(stack, entity, flightTicks);
+		return ArmorEffectManager.isActive(stack, ArmorEffectsTA.ELYTRA);
+	}
+	
+	@Override
+	public boolean canElytraFly(ItemStack stack, LivingEntity entity)
+	{
+		if(type != Type.CHESTPLATE)
+			return super.canElytraFly(stack, entity);
+		return ArmorEffectManager.isActive(stack, ArmorEffectsTA.ELYTRA);
 	}
 	
 	protected EquipmentSlotGroup slotGroupFromArmorPiece(Type type)
