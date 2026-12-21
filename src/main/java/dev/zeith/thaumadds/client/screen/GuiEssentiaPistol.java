@@ -1,7 +1,7 @@
 package dev.zeith.thaumadds.client.screen;
 
 import dev.zeith.thaumadds.InfoTA;
-import dev.zeith.thaumadds.client.screen.flowgui.GuiEssentiaMeterObject;
+import dev.zeith.thaumadds.client.screen.flowgui.*;
 import dev.zeith.thaumadds.content.container.ContainerEssentiaPistol;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
@@ -27,6 +27,7 @@ public class GuiEssentiaPistol
 	protected void init()
 	{
 		super.init();
+		FlowguiHelper.applyTags(root);
 		
 		var meterArea = root.findByNameIgnoreCase("meter_area");
 		if(meterArea != null)

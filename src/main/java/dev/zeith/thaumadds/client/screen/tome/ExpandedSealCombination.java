@@ -7,10 +7,16 @@ import net.minecraft.core.*;
 
 import java.util.*;
 
-public record ExpandedSealCombination(List<List<Holder<IAspect>>> symbols, SealCombination combo)
+public record ExpandedSealCombination(List<List<Holder<IAspect>>> symbols, Holder<SealCombination> holder)
 {
-	public static ExpandedSealCombination expand(RegistryAccess registries, SealCombination combo)
+	public SealCombination combo()
 	{
+		return holder.value();
+	}
+	
+	public static ExpandedSealCombination expand(RegistryAccess registries, Holder<SealCombination> holder)
+	{
+		var combo = holder.value();
 		List<List<Holder<IAspect>>> symbols = new ArrayList<>();
 		for(TagOrEntryOrWildcard<IAspect> symbol : combo.symbols())
 		{
@@ -18,6 +24,6 @@ public record ExpandedSealCombination(List<List<Holder<IAspect>>> symbols, SealC
 			for(Holder<IAspect> h : symbol.getAll(registries)) alts.add(h);
 			symbols.add(alts);
 		}
-		return new ExpandedSealCombination(Collections.unmodifiableList(symbols), combo);
+		return new ExpandedSealCombination(Collections.unmodifiableList(symbols), holder);
 	}
 }

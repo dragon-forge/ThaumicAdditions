@@ -84,6 +84,7 @@ public class GuiShadowEnchanter
 		int prevScrollA = aspectBrowser != null ? aspectBrowser.skipRows : 0;
 		int prevScrollE = enchBrowser != null ? enchBrowser.skipRows : 0;
 		super.init();
+		FlowguiHelper.applyTags(root);
 		
 		aspectBrowser = Objects.requireNonNull(root.findByNameIgnoreCase("aspect_browser", GuiAspectListObject.class), "Could not find aspect_browser");
 		aspectBrowser.skipRows = prevScrollA;

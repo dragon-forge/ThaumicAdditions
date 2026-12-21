@@ -4,14 +4,13 @@ import com.leclowndu93150.thaumaturge.api.aspect.*;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.zeith.thaumadds.api.seal.SealCombination;
-import dev.zeith.thaumadds.client.screen.flowgui.GuiAspectListObject;
+import dev.zeith.thaumadds.client.screen.flowgui.*;
 import dev.zeith.thaumadds.util.AspectUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
-import org.zeith.hammerlib.client.flowgui.GuiObject;
 import org.zeith.hammerlib.client.flowgui.reader.XmlFlowgui;
 import org.zeith.hammerlib.client.screen.FlowguiSimpleScreen;
 
@@ -31,6 +30,7 @@ public class GuiSealTome
 	public byte scrollCooldown;
 	
 	public int page, pages;
+	public boolean advanced;
 	public TomePage left = TomePage.EMPTY;
 	public TomePage right = TomePage.EMPTY;
 	
@@ -40,7 +40,7 @@ public class GuiSealTome
 		this.level = level;
 		combinations = new ArrayList<>();
 		var regs = level.registryAccess();
-		for(var v : level.registryAccess().registryOrThrow(SealCombination.REGISTRY_KEY))
+		for(var v : level.registryAccess().registryOrThrow(SealCombination.REGISTRY_KEY).asHolderIdMap())
 			combinations.add(ExpandedSealCombination.expand(regs, v));
 		
 		combinations.sort((a, b) ->
@@ -108,12 +108,7 @@ public class GuiSealTome
 				browsers.add(g);
 		});
 		
-		for(GuiObject g : root.select(".size-from-children"))
-			g.sizeContainChildren();
-		for(GuiObject g : root.select(".centered"))
-			g.centerInParent();
-		for(GuiObject g : root.select(".right"))
-			g.rightInParent();
+		FlowguiHelper.applyTags(root);
 	}
 	
 	@Override
@@ -138,6 +133,7 @@ public class GuiSealTome
 	{
 		page = 1 + viewOffset / 2 * 2;
 		pages = combinations.size();
+		advanced = minecraft.options.advancedItemTooltips;
 		
 		int off = viewOffset;
 		if(off < pages) left = TomePage.create(level, combinations.get(off), scroll);
@@ -210,21 +206,23 @@ public class GuiSealTome
 	
 	public static class TomePage
 	{
-		public static final TomePage EMPTY = new TomePage(AspectList.EMPTY, AspectList.EMPTY, AspectList.EMPTY, 0, Component.empty());
+		public static final TomePage EMPTY = new TomePage(AspectList.EMPTY, AspectList.EMPTY, AspectList.EMPTY, 0, Component.empty(), Component.empty());
 		
 		public final AspectList first;
 		public final AspectList second;
 		public final AspectList third;
 		public final int count;
 		public final Component description;
+		public final Component id;
 		
-		public TomePage(AspectList first, AspectList second, AspectList third, int count, Component description)
+		public TomePage(AspectList first, AspectList second, AspectList third, int count, Component description, Component id)
 		{
 			this.first = first;
 			this.second = second;
 			this.third = third;
 			this.count = count;
 			this.description = description;
+			this.id = id;
 		}
 		
 		public static TomePage create(Level level, ExpandedSealCombination combo, long scroll)
@@ -244,7 +242,7 @@ public class GuiSealTome
 //			fs.lastCombination = Holder.direct(combo.combo());
 //			fs.refreshRuntime();
 //			SealRuntime rt = fs.getRuntime();
-			return new TomePage(list[0], list[1], list[2], count, Component.translatable(combo.combo().tomeDescription()));
+			return new TomePage(list[0], list[1], list[2], count, Component.translatable(combo.combo().tomeDescription()), Component.literal(combo.holder().getKey().location().toString()));
 		}
 	}
 }

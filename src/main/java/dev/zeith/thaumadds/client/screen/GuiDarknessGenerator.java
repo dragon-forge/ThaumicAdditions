@@ -1,5 +1,6 @@
 package dev.zeith.thaumadds.client.screen;
 
+import dev.zeith.thaumadds.client.screen.flowgui.FlowguiHelper;
 import dev.zeith.thaumadds.content.container.ContainerDarknessGenerator;
 import dev.zeith.thaumadds.content.tile.TileDarknessGenerator;
 import net.minecraft.client.gui.GuiGraphics;
@@ -20,6 +21,13 @@ public class GuiDarknessGenerator
 	public GuiDarknessGenerator(ContainerDarknessGenerator ctr, Inventory playerInv, Component name)
 	{
 		super(ctr, playerInv, name);
+	}
+	
+	@Override
+	protected void init()
+	{
+		super.init();
+		FlowguiHelper.applyTags(root);
 	}
 	
 	@Override

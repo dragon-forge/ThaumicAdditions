@@ -1,7 +1,7 @@
 package dev.zeith.thaumadds.client.screen;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
-import dev.zeith.thaumadds.client.screen.flowgui.GuiAspectListObject;
+import dev.zeith.thaumadds.client.screen.flowgui.*;
 import dev.zeith.thaumadds.content.container.ContainerCrystalBag;
 import dev.zeith.thaumadds.content.item.ItemCrystalBag;
 import dev.zeith.thaumadds.init.SoundsTA;
@@ -56,6 +56,8 @@ public class GuiCrystalBag
 		aspectBrowser.onClick = (inst, btn) -> Network.sendToServer(new C2SPacketCrystalBagAspectClick(inst != null ? inst.aspect().getKey() : null, hasShiftDown(), btn));
 		aspectBrowser.skipRows = prevScroll;
 		aspectBrowser.onPostRender((partialTime, mouse) -> browser_hovered = aspectBrowser.isHoveredOver());
+		
+		FlowguiHelper.applyTags(root);
 		
 		resortAspects();
 		

@@ -3,6 +3,7 @@ package dev.zeith.thaumadds.client.screen;
 import com.google.common.base.MoreObjects;
 import com.leclowndu93150.thaumaturge.registry.*;
 import dev.zeith.thaumadds.api.aspect.AspectUnit;
+import dev.zeith.thaumadds.client.screen.flowgui.FlowguiHelper;
 import dev.zeith.thaumadds.content.container.ContainerGrowthChamber;
 import dev.zeith.thaumadds.content.tile.*;
 import dev.zeith.thaumadds.init.BlocksTA;
@@ -46,6 +47,7 @@ public class GuiGrowthChamber
 	protected void init()
 	{
 		super.init();
+		FlowguiHelper.applyTags(root);
 		
 		var viewport = MoreObjects.firstNonNull(root.findByNameIgnoreCase("viewport"), new GuiObject("empty"));
 		float w = viewport.getUnscaledWidth(), h = viewport.getUnscaledHeight();
