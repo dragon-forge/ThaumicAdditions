@@ -11,12 +11,15 @@ import dev.zeith.thaumadds.init.*;
 import lombok.AccessLevel;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.core.Holder;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.CropBlock;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import org.zeith.hammerlib.api.items.CreativeTab;
 import org.zeith.hammerlib.api.proxy.IProxy;
-import org.zeith.hammerlib.core.adapter.LanguageAdapter;
+import org.zeith.hammerlib.core.adapter.*;
 import org.zeith.hammerlib.proxy.HLConstants;
 import org.zeith.hammerlib.util.colors.ColorHelper;
 
@@ -41,6 +44,7 @@ public class ThaumicAdditions
 		modBus.addListener(ItemsTA::modifyComponents);
 		modBus.addListener(VoidElementalTools::modifyComponents);
 		modBus.addListener(EntitiesTA::registerAttributes);
+		modBus.addListener(this::registerPlantables);
 		LanguageAdapter.registerMod(InfoTA.MOD_ID);
 		PROXY.setup(modBus);
 		
@@ -133,5 +137,12 @@ public class ThaumicAdditions
 			e.setRadiusBase(radBase);
 			e.setRadiusFlicker(radFlicker);
 		}
+	}
+	
+	public void registerPlantables(FMLLoadCompleteEvent e)
+	{
+		for(Item it : BuiltInRegistries.ITEM)
+			if(it instanceof BlockItem bi && bi.getBlock() instanceof CropBlock)
+				TagAdapter.bind(TagsTA.Items.PLANTABLE, it);
 	}
 }

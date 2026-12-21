@@ -80,7 +80,7 @@ public class GuiSealTome
 	
 	public boolean canTurnRight()
 	{
-		return viewOffset < combinations.size() - 1;
+		return viewOffset < combinations.size() - 2;
 	}
 	
 	public void turnLeft()
@@ -136,10 +136,15 @@ public class GuiSealTome
 	
 	protected void updatePages()
 	{
-		page = 1 + viewOffset - viewOffset % 2;
+		page = 1 + viewOffset / 2 * 2;
 		pages = combinations.size();
-		left = TomePage.create(level, combinations.get(viewOffset), scroll);
-		if(viewOffset + 1 < combinations.size()) right = TomePage.create(level, combinations.get(viewOffset + 1), scroll);
+		
+		int off = viewOffset;
+		if(off < pages) left = TomePage.create(level, combinations.get(off), scroll);
+		else left = TomePage.EMPTY;
+		
+		++off;
+		if(off < pages) right = TomePage.create(level, combinations.get(off), scroll);
 		else right = TomePage.EMPTY;
 	}
 	

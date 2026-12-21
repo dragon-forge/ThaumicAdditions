@@ -9,10 +9,10 @@
     "thaumadds:till_soil": {
       "radius": 2,
       "interval": 5,
-      "on_work": "v.pollute += math.random_integer(1, 20) == 1"
+      "on_work": "v.flux += (math.random_integer(1, 20) == 1) * 0.1"
     },
     "thaumadds:modify_aura": {
-      "flux": "t.cached_pollution = v.pollute; v.pollute = 0; t.cached_pollution * 0.1",
+      "flux": "t.cached_flux = v.flux; v.flux = 0; t.cached_flux",
       "visible": true
     }
   }

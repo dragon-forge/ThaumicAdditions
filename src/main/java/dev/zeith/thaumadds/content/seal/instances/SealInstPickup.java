@@ -14,7 +14,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.zeith.hammeranims.api.animation.interp.Query;
 
@@ -104,22 +103,28 @@ public class SealInstPickup
 		
 		if(seal.isReceivingRedstone()) return;
 		
-		var behind = seal.getSealPos().relative(seal.getSealDirection().getOpposite());
-		
-		for(var face : Direction.values())
+		for(var e : findAllContainers(sl).entrySet())
 		{
-			var handler = sl.getCapability(Capabilities.ItemHandler.BLOCK, behind, face);
-			if(handler == null) continue;
+			var it = ie.getItem();
+			int prevCount = it.getCount();
+			var leftover = ItemHandlerHelper.insertItem(e.getValue(), it, false);
 			
-			var leftover = ItemHandlerHelper.insertItem(handler, ie.getItem(), false);
 			if(leftover.isEmpty())
 			{
 				ie.setItem(ItemStack.EMPTY);
 				lastPos = ie.getBoundingBox().getCenter();
-				depositPos = Vec3.atLowerCornerOf(behind);
+				depositPos = Vec3.atLowerCornerOf(e.getKey());
 				ie.discard();
 				onPickup.get();
 				return;
+			}
+			
+			if(leftover.getCount() < prevCount)
+			{
+				ie.setItem(leftover);
+				lastPos = ie.getBoundingBox().getCenter();
+				depositPos = Vec3.atLowerCornerOf(e.getKey());
+				onPickup.get();
 			}
 		}
 	}

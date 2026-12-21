@@ -67,7 +67,7 @@ public class ArmorEffectEvents
 	@SubscribeEvent
 	public static void onFarmlandTrample(BlockEvent.FarmlandTrampleEvent e)
 	{
-		if(e.getEntity() instanceof LivingEntity ent && !ent.isShiftKeyDown() && isWearingAny(ent, ArmorEffectsTA.FARMLAND_CARE))
+		if(e.getEntity() instanceof LivingEntity ent && isWearingAny(ent, ArmorEffectsTA.FARMLAND_CARE))
 			e.setCanceled(true);
 	}
 	

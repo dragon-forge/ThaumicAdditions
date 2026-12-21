@@ -31,6 +31,7 @@ public interface TagsTA
 		
 		TagKey<Item> VIS_SALT_TARGETS = tag("vis_salt_targets");
 		TagKey<Item> PHANTOM_INK_TARGETS = tag("phantom_ink_targets");
+		TagKey<Item> PLANTABLE = tag("plantable");
 		
 		private static TagKey<Item> tag(String name)
 		{

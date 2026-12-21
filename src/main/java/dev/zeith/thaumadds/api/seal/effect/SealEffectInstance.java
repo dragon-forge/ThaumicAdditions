@@ -9,6 +9,7 @@ import dev.zeith.thaumadds.util.molang.MoExpression;
 import dev.zeith.thaumadds.util.world.PosCursor;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.Entity;
@@ -16,9 +17,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.*;
 import org.zeith.hammeranims.api.animation.interp.Query;
 import org.zeith.hammerlib.api.io.IAutoNBTSerializable;
+
+import java.util.*;
 
 public abstract class SealEffectInstance<EFFECT>
 		implements IAutoNBTSerializable, ISealEffectInstanceBase
@@ -148,6 +153,34 @@ public abstract class SealEffectInstance<EFFECT>
 	public void entityInside(Entity entity) {}
 	
 	public void onUnload() {}
+	
+	protected IItemHandler findContainer(ServerLevel level)
+	{
+		var sealHolderPos = seal.getSealPos().relative(seal.getSealDirection().getOpposite());
+		IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, sealHolderPos, seal.getSealDirection());
+		if(items != null) return items;
+		for(Direction value : Direction.values())
+		{
+			items = level.getCapability(Capabilities.ItemHandler.BLOCK, sealHolderPos.relative(value), value.getOpposite());
+			if(items != null) return items;
+		}
+		return null;
+	}
+	
+	protected Map<BlockPos, IItemHandler> findAllContainers(ServerLevel level)
+	{
+		Map<BlockPos, IItemHandler> map = new HashMap<>();
+		var sealHolderPos = seal.getSealPos().relative(seal.getSealDirection().getOpposite());
+		IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, sealHolderPos, seal.getSealDirection());
+		if(items != null) map.put(sealHolderPos, items);
+		for(Direction value : Direction.values())
+		{
+			var pos = sealHolderPos.relative(value);
+			items = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, value.getOpposite());
+			if(items != null) map.put(pos, items);
+		}
+		return map;
+	}
 	
 	@Override
 	public boolean isDoingWork()

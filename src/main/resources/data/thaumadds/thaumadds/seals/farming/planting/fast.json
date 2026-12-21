@@ -1,0 +1,22 @@
+{
+  "description": "seal_combination.thaumadds.farming.plant.fast",
+  "symbols": [
+    "thaumaturge:terra",
+    "thaumaturge:herba",
+    "thaumaturge:aer"
+  ],
+  "effects": {
+    "thaumadds:place": {
+      "radius": 4,
+      "interval": 20,
+      "filter": {
+        "tag": "thaumadds:plantable"
+      },
+      "on_work": "v.flux += (math.random_integer(1, 20) == 1) * 0.15"
+    },
+    "thaumadds:modify_aura": {
+      "flux": "t.cached_flux = v.flux; v.flux = 0; t.cached_flux",
+      "visible": true
+    }
+  }
+}

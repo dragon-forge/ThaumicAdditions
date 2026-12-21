@@ -24,6 +24,9 @@ public interface SealEffectsTA
 	@RegistryName("harvest_crops")
 	SealEffectType<SealEffectHarvestCrops> HARVEST_CROPS = SealEffectType.simple(SealEffectHarvestCrops.CODEC, SealInstHarvestCrops::new);
 	
+	@RegistryName("place")
+	SealEffectType<SealEffectPlace> PLACE = SealEffectType.simple(SealEffectPlace.CODEC, SealInstPlace::new);
+	
 	@RegistryName("pickup_items")
 	SealEffectType<SealEffectPickup> PICKUP_ITEMS = SealEffectType.simple(SealEffectPickup.CODEC, SealInstPickup::new);
 	

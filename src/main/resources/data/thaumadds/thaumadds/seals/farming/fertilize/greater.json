@@ -1,0 +1,19 @@
+{
+  "description": "seal_combination.thaumadds.farming.fertilize.greater",
+  "symbols": [
+    "thaumaturge:victus",
+    "thaumaturge:herba",
+    "thaumaturge:terra"
+  ],
+  "effects": {
+    "thaumadds:fertilize_crops": {
+      "radius": 6,
+      "interval": 200,
+      "on_work": "v.flux += (math.random_integer(1, 20) == 1) * 0.25"
+    },
+    "thaumadds:modify_aura": {
+      "flux": "t.cached_flux = v.flux; v.flux = 0; t.cached_flux",
+      "visible": true
+    }
+  }
+}

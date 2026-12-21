@@ -1,0 +1,19 @@
+{
+  "description": "seal_combination.thaumadds.farming.fertilize.fast",
+  "symbols": [
+    "thaumaturge:victus",
+    "thaumaturge:herba",
+    "thaumaturge:aer"
+  ],
+  "effects": {
+    "thaumadds:fertilize_crops": {
+      "radius": 4,
+      "interval": 100,
+      "on_work": "v.flux += (math.random_integer(1, 20) == 1) * 0.25"
+    },
+    "thaumadds:modify_aura": {
+      "flux": "t.cached_flux = v.flux; v.flux = 0; t.cached_flux",
+      "visible": true
+    }
+  }
+}

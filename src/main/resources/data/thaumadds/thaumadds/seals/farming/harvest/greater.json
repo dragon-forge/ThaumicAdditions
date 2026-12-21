@@ -1,0 +1,20 @@
+{
+  "description": "seal_combination.thaumadds.farming.harvest.greater",
+  "symbols": [
+    "thaumaturge:instrumentum",
+    "thaumaturge:herba",
+    "thaumaturge:terra"
+  ],
+  "effects": {
+    "thaumadds:harvest_crops": {
+      "radius": 6,
+      "replant": false,
+      "interval": 20,
+      "on_work": "v.flux += (math.random_integer(1, 25) == 1) * 0.1"
+    },
+    "thaumadds:modify_aura": {
+      "flux": "t.cached_flux = v.flux; v.flux = 0; t.cached_flux",
+      "visible": true
+    }
+  }
+}
