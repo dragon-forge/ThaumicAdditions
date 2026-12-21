@@ -197,13 +197,19 @@ armor_effect.thaumadds.fall_protection=Fall Immunity
 armor_effect.thaumadds.negate_fov_changes=No FOV change
 armor_effect.thaumadds.creative_flight=Flight
 armor_effect.thaumadds.step_assist=Step Assist
+armor_effect.thaumadds.movement_speed=Speed
+armor_effect.thaumadds.swim_speed=Swim Speed
+
+armor_effect.thaumadds.adaminite_flight=Elytra
+armor_effect.thaumadds.adaminite_vampirism=Vampirism
+
 armor_effect.thaumadds.mithminite_luck=Luck
-armor_effect.thaumadds.mithminite_movement_speed=Speed
-armor_effect.thaumadds.mithminite_swim_speed=Swim Speed
 armor_effect.thaumadds.mithminite_health=Extra Health
 armor_effect.thaumadds.mithminite_debuff_neutralizer=Debuff Neutralizer
 armor_effect.thaumadds.mithminite_boots_boost=Acceleration
 armor_effect.thaumadds.mithminite_boots_jump_boost=Jump Boost
+armor_effect.thaumadds.mithminite_vampirism=Greater Vampirism
+armor_effect.thaumadds.mithminite_vibration_silencer=Vibration Silencer
 
 ##########
 

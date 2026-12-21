@@ -30,6 +30,22 @@ public class ItemAdaminiteDress
 	}
 	
 	@Override
+	public boolean elytraFlightTick(ItemStack stack, LivingEntity entity, int flightTicks)
+	{
+		if(type != Type.CHESTPLATE)
+			return super.elytraFlightTick(stack, entity, flightTicks);
+		return ArmorEffectManager.isActive(stack, ArmorEffectsTA.ADAMINITE_FLIGHT);
+	}
+	
+	@Override
+	public boolean canElytraFly(ItemStack stack, LivingEntity entity)
+	{
+		if(type != Type.CHESTPLATE)
+			return super.canElytraFly(stack, entity);
+		return ArmorEffectManager.isActive(stack, ArmorEffectsTA.ADAMINITE_FLIGHT);
+	}
+	
+	@Override
 	public int getVisDiscount(ItemStack stack)
 	{
 		return switch(getType())
@@ -51,9 +67,14 @@ public class ItemAdaminiteDress
 			}
 			case CHESTPLATE ->
 			{
+				builder.effectDirect(ArmorEffectsTA.ADAMINITE_FLIGHT);
+				builder.effectDirect(ArmorEffectsTA.ADAMINITE_VAMPIRISM);
 			}
 			case LEGGINGS ->
 			{
+				builder.effectDirect(ArmorEffectsTA.NEGATE_FOV_CHANGES);
+				builder.effectDirect(ArmorEffectsTA.ADAMINITE_MOVEMENT_SPEED);
+				builder.effectDirect(ArmorEffectsTA.ADAMINITE_SWIM_SPEED);
 			}
 			case BOOTS ->
 			{

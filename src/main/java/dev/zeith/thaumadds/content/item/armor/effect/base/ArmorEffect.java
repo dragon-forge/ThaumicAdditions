@@ -24,6 +24,7 @@ public class ArmorEffect
 	public static final StreamCodec<RegistryFriendlyByteBuf, Holder<ArmorEffect>> STREAM_CODEC = ByteBufCodecs.holderRegistry(REGISTRY_KEY);
 	
 	private @Getter ResourceLocation registryName;
+	private ResourceLocation sprite;
 	private String descriptionId;
 	
 	@Override
@@ -34,7 +35,7 @@ public class ArmorEffect
 	
 	public ResourceLocation getTextureName()
 	{
-		return this.registryName;
+		return sprite != null ? sprite : registryName;
 	}
 	
 	public void onArmorTick(LivingEntity entity, ItemStack armorStack)
@@ -55,6 +56,12 @@ public class ArmorEffect
 	{
 	}
 	
+	public ArmorEffect withSprite(ResourceLocation sprite)
+	{
+		this.sprite = sprite;
+		return this;
+	}
+	
 	public ArmorEffect withDescriptionId(String descriptionId)
 	{
 		this.descriptionId = descriptionId;
@@ -64,7 +71,7 @@ public class ArmorEffect
 	public MutableComponent getName(Player player, boolean enabled)
 	{
 		return Component.translatable(descriptionId != null ? descriptionId : registryName.toLanguageKey("armor_effect"))
-				.withStyle(enabled ? ChatFormatting.DARK_GREEN : ChatFormatting.DARK_RED);
+		                .withStyle(enabled ? ChatFormatting.DARK_GREEN : ChatFormatting.DARK_RED);
 	}
 	
 	public interface IAttributeRegistry

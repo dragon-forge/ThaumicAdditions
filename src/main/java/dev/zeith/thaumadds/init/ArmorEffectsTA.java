@@ -1,6 +1,7 @@
 package dev.zeith.thaumadds.init;
 
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import dev.zeith.thaumadds.InfoTA;
 import dev.zeith.thaumadds.content.item.armor.effect.*;
 import dev.zeith.thaumadds.content.item.armor.effect.base.*;
 import net.minecraft.util.Unit;
@@ -35,6 +36,19 @@ public interface ArmorEffectsTA
 	@RegistryName("negate_fov_changes")
 	ArmorEffect NEGATE_FOV_CHANGES = new ArmorEffect();
 	
+	@RegistryName("adaminite_flight")
+	ArmorEffect ADAMINITE_FLIGHT = new ArmorEffect();
+	
+	@RegistryName("adaminite_vampirism")
+	ArmorEffect ADAMINITE_VAMPIRISM = createVampirism(0.1F)
+			.withSprite(InfoTA.id("vampirism1"));
+	
+	@RegistryName("adaminite_movement_speed")
+	ArmorEffect ADAMINITE_MOVEMENT_SPEED = createMoveSpeed(0.5);
+	
+	@RegistryName("adaminite_swim_speed")
+	ArmorEffect ADAMINITE_SWIM_SPEED = createSwimSpeed(0.5);
+	
 	@RegistryName("seal_globe_upgrade")
 	ArmorEffect SEAL_GLOBE_UPGRADE = new ArmorEffectComponent<>(DataComponentsTA.SEAL_GLOBE_UPGRADE, enabled -> enabled ? Unit.INSTANCE : null)
 			.withDescriptionId("item.thaumadds.seal_globe");
@@ -49,14 +63,18 @@ public interface ArmorEffectsTA
 	@RegistryName("step_assist")
 	ArmorEffect STEP_ASSIST = new AttributeArmorEffect(() -> Attributes.STEP_HEIGHT, 0.4, AttributeModifier.Operation.ADD_VALUE);
 	
+	@RegistryName("mithminite_vampirism")
+	ArmorEffect MITHMINITE_VAMPIRISM = createVampirism(0.3F)
+			.withSprite(InfoTA.id("vampirism2"));
+	
 	@RegistryName("mithminite_luck")
 	ArmorEffect MITHMINITE_LUCK = new AttributeArmorEffect(() -> Attributes.LUCK, 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
 	
 	@RegistryName("mithminite_movement_speed")
-	ArmorEffect MITHMINITE_MOVEMENT_SPEED = new AttributeArmorEffect(() -> Attributes.MOVEMENT_SPEED, 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+	ArmorEffect MITHMINITE_MOVEMENT_SPEED = createMoveSpeed(1.0);
 	
 	@RegistryName("mithminite_swim_speed")
-	ArmorEffect MITHMINITE_SWIM_SPEED = new AttributeArmorEffect(() -> NeoForgeMod.SWIM_SPEED, 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+	ArmorEffect MITHMINITE_SWIM_SPEED = createSwimSpeed(1.0);
 	
 	@RegistryName("mithminite_health")
 	ArmorEffect MITHMINITE_HEALTH = new AttributeArmorEffect(() -> Attributes.MAX_HEALTH, 20, AttributeModifier.Operation.ADD_VALUE);
@@ -69,4 +87,27 @@ public interface ArmorEffectsTA
 	
 	@RegistryName("mithminite_boots_jump_boost")
 	ArmorEffectJumpBoost MITHMINITE_BOOTS_JUMP_BOOST = new ArmorEffectJumpBoost(0.275);
+	
+	@RegistryName("mithminite_vibration_silencer")
+	ArmorEffect VIBRATION_SILENCER = new ArmorEffectVibrationSilencer(0.25F)
+			.withSprite(InfoTA.id("vibration_silencer"));
+	
+	static ArmorEffect createMoveSpeed(double amount)
+	{
+		return new AttributeArmorEffect(() -> Attributes.MOVEMENT_SPEED, amount, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+				.withDescriptionId("armor_effect.thaumadds.movement_speed")
+				.withSprite(InfoTA.id("movement_speed"));
+	}
+	
+	static ArmorEffect createSwimSpeed(double amount)
+	{
+		return new AttributeArmorEffect(() -> NeoForgeMod.SWIM_SPEED, amount, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+				.withDescriptionId("armor_effect.thaumadds.swim_speed")
+				.withSprite(InfoTA.id("swim_speed"));
+	}
+	
+	static ArmorEffect createVampirism(float mult)
+	{
+		return new ArmorEffectVampirism(mult);
+	}
 }

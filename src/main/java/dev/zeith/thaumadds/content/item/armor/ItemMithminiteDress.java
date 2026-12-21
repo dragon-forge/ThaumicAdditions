@@ -62,6 +62,7 @@ public class ItemMithminiteDress
 			case CHESTPLATE ->
 			{
 				builder.effectDirect(ArmorEffectsTA.CREATIVE_FLIGHT);
+				builder.effectDirect(ArmorEffectsTA.MITHMINITE_VAMPIRISM);
 				builder.effectDirect(ArmorEffectsTA.MITHMINITE_HEALTH);
 				builder.effectDirect(ArmorEffectsTA.FIRE_PROTECTION);
 			}
@@ -70,6 +71,7 @@ public class ItemMithminiteDress
 				builder.effectDirect(ArmorEffectsTA.NEGATE_FOV_CHANGES);
 				builder.effectDirect(ArmorEffectsTA.MITHMINITE_MOVEMENT_SPEED);
 				builder.effectDirect(ArmorEffectsTA.MITHMINITE_SWIM_SPEED);
+				builder.effectDirect(ArmorEffectsTA.VIBRATION_SILENCER);
 			}
 			case BOOTS ->
 			{

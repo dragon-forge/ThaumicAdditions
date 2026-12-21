@@ -407,7 +407,7 @@ public class RecipesTA
 		
 		e.infusion().instability(10)
 		 .catalyst(ADAMINITE_BELT)
-		 .addAll(MITHMINITE_FABRIC, MITHMINITE_FABRIC, MITHMINITE_FABRIC, MITHMINITE_FABRIC, MITHRILLIUM_RESONATOR, LEVITATION_DEVICE)
+		 .addAll(MITHMINITE_FABRIC, MITHMINITE_FABRIC, MITHMINITE_FABRIC, MITHMINITE_FABRIC, MITHRILLIUM_RESONATOR, LEVITATION_DEVICE, Blocks.SCULK_SHRIEKER)
 		 .aspect(CAELES, 75).aspect(FLUCTUS, 250).aspect(PRAEMUNIO, 200).aspect(VENTUS, 200).aspect(VITIUM, 150)
 		 .result(MITHMINITE_BELT)
 		 .gated(InfoTA.id("mithminite_belt"))
@@ -778,8 +778,9 @@ public class RecipesTA
 		 .result(ADAMINITE_ROBE)
 		 .vis(200)
 		 .primals(4)
-		 .shape("f f", "fmf", "fff")
+		 .shape("fef", "fmf", "fff")
 		 .map('f', ADAMINITE_FABRIC)
+		 .map('e', Items.ELYTRA)
 		 .map('m', MITHRILLIUM_RESONATOR)
 		 .register();
 		

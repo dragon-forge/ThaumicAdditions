@@ -11,6 +11,7 @@
     "LootContextParamSetsAccessor",
     "MobEffectInstanceAccessor",
     "MolangExpressionParserAccessor",
+    "VibrationSystemTickerMixin",
     "thaumaturge.AspectIndexBuilderMixin",
     "thaumaturge.AspectRecursiveIndexBuilderMixin",
     "thaumaturge.ResearchProgressionEventsMixin",
