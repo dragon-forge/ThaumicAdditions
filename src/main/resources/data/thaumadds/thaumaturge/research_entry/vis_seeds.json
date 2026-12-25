@@ -39,7 +39,7 @@
     {
       "text": "research_stage.thaumadds:vis_seeds.2",
       "recipes": [
-        "thaumadds:vis_seeds/thaumaturge/aer"
+        "thaumadds:vis_seeds"
       ]
     }
   ],

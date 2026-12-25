@@ -26,7 +26,7 @@
     {
       "text": "research_stage.thaumadds:seal_symbols.2",
       "recipes": [
-        "thaumadds:seal_symbol/thaumaturge/aer"
+        "thaumadds:seal_symbol"
       ]
     }
   ],

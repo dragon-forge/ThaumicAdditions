@@ -82,7 +82,7 @@ public interface ArmorEffectsTA
 	ArmorEffect MITHMINITE_SWIM_SPEED = createSwimSpeed(1.0);
 	
 	@RegistryName("mithminite_health")
-	ArmorEffect MITHMINITE_HEALTH = new AttributeArmorEffect(() -> Attributes.MAX_HEALTH, 20, AttributeModifier.Operation.ADD_VALUE);
+	AttributeArmorEffect MITHMINITE_HEALTH = new AttributeArmorEffect(() -> Attributes.MAX_HEALTH, 20, AttributeModifier.Operation.ADD_VALUE);
 	
 	@RegistryName("mithminite_debuff_neutralizer")
 	ArmorEffect MITHMINITE_DEBUFF_NEUTRALIZER = new ArmorEffectDebuffNeutralizer();

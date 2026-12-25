@@ -262,6 +262,14 @@ seal_combination.thaumadds.freezing.levitation=This seal hurls a medium-range bl
 seal_combination.thaumadds.freezing.long_range=This seal hurls a long-range blast of freezing wind at foes, slowing their movement.
 seal_combination.thaumadds.freezing.monsters=This seal hurls a medium-range blast of freezing wind at foes, slowing their movement.
 seal_combination.thaumadds.freezing.players=This seal hurls a medium-range blast of freezing wind at players, slowing their movement.
+seal_combination.thaumadds.fire.lesser=This seal emits a short-range cone of fire at nearby creatures, scorching them.
+seal_combination.thaumadds.fire.normal=This seal emits a cone of fire at nearby creatures within a moderate range.
+seal_combination.thaumadds.fire.hostiles=This seal emits a cone of fire at hostile creatures within a large range.
+seal_combination.thaumadds.fire.long_range=This seal emits a long-range stream of fire at nearby creatures.
+seal_combination.thaumadds.fire.greater=This seal emits a cone of fire at nearby creatures with devastating intensity.
+seal_combination.thaumadds.fire.animals=This seal emits a cone of fire at animals within a large range.
+seal_combination.thaumadds.fire.creatures=This seal emits a cone of fire at creatures within a large range.
+seal_combination.thaumadds.fire.players=This seal emits a cone of fire at players within a large range.
 
 ##########
 

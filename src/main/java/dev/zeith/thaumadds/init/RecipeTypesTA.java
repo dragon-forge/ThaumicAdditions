@@ -19,4 +19,7 @@ public interface RecipeTypesTA
 	
 	@RegistryName("beheading")
 	BeheadingRecipeType BEHEADING = new BeheadingRecipeType();
+	
+	@RegistryName("group")
+	GroupedRecipeType GROUPED = new GroupedRecipeType();
 }

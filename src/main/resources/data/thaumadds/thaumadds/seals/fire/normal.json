@@ -1,0 +1,45 @@
+{
+  "description": "seal_combination.thaumadds.fire.normal",
+  "symbols": [
+    "thaumaturge:ignis",
+    "thaumaturge:ignis"
+  ],
+  "effects": {
+    "thaumadds:burn": {
+      "radius": 5,
+      "interval": 5,
+      "damage": 2,
+      "filter": {
+        "monsters": true,
+        "animals": true
+      },
+      "on_work": [
+        "v.target.x = seal.target.x",
+        "v.target.y = seal.target.y",
+        "v.target.z = seal.target.z"
+      ]
+    },
+    "thaumadds:molang": {
+      "interval": 2,
+      "tick_client": true,
+      "tick_server": false,
+      "condition": "q.is_working && (v.target.x != 0 || v.target.y != 0 || v.target.z != 0)",
+      "on_work": [
+        "t.dx = q.x - v.target.x",
+        "t.dy = q.y - v.target.y",
+        "t.dz = q.z - v.target.z",
+        "t.len = 1 / -math.sqrt(t.dx * t.dx + t.dy * t.dy + t.dz * t.dz)",
+        "seal.spawn_particle('minecraft:flame', q.x, q.y, q.z, t.dx * t.len, t.dy * t.len, t.dz * t.len)"
+      ]
+    },
+    "thaumadds:wisp": {
+      "color": "FF7F33",
+      "interval": 4,
+      "condition": "q.is_working",
+      "count": "math.random_integer(1, 2)",
+      "x": "math.random(-1, 1)",
+      "y": "math.random(0.25, 1.25)",
+      "z": "math.random(-1, 1)"
+    }
+  }
+}

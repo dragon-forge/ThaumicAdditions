@@ -74,6 +74,11 @@ public class RecipesTA
 		
 		var aspectReg = regs.lookupOrThrow(IAspect.REGISTRY_KEY);
 		var it = aspectReg.listElements().iterator();
+		
+		var crystalBlocks = magic.grouped().result(CRYSTAL_BLOCK).scrolling(true).scrollIntervalMs(1000);
+		var visSeeds = magic.grouped().result(VIS_SEEDS).scrolling(true).scrollIntervalMs(1000);
+		var sealSymbols = magic.grouped().result(SEAL_SYMBOL).scrolling(true).scrollIntervalMs(1000);
+		
 		while(it.hasNext())
 		{
 			var asp = it.next();
@@ -86,25 +91,31 @@ public class RecipesTA
 			var crystalBlock = CRYSTAL_BLOCK.asItem().getDefaultInstance();
 			crystalBlock.set(TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(asp, 1));
 			
+			var rid = InfoTA.id("crystal_block/" + loc.getNamespace() + "/" + loc.getPath());
+			crystalBlocks.recipe(rid);
 			magic.shapedArcane()
 			     .gated(crystalBlockResearch)
-			     .id(InfoTA.id("crystal_block/" + loc.getNamespace() + "/" + loc.getPath()))
+			     .id(rid)
 			     .result(crystalBlock)
 			     .vis(10)
 			     .map('c', crystal(aspectKey))
 			     .shape("ccc", "ccc", "ccc")
 			     .register();
 			
+			rid = InfoTA.id("vis_seeds/" + loc.getNamespace() + "/" + loc.getPath());
+			visSeeds.recipe(rid);
 			magic.crucible()
 			     .gated(visSeedsResearch)
-			     .id(InfoTA.id("vis_seeds/" + loc.getNamespace() + "/" + loc.getPath()))
+			     .id(rid)
 			     .result(VIS_SEEDS.forAspect(asp))
 			     .catalyst(Items.WHEAT_SEEDS)
 			     .aspect(HERBA, 10).aspect(aspectKey, 20)
 			     .register();
 			
+			rid = InfoTA.id("seal_symbol/" + loc.getNamespace() + "/" + loc.getPath());
+			sealSymbols.recipe(rid);
 			magic.infusion()
-			     .id(InfoTA.id("seal_symbol/" + loc.getNamespace() + "/" + loc.getPath()))
+			     .id(rid)
 			     .instability(2)
 			     .gated(sealSymbolsResearch)
 			     .catalyst(crystal(aspectKey))
@@ -124,6 +135,10 @@ public class RecipesTA
 				     .register();
 			}
 		}
+		
+		crystalBlocks.register();
+		visSeeds.register();
+		sealSymbols.register();
 		
 		registerStorageStack(e,
 				TagsTA.Items.NUGGETS_MITHRILLIUM, TagsTA.Items.INGOTS_MITHRILLIUM, TagsTA.Items.STORAGE_BLOCKS_MITHRILLIUM,

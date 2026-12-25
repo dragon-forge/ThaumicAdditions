@@ -48,4 +48,9 @@ public class ThaumaturgeRBExt
 	{
 		return new BeheadingRecipeBuilder(event);
 	}
+	
+	public GroupedRecipeBuilder grouped()
+	{
+		return new GroupedRecipeBuilder(event);
+	}
 }

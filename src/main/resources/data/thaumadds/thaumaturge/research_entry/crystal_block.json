@@ -85,7 +85,7 @@
     {
       "text": "research_stage.thaumadds:crystal_block.2",
       "recipes": [
-        "thaumadds:crystal_block/thaumaturge/aer"
+        "thaumadds:crystal_block"
       ]
     }
   ],

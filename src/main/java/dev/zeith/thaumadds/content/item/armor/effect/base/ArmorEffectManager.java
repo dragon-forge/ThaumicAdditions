@@ -1,12 +1,20 @@
 package dev.zeith.thaumadds.content.item.armor.effect.base;
 
+import dev.zeith.lzvm.jvm.LzMath;
+import dev.zeith.thaumadds.InfoTA;
+import dev.zeith.thaumadds.init.ArmorEffectsTA;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import org.jetbrains.annotations.NotNull;
 import org.zeith.api.registry.MappedRegistryBuilder;
@@ -65,6 +73,15 @@ public class ArmorEffectManager
 		return true;
 	}
 	
+	public static int countWearing(LivingEntity ent, ArmorEffect effect)
+	{
+		int c = 0;
+		for(ItemStack armor : ent.getArmorSlots())
+			if(isActive(armor, effect))
+				++c;
+		return c;
+	}
+	
 	public static <T> void forEachActive(LivingEntity ent, Class<T> baseT, Consumer<T> callback)
 	{
 		for(ItemStack armor : ent.getArmorSlots())
@@ -101,5 +118,29 @@ public class ArmorEffectManager
 					}
 			);
 		}
+	}
+	
+	private static final ResourceLocation MITHMINITE_HEALTH_ATTRIBUTE = InfoTA.id("mithminite_health");
+	
+	@SubscribeEvent
+	public static void onPlayerTick(PlayerTickEvent.Pre e)
+	{
+		Player pl = e.getEntity();
+		if(!(pl instanceof ServerPlayer sp) || pl.tickCount % 5 != 0) return;
+		applyPermanent(MITHMINITE_HEALTH_ATTRIBUTE, sp, ArmorEffectsTA.MITHMINITE_HEALTH, countWearing(pl, ArmorEffectsTA.MITHMINITE_HEALTH));
+	}
+	
+	public static void applyPermanent(ResourceLocation latentAttrId, ServerPlayer player, AttributeArmorEffect attrEffect, int count)
+	{
+		AttributeInstance inst = player.getAttribute(attrEffect.getAttribute());
+		if(inst == null) return;
+		AttributeModifier am = inst.getModifier(latentAttrId);
+		double currentAmount = am != null ? am.amount() : 0.0;
+		double amt = attrEffect.getAmount() * count;
+		if(Math.abs(currentAmount - amt) < LzMath.EPS) return;
+		if(Math.abs(amt) < LzMath.EPS)
+			inst.removeModifier(latentAttrId);
+		else
+			inst.addOrReplacePermanentModifier(new AttributeModifier(latentAttrId, amt, attrEffect.getOperation()));
 	}
 }

@@ -53,4 +53,7 @@ public interface SealEffectsTA
 	
 	@RegistryName("mob_effect")
 	SealEffectType<SealEffectMobEffect> MOB_EFFECT = SealEffectType.simple(SealEffectMobEffect.CODEC, SealInstMobEffect::new);
+	
+	@RegistryName("burn")
+	SealEffectType<SealEffectBurn> BURN = SealEffectType.simple(SealEffectBurn.CODEC, SealInstBurn::new);
 }
