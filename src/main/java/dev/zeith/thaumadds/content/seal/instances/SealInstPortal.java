@@ -111,7 +111,7 @@ public class SealInstPortal
 	@Override
 	public void entityInside(Entity entity)
 	{
-		if(cooldown > 0)
+		if(cooldown > 0 || seal.inSubLevel())
 			return;
 		var owner = seal.getOwner();
 		if(owner == null)
@@ -219,11 +219,15 @@ public class SealInstPortal
 			pLevel.playSound(pl, remoteSeal.getSealPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
 			remotePortal.cooldown = remotePortal.config.cooldown();
 			remoteSeal.sealChanged(false);
+			cooldown = 2;
+			seal.sealChanged(false);
 		} else
 		{
 			seal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
 			remoteSeal.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
 			remotePortal.cooldown = remotePortal.config.cooldown() / 2;
+			cooldown = 2;
+			seal.sealChanged(false);
 		}
 		onWork.get();
 	}
@@ -294,7 +298,7 @@ public class SealInstPortal
 			if(!Objects.equals(prevChannel, channel))
 			{
 				psd.invalidatePosition(gpos.globalPos());
-				psd.registerPortal(channel.orElse(null), gpos);
+				if(!seal.inSubLevel()) psd.registerPortal(channel.orElse(null), gpos);
 				prevChannel = channel;
 			}
 			
@@ -330,7 +334,7 @@ public class SealInstPortal
 	
 	public boolean shouldBeOpen()
 	{
-		if(cooldown > 0 || !checkCondition())
+		if(cooldown > 0 || seal.inSubLevel() || !checkCondition())
 			return false;
 		var face = seal.getSealDirection();
 		float spreadNegX = face.getAxis() != Axis.X ? 1 : face == Direction.WEST ? 1.0F : 0;

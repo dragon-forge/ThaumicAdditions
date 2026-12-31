@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.content.world.crystal.BlockCrystal;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import dev.zeith.thaumadds.api.event.DetermineLightColorEvent;
 import dev.zeith.thaumadds.client.ClientProxyTA;
+import dev.zeith.thaumadds.compat.base.TACompat;
 import dev.zeith.thaumadds.content.item.tool.VoidElementalTools;
 import dev.zeith.thaumadds.init.*;
 import lombok.AccessLevel;
@@ -17,8 +18,10 @@ import net.minecraft.world.level.block.CropBlock;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
+import org.jetbrains.annotations.NotNull;
 import org.zeith.hammerlib.api.items.CreativeTab;
 import org.zeith.hammerlib.api.proxy.IProxy;
+import org.zeith.hammerlib.compat.base.*;
 import org.zeith.hammerlib.core.adapter.*;
 import org.zeith.hammerlib.proxy.HLConstants;
 import org.zeith.hammerlib.util.colors.ColorHelper;
@@ -28,6 +31,7 @@ import org.zeith.hammerlib.util.colors.ColorHelper;
 public class ThaumicAdditions
 {
 	public static final CommonProxyTA PROXY = IProxy.create(() -> ClientProxyTA::new, () -> CommonProxyTA::new);
+	private static CompatList<TACompat> compats;
 	
 	@CreativeTab.RegisterTab
 	public static final CreativeTab MOD_TAB = new CreativeTab(InfoTA.id("root"),
@@ -49,6 +53,8 @@ public class ThaumicAdditions
 		PROXY.setup(modBus);
 		
 		modBus.addListener(this::addLights);
+		
+		compats = CompatList.gather(TACompat.class, CompatContext.builder(modBus).build());
 	}
 	
 	private void addLights(DetermineLightColorEvent e)
@@ -144,5 +150,10 @@ public class ThaumicAdditions
 		for(Item it : BuiltInRegistries.ITEM)
 			if(it instanceof BlockItem bi && bi.getBlock() instanceof CropBlock)
 				TagAdapter.bind(TagsTA.Items.PLANTABLE, it);
+	}
+	
+	public static @NotNull CompatList<TACompat> compats()
+	{
+		return compats;
 	}
 }

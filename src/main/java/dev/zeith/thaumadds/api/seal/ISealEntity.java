@@ -20,6 +20,8 @@ import java.util.function.*;
 
 public interface ISealEntity
 {
+	boolean inSubLevel();
+	
 	@NotNull
 	QuerySerializable getSealQuery();
 	

@@ -97,6 +97,12 @@ public class FakeSeal
 	}
 	
 	@Override
+	public boolean inSubLevel()
+	{
+		return false;
+	}
+	
+	@Override
 	public @NotNull QuerySerializable getSealQuery()
 	{
 		return query;

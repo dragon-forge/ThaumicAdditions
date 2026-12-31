@@ -5,6 +5,7 @@ import dev.zeith.thaumadds.api.seal.*;
 import dev.zeith.thaumadds.api.seal.effect.SealEffectInstance;
 import dev.zeith.thaumadds.api.tile.ITintedTile;
 import dev.zeith.thaumadds.api.utils.FixedSizeList;
+import dev.zeith.thaumadds.compat.base.ISubLevelCheckerAbility;
 import dev.zeith.thaumadds.content.block.BlockArcaneSeal;
 import dev.zeith.thaumadds.net.S2CPacketSyncQuery;
 import dev.zeith.thaumadds.util.*;
@@ -51,6 +52,8 @@ public class TileArcaneSeal
 	protected boolean queryChanged;
 	
 	protected final QuerySerializable query = new QuerySerializable(this, () -> queryChanged = true);
+	
+	protected Boolean inSubLevel;
 	
 	public TileArcaneSeal(BlockEntityType<?> type, BlockPos pos, BlockState state)
 	{
@@ -235,7 +238,7 @@ public class TileArcaneSeal
 	@Override
 	public BlockPos getSealPos()
 	{
-		return worldPosition;
+		return getBlockPos();
 	}
 	
 	@Override
@@ -271,6 +274,13 @@ public class TileArcaneSeal
 	{
 		setChanged();
 		if(syncToClients) sync();
+	}
+	
+	@Override
+	public boolean inSubLevel()
+	{
+		if(inSubLevel == null) inSubLevel = level != null && ISubLevelCheckerAbility.isInSubLevel(level, worldPosition);
+		return inSubLevel;
 	}
 	
 	@Override
