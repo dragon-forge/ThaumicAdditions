@@ -16,7 +16,7 @@ def outputDir = new File(libDir, "thaumaturge")
 tasks.register("downloadThaumaturgeJar", Download) {
     group = 'hackery'
 
-    src 'https://mediafilez.forgecdn.net/files/9815/157/thaumaturge-1.21.1-NeoForge-1.1.1.jar'
+    src 'https://mediafilez.forgecdn.net/files/10744/799/thaumaturge-1.21.1-NeoForge-1.2.1.jar'
     dest downloadFile
     overwrite false
 }
