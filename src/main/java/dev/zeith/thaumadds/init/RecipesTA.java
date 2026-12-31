@@ -51,7 +51,7 @@ public class RecipesTA
 		e.registerAnvilRepair(Ingredient.of(TTItems.FABRIC),
 				new ItemStack(DISENCHANTING_FABRIC)
 		);
-		e.registerAnvilRepair(Ingredient.of(TagsTA.Items.INGOTS_MITHRILLIUM),
+		e.registerAnvilRepair(TiersTA.MITHRILIUM.getRepairIngredient(),
 				new ItemStack(THE_BEHEADER)
 		);
 	}

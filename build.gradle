@@ -129,10 +129,7 @@ dependencies {
     ///////////////////////////
 
     implementation "org.zeith.hammerlib:HammerLib-${mc_version}:${hl_version}"
-
-    if (hasConfig("hammeranims_version") && !config.hammeranims_version.isEmpty()) {
-        implementation "org.zeith.hammeranims:HammerAnimations-${mc_version}:${config.hammeranims_version}"
-    }
+    implementation "org.zeith.hammeranims:HammerAnimations-${mc_version}:${ha_version}"
 
     if (hasConfig("jei_version") && !config.jei_version.isEmpty()) {
         compileOnly "mezz.jei:jei-${mc_version}-common-api:${config.jei_version}"
@@ -208,7 +205,7 @@ def replaceProperties = [
         forge_version    : "${mc_version}-${forge_version}", forge_version_range: forge_range, javafml_range: javafml_range,
         mod_id           : config.mod_id, mod_name: config.mod_name, mod_version: config.mod_version,
         mod_authors      : config.mod_authors, mod_description: config.mod_description,
-        hl_version       : hl_version, modrinth_project: config.modrinth_project,
+        hl_version: hl_version, ha_version: ha_version, modrinth_project: config.modrinth_project,
         issue_tracker_url: config.issue_tracker_url, mod_credits: config.mod_credits
 ]
 processResources {
