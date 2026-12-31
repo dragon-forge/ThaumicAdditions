@@ -25,7 +25,7 @@ public record EntityDualColorInfo(int primary, int secondary)
 			).apply(instance, EntityDualColorInfo::new)
 	);
 	
-	private static Map<ResourceKey<EntityType<?>>, EntityDualColorInfo> COLOR_CACHE_BY_SPAWN_EGG;
+	private static ImmutableMap<ResourceKey<EntityType<?>>, EntityDualColorInfo> COLOR_CACHE_BY_SPAWN_EGG;
 	
 	@NotNull
 	public static EntityDualColorInfo getInfo(Holder<EntityType<?>> type)
@@ -39,7 +39,7 @@ public record EntityDualColorInfo(int primary, int secondary)
 	{
 		if(COLOR_CACHE_BY_SPAWN_EGG != null) return COLOR_CACHE_BY_SPAWN_EGG;
 		
-		ImmutableMap.Builder<ResourceKey<EntityType<?>>, EntityDualColorInfo> b = ImmutableMap.builder();
+		Map<ResourceKey<EntityType<?>>, EntityDualColorInfo> b = new HashMap<>();
 		
 		for(var h : BuiltInRegistries.ITEM.asHolderIdMap())
 		{
@@ -52,6 +52,6 @@ public record EntityDualColorInfo(int primary, int secondary)
 			}
 		}
 		
-		return COLOR_CACHE_BY_SPAWN_EGG = b.build();
+		return COLOR_CACHE_BY_SPAWN_EGG = ImmutableMap.copyOf(b);
 	}
 }
